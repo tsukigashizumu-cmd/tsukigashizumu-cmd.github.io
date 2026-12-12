@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "default": "before",
+  "pairs": [
+    {
+      "id": "before",
+      "label": "Before you buy",
+      "headline": "What would make your next purchase feel right?",
+      "intro": "Two tools for two different decisions. Choose the one that matches the way you shop.",
+      "options": [
+        {
+          "appId": "6802814389",
+          "heading": "Stay within my budget",
+          "body": "Set a spending limit, add items as you shop, and see how much is left before checkout."
+        },
+        {
+          "appId": "6804756267",
+          "heading": "Know my target price",
+          "body": "Enter the regular price and what you would pay. Calculate the discount needed to reach your target."
+        }
+      ]
+    },
+    {
+      "id": "after",
+      "label": "After you buy",
+      "headline": "Which deadline would you rather not miss?",
+      "intro": "Keep track of the deadline that matters to you.",
+      "options": [
+        {
+          "appId": "6804756968",
+          "heading": "My return window",
+          "body": "Record purchase dates and return periods. See the deadline and days remaining."
+        },
+        {
+          "appId": "6804757195",
+          "heading": "My warranty period",
+          "body": "Record purchase dates and warranty lengths. See the expected expiry and time remaining."
+        }
+      ]
+    },
+    {
+      "id": "planning",
+      "label": "Plan a purchase",
+      "headline": "What would you rather work out before buying?",
+      "intro": "Compare the decision you need to make, not just the price.",
+      "options": [
+        {
+          "appId": "6804757287",
+          "heading": "Is waiting worth it?",
+          "body": "Compare today’s price with your target and the time you are willing to wait. No sale predictions."
+        },
+        {
+          "appId": "6822927747",
+          "heading": "Is the bundle worth it?",
+          "body": "Compare purchase plans using the items, prices, and bundle conditions you enter."
+        }
+      ]
+    }
+  ]
+}
