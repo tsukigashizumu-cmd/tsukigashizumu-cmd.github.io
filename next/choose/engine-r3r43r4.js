@@ -5,15 +5,15 @@
   const $=id=>document.getElementById(id);
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   try{
-    const [config,catalog]=await Promise.all([get('scenarios-r3r37.json'),get('../data/apps.json')]);
-    if(config.release!=='R3R37'||document.body.dataset.release!=='R3R37'||config.schemaVersion!==1||!Array.isArray(config.pairs)||!Array.isArray(catalog.apps))throw Error('schema');
+    const [config,catalog]=await Promise.all([get('scenarios-r3r43r4.json'),get('../data/apps.json')]);
+    if(config.release!=='R3R43R4'||document.body.dataset.release!=='R3R43R4'||config.schemaVersion!==1||!Array.isArray(config.pairs)||!Array.isArray(catalog.apps))throw Error('schema');
     const apps=new Map(catalog.apps.map(a=>[String(a.id),a]));
     if(!config.publisher||config.publisher.name!==catalog.developerName||String(config.publisher.id)!==String(catalog.developerId))throw Error('publisher mismatch');
     const keys=new Set();
     for(const pair of config.pairs){
       if(!/^[a-z]+$/.test(pair.id)||keys.has(pair.id)||!pair.label||!pair.headline||!pair.intro||!pair.question||!pair.closeHeading||!Array.isArray(pair.options)||pair.options.length!==2||pair.options[0].appId===pair.options[1].appId)throw Error('pair');
       keys.add(pair.id);
-      for(const o of pair.options){const a=apps.get(o.appId);if(!/^\d+$/.test(o.appId)||!a||!a.name||!o.heading||!o.body||!o.pain||!o.belief||!o.consequence||!o.future||!o.identity||!o.example||!o.result||!o.fit||!o.cta||!o.closeCta||!o.detailLabel||!/^[-a-z0-9]*$/.test(o.detailAnchor)||!new RegExp('^\\.\\./assets/appstore-creatives/'+o.appId+'/header-[a-f0-9-]+\\.png$').test(o.image))throw Error('app');const u=new URL(a.appStoreUrl);if(u.origin!=='https://apps.apple.com'||!u.pathname.startsWith('/us/app/')||!u.pathname.endsWith('/id'+o.appId))throw Error('link');const d=o.demo;if(!d||!['budget','discount','return','warranty','wait','bundle'].includes(d.kind)||!['labels','defaults','maxima','steps'].every(k=>Array.isArray(d[k])&&d[k].length===2)||!d.resultLabel||!d.help)throw Error('demo schema');if(!o.evidence||!(o.evidence.rank===null||(Number.isInteger(o.evidence.rank.position)&&o.evidence.rank.position>0&&['Russia','United States'].includes(o.evidence.rank.country)&&/^\d{4}-\d{2}-\d{2}$/.test(o.evidence.rank.date))))throw Error('evidence schema');if(!Array.isArray(o.objections)||o.objections.length!==3||!o.objections.every(v=>typeof v==='string'&&v.trim()))throw Error('objections schema');}
+      for(const o of pair.options){const a=apps.get(o.appId);if(!/^\d+$/.test(o.appId)||!a||!a.name||!o.heading||!o.quickBenefit||!o.quickResult||!o.quickInvestment||!o.body||!o.pain||!o.belief||!o.consequence||!o.future||!o.identity||!o.example||!o.result||!o.fit||!o.cta||!o.closeCta||!o.detailLabel||!/^[-a-z0-9]*$/.test(o.detailAnchor)||!new RegExp('^\\.\\./assets/appstore-creatives/'+o.appId+'/header-[a-f0-9-]+\\.png$').test(o.image))throw Error('app');const u=new URL(a.appStoreUrl);if(u.origin!=='https://apps.apple.com'||!u.pathname.startsWith('/us/app/')||!u.pathname.endsWith('/id'+o.appId))throw Error('link');const d=o.demo;if(!d||!['budget','discount','return','warranty','wait','bundle'].includes(d.kind)||!['labels','defaults','maxima','steps'].every(k=>Array.isArray(d[k])&&d[k].length===2)||!d.resultLabel||!d.help)throw Error('demo schema');if(!o.evidence||!(o.evidence.rank===null||(Number.isInteger(o.evidence.rank.position)&&o.evidence.rank.position>0&&['Russia','United States'].includes(o.evidence.rank.country)&&/^\d{4}-\d{2}-\d{2}$/.test(o.evidence.rank.date))))throw Error('evidence schema');if(!Array.isArray(o.objections)||o.objections.length!==3||!o.objections.every(v=>typeof v==='string'&&v.trim()))throw Error('objections schema');}
     }
     const pairs=config.pairs;
     const currentIndex=()=>{const q=new URLSearchParams(location.search).get('pair');const i=pairs.findIndex(p=>p.id===q);return i<0?pairs.findIndex(p=>p.id===config.default):i};
@@ -23,6 +23,97 @@
     const rotaryModes=new Set(['horizontal','vertical','flip','cylinder','belt','belt-inner']);
     let rotary=null, rotating=false, queued=null, turnToken=0;
     const labEnabled=location.hostname==='127.0.0.1'&&new URL(location.href).searchParams.get('qa')==='1';
+    // Optional public configuration: no visitor IDs, storage, or event collection.
+    // Local preview never tags links. Missing/invalid configuration fails open.
+    const priceMode=new URL(location.href).searchParams.get('price')==='store'?'store':'value';
+    document.body.dataset.priceMode=priceMode;
+    const campaignToken=priceMode==='store'?'tsz-choose-r43r4-store':'tsz-choose-r43r4';
+    const campaignIds=new Set(pairs.flatMap(p=>p.options.map(o=>o.appId)));
+    let campaign=null;
+    function storeURL(raw){
+      if(!campaign)return raw;
+      try{const u=new URL(raw);const id=u.pathname.match(/\/id(\d+)$/)?.[1];
+        if(u.origin!=='https://apps.apple.com'||!u.pathname.startsWith('/us/app/')||!campaignIds.has(id))return raw;
+        u.searchParams.set('pt',campaign.pt);u.searchParams.set('ct',campaignToken);u.searchParams.set('mt',campaign.mt);return u.href;
+      }catch{return raw;}
+    }
+    function applyCampaign(){
+      for(const {el,urls} of links)el.setAttribute('href',storeURL(urls[active]));
+      // Also covers static fallback anchors before the detailed cards are replaced.
+      for(const a of document.querySelectorAll('a[href^="https://apps.apple.com/"]'))a.setAttribute('href',storeURL(a.getAttribute('href')));
+    }
+    if(location.hostname!=='127.0.0.1'&&location.hostname!=='localhost'&&!labEnabled){
+      const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),1800);
+      fetch('../data/choose-campaigns.json',{cache:'no-store',credentials:'omit',signal:controller.signal})
+        .then(r=>r.ok?r.json():null).then(c=>{
+          if(controller.signal.aborted||!c||c.schemaVersion!==1||typeof c.pt!=='string'||!/^\d{1,20}$/.test(c.pt)||typeof c.mt!=='string'||!/^\d{1,3}$/.test(c.mt)||Object.keys(c).sort().join(',')!=='mt,pt,schemaVersion')return;
+          campaign=c;applyCampaign();document.body.dataset.campaign='configured';
+        }).catch(()=>{}).finally(()=>clearTimeout(timer));
+    }
+    document.body.dataset.campaign='direct';
+    // Public Apple Lookup: only app IDs and US country, no customer inputs or IDs.
+    // One attempt per app per page; asynchronous and independent of navigation.
+    const proofData=new Map(), proofRequested=new Set();
+    function safeScreenshot(raw){
+      if(typeof raw!=='string')return null;
+      try{const u=new URL(raw);return u.protocol==='https:'&&!u.username&&!u.password&&!u.port&&u.hostname.endsWith('.mzstatic.com')?u.href:null;}catch{return null;}
+    }
+    function readProof(id,data){
+      const rows=Array.isArray(data?.results)?data.results.filter(x=>String(x?.trackId)===id):[];
+      if(rows.length!==1)return null;
+      const a=rows[0];if(String(a.artistId)!==String(config.publisher.id)||a.currency!=='USD'||a.kind!=='software')return null;
+      // Preserve Apple order; keep iPhone and iPad separate (iPad is fallback only).
+      const clean=raw=>[...new Set((Array.isArray(raw)?raw:[]).map(safeScreenshot).filter(Boolean))].slice(0,10);
+      const phone=clean(a.screenshotUrls),tablet=clean(a.ipadScreenshotUrls);
+      const screenshots=phone.length?phone:tablet,device=phone.length?'iPhone':'iPad';
+      const price=typeof a.price==='number'&&Number.isFinite(a.price)&&a.price>=0&&a.price<=9999.99?'US '+new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(a.price):null;
+      return {screenshots,device,price};
+    }
+    const dialog=$('portrait-dialog');let portrait=null,portraitOpener=null,portraitEpoch=0;
+    function renderPortrait(){
+      if(!portrait)return;const {id,data,index}=portrait,epoch=++portraitEpoch;
+      $('portrait-title').textContent=apps.get(id).name+' · '+data.device;
+      $('portrait-count').textContent=(index+1)+' / '+data.screenshots.length;
+      const focused=document.activeElement; $('portrait-prev').disabled=index===0;$('portrait-next').disabled=index===data.screenshots.length-1; if(focused===$('portrait-prev')&&focused.disabled)$('portrait-next').focus();if(focused===$('portrait-next')&&focused.disabled)$('portrait-prev').focus();
+      $('portrait-details').href='../apps/'+id+'/?language=en-US&storefront=us#screens';
+      const prior=$('portrait-image'),img=make('img');img.id='portrait-image';img.alt=apps.get(id).name+' — '+data.device+' App Store screenshot '+(index+1);img.referrerPolicy='no-referrer';
+      prior.replaceWith(img);$('portrait-error').hidden=true;
+      img.addEventListener('error',()=>{if(epoch===portraitEpoch&&dialog.open){img.hidden=true;$('portrait-error').hidden=false;}},{once:true});img.src=data.screenshots[index];
+    }
+    function stepPortrait(delta){if(!portrait||!dialog.open)return;const i=portrait.index+delta;if(i<0||i>=portrait.data.screenshots.length)return;portrait.index=i;renderPortrait();}
+    $('portrait-prev').addEventListener('click',()=>stepPortrait(-1));$('portrait-next').addEventListener('click',()=>stepPortrait(1));
+    $('portrait-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>{if(dialog.open)return;portraitEpoch++;portrait=null;$('portrait-image').removeAttribute('src');if(portraitOpener?.isConnected)portraitOpener.focus({preventScroll:true});portraitOpener=null;});
+    document.addEventListener('keydown',e=>{if(dialog.open&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();stepPortrait(e.key==='ArrowLeft'?-1:1);}});
+    for(const link of document.querySelectorAll('.instant-proof'))link.addEventListener('click',e=>{
+      if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||typeof dialog.showModal!=='function')return;
+      const id=link.dataset.appId,data=proofData.get(id);if(!data?.screenshots.length||link.querySelector('img').hidden)return;
+      e.preventDefault();portrait={id,data,index:0};portraitOpener=link;dialog.showModal();renderPortrait();$('portrait-close').focus();
+    });
+    function showProof(index){
+      for(let side=0;side<2;side++){
+        const o=pairs[index].options[side],id=o.appId,card=$('instant-grid').children[side];
+        const link=card.querySelector('.instant-proof'),price=card.querySelector('.instant-price'),img=link.querySelector('img'),label=link.querySelector('.instant-proof-label');
+        link.href='../apps/'+id+'/?language=en-US&storefront=us#screens';link.dataset.appId=id;
+        link.setAttribute('aria-label','View App Store screenshots for '+apps.get(id).name);
+        const data=proofData.get(id);price.textContent=priceMode==='store'?'Price in App Store':(data?.price||'Check price in store');
+        const source=data?.screenshots[0]||'';
+        if(img.dataset.appId===id&&img.dataset.source===source)continue;
+        const fresh=make('img',null,'instant-proof-image');fresh.dataset.appId=id;fresh.dataset.source=source;fresh.hidden=true;fresh.decoding='async';fresh.referrerPolicy='no-referrer';fresh.alt='';img.replaceWith(fresh);label.textContent='Screenshots';label.hidden=false;link.dataset.ready='false';
+        if(!source)continue;
+        fresh.alt=apps.get(id).name+' — '+data.device+' App Store screenshot 1';
+        fresh.addEventListener('load',()=>{if(fresh.isConnected&&fresh.dataset.appId===id&&fresh.naturalWidth>0){fresh.hidden=false;label.hidden=true;link.dataset.ready='true';}},{once:true});
+        fresh.addEventListener('error',()=>{if(fresh.isConnected){fresh.hidden=true;label.textContent='Screenshots';label.hidden=false;link.dataset.ready='false';}},{once:true});fresh.src=source;
+      }
+    }
+    function requestProof(index){
+      showProof(index);
+      for(const o of pairs[index].options){
+        const id=o.appId;if(proofRequested.has(id))continue;proofRequested.add(id);
+        const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),3000);
+        fetch('https://itunes.apple.com/lookup?country=us&entity=software&id='+id,{signal:controller.signal,cache:'no-store',credentials:'omit',mode:'cors',referrerPolicy:'no-referrer'})
+          .then(r=>r.ok?r.json():null).then(data=>{if(controller.signal.aborted)return;const proof=readProof(id,data);if(proof){proofData.set(id,proof);showProof(active);}}).catch(()=>{}).finally(()=>clearTimeout(timer));
+      }
+    }
     if(labEnabled)mode='belt-inner';
     document.body.dataset.motion=mode;
     document.body.style.setProperty('--image-duration',imageMs+'ms');
@@ -59,7 +150,7 @@
       slider('rotate-angle','Cylinder arc',60,120,5,drumAngle,'°',v=>drumAngle=v);
       const easeLabel=make('label','Easing');easeLabel.htmlFor='rotate-easing';const ease=make('select');ease.id='rotate-easing';for(const v of ['ease-in-out','ease-out','linear','cubic-bezier(.2,.75,.25,1)']){const o=make('option',v);o.value=v;ease.append(o)}ease.addEventListener('change',()=>{stopRotary();easing=ease.value});rotaryControls.append(easeLabel,ease);
       panel.append(title,controls,rotaryControls,make('p','Belt slides two complete cards; Belt inner keeps their outer frames fixed and slides the content. Both use the travel time and easing controls, with no fading or perspective. Perspective and arc apply only to rotary modes. Reduced motion overrides all modes.','lab-note'));
-      $('pair-nav').before(panel);
+      $('instant-choice').after(panel);
     }
     // One live text node per field. Invisible measuring probes exist only during layout.
     function fill(el,values,group){
@@ -109,7 +200,7 @@
       });
       fig.append(...layers);figures.push({layers,timer:0});return fig;
     }
-    // R3R37: local-only interactive illustrations. No network/storage in input handlers.
+    // R3R43R4: local-only interactive illustrations. No network/storage in input handlers.
     const demoState=new Map(), demoPanels=[];
     const usd=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
     const percent=new Intl.NumberFormat('en-US',{maximumFractionDigits:2});
@@ -181,8 +272,18 @@
     const outcomes=await Promise.all(preload);document.body.dataset.preloaded=String(outcomes.filter(Boolean).length);
     // Re-read URL in case it changed during preload.
     const initial=currentIndex();
-    fill($('decision-question'),pairs.map(p=>p.question),'decision-question');
+    
     fill($('close-title'),pairs.map(p=>p.closeHeading),'close-title');
+    for(let side=0;side<2;side++){
+      const opts=pairs.map(p=>p.options[side]);const card=$('instant-grid').children[side];
+      fill(card.querySelector('.instant-heading'),opts.map(o=>o.heading),'instant-heading');
+      fill(card.querySelector('.instant-name'),opts.map(o=>apps.get(o.appId).name),'instant-name');
+      fill(card.querySelector('.instant-benefit'),opts.map(o=>o.quickBenefit),'instant-benefit');
+      fill(card.querySelector('.instant-result'),opts.map(o=>o.quickResult),'instant-result');
+      fill(card.querySelector('.instant-example-label'),opts.map(o=>o.example),'instant-example-label');
+      fill(card.querySelector('.instant-limit'),opts.map(o=>o.fit),'instant-limit');
+      const el=card.querySelector('.instant-store');const urls=opts.map(o=>apps.get(o.appId).appStoreUrl);links.push({el,urls});
+    }
     setupDemos();
     function setupProof(){
       $('proof-publisher-name').textContent=config.publisher.name;
@@ -217,7 +318,7 @@
       $('objection-section').hidden=false;
     }
     setupObjections();
-    function setFields(index){renderDemos(index);for(const f of fields)if(f.node.data!==f.values[index])f.node.data=f.values[index];for(const {el,urls} of links)if(el.getAttribute('href')!==urls[index])el.setAttribute('href',urls[index]);}
+    function setFields(index){$('decision-question').textContent=pairs[index].question;renderDemos(index);for(let side=0;side<2;side++)$('instant-grid').children[side].querySelector('.instant-store').setAttribute('aria-label','View '+apps.get(pairs[index].options[side].appId).name+' on the App Store');for(const f of fields)if(f.node.data!==f.values[index])f.node.data=f.values[index];for(const {el,urls} of links){const url=storeURL(urls[index]);if(el.getAttribute('href')!==url)el.setAttribute('href',url);}}
     // One live text node; outgoing glyphs are a separate paint-only layer.
     const textMotion=new Map();
     const ghostRoot=make('div',null,'stage-ghost-root');
@@ -301,7 +402,7 @@
       rotary.root.hidden=true;$('products').classList.remove('rotary-running','belt-inner-running');rotary.cards.forEach(c=>c.inert=false);$('closing-actions').inert=false;$('try-section').inert=false;$('proof-section').inert=false;document.body.dataset.rotating='false';
     }
     function rotateTo(from,to){
-      if(!rotary||reduce.matches||!rotaryModes.has(mode)||typeof Element.prototype.animate!=='function')return false;
+      if($('detail-content').classList.contains('is-collapsed')||!rotary||reduce.matches||!rotaryModes.has(mode)||typeof Element.prototype.animate!=='function')return false;
       const token=++turnToken;rotating=true;document.body.dataset.rotating='true';
       const {root,tracks,cards}=rotary,host=$('products').getBoundingClientRect();
       const belt=mode==='belt'||mode==='belt-inner',perCard=mode==='flip'||mode==='belt-inner',axis=mode==='vertical'||mode==='cylinder'?'X':'Y',angle=mode==='cylinder'?drumAngle:perCard?180:120;
@@ -339,43 +440,49 @@
       if(rotating){queued={index,push};return;}
       if(index===active)return;
       const previous=active;
-      if(push){const url=new URL(location.href);url.searchParams.set('pair',pairs[index].id);url.searchParams.set('r','R3R37');history.pushState(null,'',url);}
-      const changed=prepareText(fields.filter(f=>!f.el.closest('#try-section,#proof-section,#objection-section')&&f.values[index]!==f.node.data));
-      setFields(index);paintImages(index,mode==='soft'||mode==='cinematic');active=index;animateText(changed);rotateTo(previous,index);
+      if(push){const url=new URL(location.href);url.searchParams.set('pair',pairs[index].id);url.searchParams.set('r','R3R43R4');history.pushState(null,'',url);}
+      const changed=prepareText(fields.filter(f=>!f.el.closest('#instant-choice,#try-section,#proof-section,#objection-section,.is-collapsed')&&f.values[index]!==f.node.data));
+      setFields(index);paintImages(index,mode==='soft'||mode==='cinematic');active=index;requestProof(active);animateText(changed);rotateTo(previous,index);
       tabs.forEach((a,i)=>{if(i===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
       document.body.dataset.pair=pairs[active].id;moveIndicator();scheduleQA();
     }
     const nav=document.createDocumentFragment();
-    pairs.forEach((p,i)=>{const a=make('a',p.label);const u=new URL(location.href);u.searchParams.set('pair',p.id);u.searchParams.set('r','R3R37');a.href=u.href;
+    pairs.forEach((p,i)=>{const a=make('a',p.label);const u=new URL(location.href);u.searchParams.set('pair',p.id);u.searchParams.set('r','R3R43R4');a.href=u.href;
       a.addEventListener('click',e=>{if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();choose(i,true)});tabs.push(a);nav.append(a);});
     active=initial<0?active:initial;setFields(active);paintImages(active,false);
     $('products').replaceChildren(products);$('closing-actions').replaceChildren(closing);$('pair-nav').replaceChildren(nav,indicator);$('pair-nav').hidden=false;setupLab();
     measure();buildRotary();syncRotary();
+    const detail=$('detail-content'),detailToggle=$('detail-toggle');
+    function setDetail(open){stopRotary();cancelTextMotion();detail.classList.toggle('is-collapsed',!open);detail.inert=!open;detailToggle.setAttribute('aria-expanded',String(open));detailToggle.querySelector('span').textContent=open?'⌃':'⌄';qaBaselines.clear();scheduleQA();}
+    detailToggle.hidden=false;detail.classList.add('is-collapsed');detail.inert=true;detailToggle.setAttribute('aria-expanded','false');
+    detailToggle.addEventListener('click',()=>setDetail(detailToggle.getAttribute('aria-expanded')!=='true'));
+
     let resizeFrame=0;const relayout=()=>{cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>{stopRotary();cancelTextMotion();measure();syncRotary();moveIndicator();scheduleQA()})};
     addEventListener('resize',relayout);if(document.fonts?.status==='loading')document.fonts.ready.then(relayout);
     let lastWidth=$('products').getBoundingClientRect().width;
     if('ResizeObserver' in window)new ResizeObserver(()=>{const w=$('products').getBoundingClientRect().width;if(Math.abs(w-lastWidth)>.1){lastWidth=w;relayout()}}).observe($('products'));
 
-    tabs[active].setAttribute('aria-current','page');moveIndicator();document.body.dataset.pair=pairs[active].id;document.body.dataset.rendered='R3R37';
+    tabs[active].setAttribute('aria-current','page');moveIndicator();document.body.dataset.pair=pairs[active].id;document.body.dataset.rendered='R3R43R4';requestProof(active);
     const qaEnabled=location.hostname==='127.0.0.1'&&new URL(location.href).searchParams.get('qa')==='1';
     let qaTimer=0;const qaBaselines=new Map();
     function scheduleQA(){if(!qaEnabled)return;clearTimeout(qaTimer);qaTimer=setTimeout(recordQA,Math.max(380,imageMs+100,rotaryModes.has(mode)?rotateMs+100:0))}
     function recordQA(){
+      if($('detail-content').classList.contains('is-collapsed')){document.body.dataset.previewQA='DETAILS_COLLAPSED';return;}
       const rect=e=>{const r=e.getBoundingClientRect();return [r.x,r.y+scrollY,r.width,r.height].map(x=>Math.round(x*100)/100)};
-      const nodes=[...document.querySelectorAll('h1,#intro,#decision-question,nav,.product,.product > *, .example > *, .primary .stage-cta-label,.primary .stage-caption,.closing,.closing-actions,.closing-actions > *,#try-section,.try-card,.try-card > *,.try-input,.try-label,#proof-section,.proof-card,.proof-card > *,#objection-section,.objection-card,.objection-row,.objection-answer,footer')].filter(e=>!e.closest('.rotary-root'));
+      const nodes=[...document.querySelectorAll('h1,#intro,#decision-question,nav,#instant-choice,.instant-card,.instant-card > *,.product,.product > *, .example > *, .primary .stage-cta-label,.primary .stage-caption,.closing,.closing-actions,.closing-actions > *,#try-section,.try-card,.try-card > *,.try-input,.try-label,#proof-section,.proof-card,.proof-card > *,#objection-section,.objection-card,.objection-row,.objection-answer,footer')].filter(e=>!e.closest('.rotary-root'));
       const geometry=nodes.map(rect),key=innerWidth+':'+$('products').clientWidth;const base=qaBaselines.get(key)||geometry;qaBaselines.set(key,base);
       const maxDelta=Math.max(0,...geometry.flatMap((r,i)=>r.map((v,j)=>Math.abs(v-base[i][j]))));
       const images=[...document.querySelectorAll('.stage-figure')].filter(e=>!e.closest('.rotary-root')).map(f=>{const img=f.querySelector('.is-base img'),r=rect(f);return {frame:r,image:img?rect(img):null,natural:img?[img.naturalWidth,img.naturalHeight]:null,visible:!!img&&img.complete&&img.naturalWidth>0&&r[3]>0&&img.getBoundingClientRect().height>0&&getComputedStyle(img).visibility==='visible'}});
       const starts=[...document.querySelectorAll('.example-result')].filter(e=>!e.closest('.rotary-root')).map(e=>{const r=document.createRange();r.setStart(e.firstChild,0);r.setEnd(e.firstChild,1);return Math.round((r.getBoundingClientRect().left-e.getBoundingClientRect().left)*100)/100});
       const buttons=[...document.querySelectorAll('.primary')].filter(e=>!e.closest('.rotary-root')).map(e=>{const a=e.querySelector('.stage-cta-label'),c=e.querySelector('.stage-caption');return {height:rect(e)[3],labelHeight:rect(a)[3],gap:Math.round((c.getBoundingClientRect().top-a.getBoundingClientRect().bottom)*100)/100}});
       const ok=images.length===2&&images.every(i=>i.visible)&&maxDelta<=1&&starts.every(x=>Math.abs(x)<=1)&&buttons.every(x=>x.gap>=0&&x.gap<=5)&&fields.every(f=>f.el.childNodes.length===1&&f.el.firstChild===f.node);
-      const report={release:'R3R37',pair:pairs[active].id,width:innerWidth,mode,imageMs,rotateMs,perspective,drumAngle,easing,rotaryFaces:document.body.dataset.rotaryFaces,rotating,reducedMotion:reduce.matches,maxDelta,preloaded:document.body.dataset.preloaded,images,starts,buttons,ok};
-      console.info('R3R37 preview QA',report);document.body.dataset.previewQA=ok?'PASS':'FAIL';
-      fetch('/__tsz_r3r37_qa',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(report),cache:'no-store'}).catch(e=>console.warn('Preview QA report not saved',e));
+      const report={release:'R3R43R4',pair:pairs[active].id,width:innerWidth,mode,imageMs,rotateMs,perspective,drumAngle,easing,rotaryFaces:document.body.dataset.rotaryFaces,rotating,reducedMotion:reduce.matches,maxDelta,preloaded:document.body.dataset.preloaded,images,starts,buttons,ok};
+      console.info('R3R43R4 preview QA',report);document.body.dataset.previewQA=ok?'PASS':'FAIL';
+      fetch('/__tsz_r3r43r4_qa',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(report),cache:'no-store'}).catch(e=>console.warn('Preview QA report not saved',e));
     }
     scheduleQA();
     if('scrollRestoration' in history)history.scrollRestoration='manual';
     addEventListener('popstate',()=>{stopRotary();choose(currentIndex(),false)});
     reduce.addEventListener?.('change',()=>{if(reduce.matches){stopRotary();cancelTextMotion();paintImages(active,false)}});
-  }catch(e){document.body.dataset.rendered='error';console.error('R3R37 render:',e);$('status').textContent='More shopping situations are temporarily unavailable. You can still compare the two tools below.';}
+  }catch(e){document.body.dataset.rendered='error';console.error('R3R43R4 render:',e);$('status').textContent='More shopping situations are temporarily unavailable. You can still compare the two tools below.';}
 })();

@@ -10,17 +10,17 @@
       "options": [
         {
           "appId": "6802814389",
-          "heading": "Picture the evening you are glad you brought that little treat home.",
-          "body": "Keep a way to enter your budget and prices as you shop, so the next little pleasure can be a considered choice rather than a guess.",
-          "pain": "You spot fresh strawberries on your next grocery trip. You can almost taste them after dinner, but you hesitate when you see how full your cart is.",
+          "heading": "Enjoy your groceries. Not the math.",
+          "body": "Set your budget and add item prices as you shop. Keep your remaining budget within reach for your next trip.",
+          "pain": "You came for dinner, not another mental calculation. Can you add those strawberries without going over your budget?",
           "example": "Budget $100 − cart $72.",
           "result": "$28 left to spend",
           "fit": "No bank connection or expense dashboard.",
-          "cta": "Give your next little treat a moment of clarity",
+          "cta": "View Cart Budget Calculator",
           "image": "../assets/appstore-creatives/6802814389/header-45400019-57ab-85b5-8034-fe01bdd0a4e4.png",
           "detailLabel": "Try the web demo",
           "detailAnchor": "cb534-demo",
-          "closeCta": "Leave yourself room for the joys ahead",
+          "closeCta": "Choose Cart Budget Calculator",
           "demo": {
             "kind": "budget",
             "labels": [
@@ -57,24 +57,27 @@
             "A calculator adds prices; this tool shows what remains against your budget.",
             "Best for a trip with a spending limit. If you only compare one item, use the target-price tool."
           ],
-          "future": "Imagine setting your $100 budget and entering $72 of purchases. You see $28 left before you choose those strawberries. You can decide whether they fit.",
-          "belief": "You came to shop for a life you enjoy, not to test how well you can keep a running total in your head.",
-          "consequence": "Without a clear remaining amount, you might leave a treat behind unnecessarily or feel uneasy when you reach the register.",
-          "identity": "Picture that first bite after dinner. If the treat fit your budget, you can enjoy a choice you made with your eyes open. If it did not, you can leave it for another day."
+          "future": "With $28 left, you can decide before checkout.",
+          "belief": "Every item has a price tag.",
+          "consequence": "Your remaining budget does not.",
+          "identity": "Enjoy the treat if it fits, or leave it without second-guessing.",
+          "quickBenefit": "Know what you can still spend.",
+          "quickResult": "$28 left",
+          "quickInvestment": "Keep your budget ready for your next shop."
         },
         {
           "appId": "6804756267",
-          "heading": "Picture opening something you have wanted for a long time.",
-          "body": "Enter your regular and target prices, see the discount needed, and save your comparison. You can prepare your benchmark before the next offer, without automatic price tracking or predictions.",
-          "pain": "You have been looking forward to this purchase. A bright sale sign catches your eye, and for a moment you are not sure whether you love the item or the offer.",
+          "heading": "Love what you bought. Not just the discount.",
+          "body": "Enter the regular price and your target to see the discount needed. Save comparisons for your next purchase.",
+          "pain": "You finally find the coat you wanted. The sale sign is exciting, but is the price right for you?",
           "example": "Regular $120. Target $90.",
           "result": "25% off needed",
           "fit": "No automatic price tracking or sale predictions.",
-          "cta": "Prepare for a purchase you can look forward to",
+          "cta": "View Buy Price Calculator",
           "image": "../assets/appstore-creatives/6804756267/header-65c00019-5985-872b-8002-fce0bf0fb853.png",
           "detailLabel": "Try the web demo",
           "detailAnchor": "bp530-demo",
-          "closeCta": "Keep your own price in mind for the next offer",
+          "closeCta": "Choose Buy Price Calculator",
           "demo": {
             "kind": "discount",
             "labels": [
@@ -104,14 +107,17 @@
             "Start with the price you want, rather than repeatedly testing discount percentages.",
             "Best for a specific item and a target price. It does not track prices or predict sales."
           ],
-          "future": "Imagine setting a $90 target for a $120 item. You see that a 25% discount would reach your target, and you can check an offer against it.",
-          "belief": "You can enjoy the excitement of finding something you love without letting a discount decide what it is worth to you.",
-          "consequence": "If you never set your own target, you may still be questioning the price when the package arrives.",
-          "identity": "Picture opening the box after choosing a price you felt comfortable paying. The pleasure of having it is yours; so is the decision that brought it home."
+          "future": "Your $90 target on a $120 coat means you need 25% off.",
+          "belief": "A discount tells you what the store changed.",
+          "consequence": "It does not tell you what you want to pay.",
+          "identity": "Picture enjoying the coat because you chose the price, not because the sign chose for you.",
+          "quickBenefit": "Set your price before the sale.",
+          "quickResult": "25% off needed",
+          "quickInvestment": "Keep your price target ready for the next sale."
         }
       ],
-      "question": "What would you love to feel on your next shopping trip?",
-      "closeHeading": "Which little pleasure would you like to prepare for?"
+      "question": "What would make your next shopping trip feel better?",
+      "closeHeading": "Which shopping tool would you like to keep ready?"
     },
     {
       "id": "after",
@@ -121,17 +127,17 @@
       "options": [
         {
           "appId": "6804756968",
-          "heading": "Picture the relief of knowing you still have time to decide.",
-          "body": "Record your purchases and return periods, see remaining days and set reminders if you enable notifications. Keep the seller’s actual terms handy for your next decision.",
-          "pain": "You bring home something you were excited about. A few days later, you try it again and wonder whether it really suits you. The receipt is somewhere in a drawer.",
+          "heading": "Give yourself time to change your mind.",
+          "body": "Record your purchase and return period. See remaining days and set reminders if notifications are enabled.",
+          "pain": "You love the lamp in the store. At home, the light feels wrong. You want another evening to decide.",
           "example": "30-day window. 23 days elapsed.",
           "result": "7 days left*",
           "fit": "Check retailer terms. Reminders need permission.",
-          "cta": "Leave yourself a chance to reconsider",
+          "cta": "View Return Deadline Tracker",
           "image": "../assets/appstore-creatives/6804756968/header-62c00019-5985-89e8-802b-b34a8cd50704.png",
           "detailLabel": "Try the web demo",
           "detailAnchor": "rd524-demo",
-          "closeCta": "Prepare for the day your feelings change",
+          "closeCta": "Choose Return Deadline Tracker",
           "demo": {
             "kind": "return",
             "labels": [
@@ -168,24 +174,27 @@
             "Keep multiple items and their remaining days together, with individual reminders if allowed.",
             "Best for purchases you might return. Always check the retailer’s actual return terms."
           ],
-          "future": "Imagine recording a 30-day return window when you buy it. After 23 days, you see seven days remaining in this example and check the retailer’s terms.",
-          "belief": "You can look forward to trying something new without expecting yourself to know exactly how you will feel about it on purchase day.",
-          "consequence": "If the return window slips your mind during a busy week, you may discover that an option you wanted has already expired under the seller’s terms.",
-          "identity": "Picture looking at the date before deciding. You have information to help you consider what you want, while the return option may still be available."
+          "future": "With seven days left in your recorded return period, you can check the seller’s terms before deciding.",
+          "belief": "Your purchase is not always your final decision.",
+          "consequence": "But a forgotten return deadline can take that choice away.",
+          "identity": "Give your future self the chance to choose again.",
+          "quickBenefit": "Keep your return deadline in reach.",
+          "quickResult": "7 days left",
+          "quickInvestment": "Keep your return dates ready before you need them."
         },
         {
           "appId": "6804757195",
-          "heading": "Picture finding a little help on a day you did not plan.",
-          "body": "Record your products and warranty lengths, see expected expiry, and set reminders if you enable notifications. Keep the actual coverage terms available for the day you need them.",
-          "pain": "You reach for your favorite headphones after a long day, looking forward to a quiet moment. They do not work, and you cannot remember when you bought them.",
+          "heading": "When something you love breaks, know where to start.",
+          "body": "Record your product and warranty length to see expected expiry. Set reminders if notifications are enabled.",
+          "pain": "Your favorite headphones stop working just when you want to unwind. Where is that receipt?",
           "example": "12-month warranty. 10 months elapsed.",
           "result": "2 months left*",
           "fit": "Coverage varies. Reminders need permission.",
-          "cta": "Leave yourself a little help for the unexpected",
+          "cta": "View Warranty Deadline Tracker",
           "image": "../assets/appstore-creatives/6804757195/header-6b800019-5985-8acb-8013-76227b978796.png",
           "detailLabel": "See screenshots & details",
           "detailAnchor": "",
-          "closeCta": "Prepare for a day you cannot yet see",
+          "closeCta": "Choose Warranty Deadline Tracker",
           "demo": {
             "kind": "warranty",
             "labels": [
@@ -215,14 +224,17 @@
             "Keep product-specific warranty dates and reminders together rather than scattered calendar entries.",
             "Best for purchases with warranty coverage. It cannot determine whether a repair is covered."
           ],
-          "future": "Imagine recording a 12-month warranty on purchase day. Ten months later, you see two months left in this example and check the actual coverage terms.",
-          "belief": "You cannot know when a favorite thing will stop working, but you can leave your future self a useful starting point today.",
-          "consequence": "Without a record, you may spend that evening searching through old emails and receipts before you can even check your warranty.",
-          "identity": "Picture finding the date you need and knowing where to begin. On an evening when you have little energy left, you may be glad your earlier self took a moment to prepare."
+          "future": "Your record shows two months left in this example. Check the actual warranty coverage.",
+          "belief": "You can leave yourself a record before anything breaks.",
+          "consequence": "You do not want another search through old emails on a difficult day.",
+          "identity": "Imagine the relief of knowing where to begin.",
+          "quickBenefit": "Know when your recorded warranty ends.",
+          "quickResult": "2 months left",
+          "quickInvestment": "Keep warranty dates ready before a repair."
         }
       ],
-      "question": "What would you like to feel after your next purchase?",
-      "closeHeading": "Which reassurance would you like to leave for your future self?"
+      "question": "What would give you peace of mind after you buy?",
+      "closeHeading": "Which tool would you want before the next deadline?"
     },
     {
       "id": "planning",
@@ -232,17 +244,17 @@
       "options": [
         {
           "appId": "6804757287",
-          "heading": "Picture the evening you close the page and enjoy your own time.",
-          "body": "Enter today’s price, your target, and how long you would wait. Keep a way to compare the potential difference with your waiting period, without a prediction of future prices.",
-          "pain": "You open the product page once more. You are excited about owning it, but you keep wondering whether you should buy it today or wait a little longer.",
+          "heading": "Close the tab. Enjoy your evening.",
+          "body": "Enter today’s price, your target, and how long you are willing to wait. Compare the trade-off before your next purchase.",
+          "pain": "You open the same product page again. Your book is waiting, but you still cannot decide whether to buy or wait.",
           "example": "Today $100. Target $80. Wait 14 days.",
           "result": "$20 potential saving",
           "fit": "No live price tracking or sale predictions.",
-          "cta": "Give yourself an evening to look forward to",
+          "cta": "View Buy or Wait Calculator",
           "image": "../assets/appstore-creatives/6804757287/header-e6800019-5985-8b27-8000-bcd87b264bb2.png",
           "detailLabel": "See screenshots & details",
           "detailAnchor": "",
-          "closeCta": "Leave yourself a plan for the next thing you want",
+          "closeCta": "Choose Buy or Wait Calculator",
           "demo": {
             "kind": "wait",
             "labels": [
@@ -279,24 +291,27 @@
             "Compare the potential price difference and your willingness to wait in one decision.",
             "Best when you can delay a purchase. It does not predict future prices or sales."
           ],
-          "future": "Imagine a $100 item, your $80 target, and the 14 days you would wait. You can weigh a possible $20 difference against that time.",
-          "belief": "You can look forward to a purchase without knowing the future price. You can decide what a possible saving is worth in your own time.",
-          "consequence": "Without a plan, the same question might follow you into tomorrow evening, even when you would rather be doing something you enjoy.",
-          "identity": "Picture closing the page with a plan you chose and turning toward the rest of your evening. The purchase can be something to look forward to, not a question you must answer all night."
+          "future": "Compare your $20 potential saving with the 14 days you are willing to wait.",
+          "belief": "You cannot know tomorrow’s price.",
+          "consequence": "You can decide what a possible saving is worth to your time.",
+          "identity": "Close the page with your own plan, and return to what you enjoy.",
+          "quickBenefit": "Weigh a possible saving against your time.",
+          "quickResult": "$20 difference",
+          "quickInvestment": "Keep your price and waiting limit ready."
         },
         {
           "appId": "6822927747",
-          "heading": "Picture opening a package filled with things you truly chose.",
-          "body": "Enter your wanted and owned items, prices and bundle rules. Compare plans within the search limits, so your original wishes can guide your choices.",
-          "pain": "You imagine a little corner of your home filled with things you love. Then you notice a bundle that includes something you already have and something you never wanted.",
+          "heading": "Buy what you love. Not what comes with it.",
+          "body": "Compare your wanted and owned items, prices, and bundle rules. Use your own list for the next offer.",
+          "pain": "You found a bundle with two things you love and another you already own. Is it really the deal you wanted?",
           "example": "Two wanted items at $30 each. Bundle $50.",
           "result": "$10 example saving",
           "fit": "Uses your prices; complex cases may hit a search limit.",
-          "cta": "Make room for the things you look forward to using",
+          "cta": "View Bundlevero",
           "image": "../assets/appstore-creatives/6822927747/header-57800019-6ad9-8d83-8009-77b5d2939282.png",
           "detailLabel": "See screenshots & details",
           "detailAnchor": "",
-          "closeCta": "Leave yourself a way to choose what you love",
+          "closeCta": "Choose Bundlevero",
           "demo": {
             "kind": "bundle",
             "labels": [
@@ -326,17 +341,20 @@
             "Compare plans that include wanted and owned items, not just two totals.",
             "Best when offers overlap or include items you own. Complex cases may reach a search limit."
           ],
-          "future": "Imagine comparing your wanted and owned items under the bundle rules. Two wanted $30 items versus a $50 bundle show a $10 difference when the terms fit.",
-          "belief": "You can enjoy looking for a good deal without letting the offer replace the picture you had of your own home.",
-          "consequence": "If you let a bundle write your list, you may open the next package to find things that take up space but do not mean much to you.",
-          "identity": "Picture opening the box and finding the things you actually wanted. You can look forward to using them because they belong in the life you imagined."
+          "future": "Compare the $60 individual total with the $50 bundle when the terms fit.",
+          "belief": "You can start with your own wish list.",
+          "consequence": "A bundle price alone cannot tell you whether the contents suit you.",
+          "identity": "Imagine opening a box of things you actually chose.",
+          "quickBenefit": "Compare the items you actually want.",
+          "quickResult": "$10 difference",
+          "quickInvestment": "Keep a way to compare your next bundle."
         }
       ],
-      "question": "What would you like to look forward to when you next decide?",
-      "closeHeading": "Which possibility would you like to have within reach?"
+      "question": "What would make your next purchase easier to decide?",
+      "closeHeading": "Which tool would help you make your next choice?"
     }
   ],
-  "release": "R3R37",
+  "release": "R3R43R4",
   "publisher": {
     "name": "Makoto Fukuoka",
     "id": "1817908735"
