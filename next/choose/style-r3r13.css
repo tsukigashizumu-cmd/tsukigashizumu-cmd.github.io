@@ -1,0 +1,148 @@
+*{box-sizing:border-box}
+html{overflow-anchor:none;scrollbar-gutter:stable}
+body{margin:0;background:#111316;color:#f5f2eb;font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1180px;margin:auto;padding:clamp(20px,5vw,64px)}
+a{color:inherit}header{max-width:900px;position:relative}.brand{font-size:14px;color:#c2c5ca}.eyebrow{font-size:12px;letter-spacing:.15em;color:#c3d5bc;margin-top:40px}
+h1{font-size:clamp(32px,6vw,60px);line-height:1.12;margin:12px 0}h2{font-size:clamp(23px,3vw,32px);line-height:1.2;margin:0}h3{font-size:17px;margin:0}
+#intro,.note,#status{color:#c2c5ca}#status:empty{display:none}
+nav:not([hidden]){display:flex;gap:8px;flex-wrap:wrap;margin:28px 0}nav a{padding:8px 14px;border:1px solid #777e85;border-radius:99px;text-decoration:none}nav a[aria-current=page]{background:#d8e9cc;color:#172017;border-color:#d8e9cc}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0;align-items:stretch}
+.product{display:flex;flex-direction:column;gap:16px;padding:clamp(18px,3vw,30px);background:#20252a;border:1px solid #555d63;border-radius:20px;min-width:0;position:relative}
+.product>*{min-width:0;margin:0;flex-shrink:0}.product p,.product h2,.product h3{overflow-wrap:anywhere}.pain{color:#e0e4e2}.fit{font-size:14px;color:#c2c5ca}
+figure{margin:0;position:relative;display:block;width:100%;background:#15191d;border-radius:12px;overflow:hidden;flex:none}
+figure[hidden]{display:none}figure:not(.stage-figure) img{display:block;width:100%;height:auto;object-fit:contain}
+/* In-flow ratio spacer, independent of absolute image layers. */
+.stage-figure::before{content:"";display:block;padding-top:42.857142857%;width:100%}
+.stage-image{position:absolute;inset:0;visibility:hidden;opacity:1;z-index:0;pointer-events:none;background:#15191d}
+.stage-image.is-base{visibility:visible;z-index:1}.stage-image.is-incoming{visibility:visible;z-index:2;animation:stage-image-in var(--image-duration,400ms) ease-in-out both}
+.stage-image img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.image-error{padding:12px;color:#e0e4e2;font-size:14px;text-align:center;margin:0}
+@keyframes stage-image-in{from{opacity:0}to{opacity:1}}@media(prefers-reduced-motion:reduce){.stage-image.is-incoming{animation:none}}
+.example{background:#15191d;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px;position:relative}
+.example>*{margin:0;min-width:0;flex-shrink:0}.example>span{font-size:11px;letter-spacing:.1em;color:#b8c6b2}.example strong{display:block;font-size:clamp(22px,3vw,31px);color:#d8e9cc;line-height:1.2;overflow-wrap:anywhere}
+.stage-text{display:block;min-width:0;text-align:left;overflow-wrap:anywhere}
+.primary{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;text-align:center;background:#d8e9cc;color:#172017;border-radius:10px;padding:12px;text-decoration:none;font-weight:700;line-height:1.3;overflow-wrap:anywhere;position:relative}
+.primary .stage-cta-label{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;font:inherit;margin:0}
+.primary .stage-caption,.primary>span:not(.stage-cta-label){display:block;font-size:12px;font-weight:400;margin:0;line-height:1.3;text-align:center}
+.details{display:block;text-align:center;padding:8px}.closing{margin:32px 0;padding:24px;border:1px solid #555d63;border-radius:20px}.closing h2{margin-bottom:16px}.closing-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.note,footer{font-size:14px}.release{font-size:12px;color:#aeb5b9}a:focus-visible{outline:3px solid #f4cc88;outline-offset:4px}
+@media(max-width:620px){.products,.closing-actions{grid-template-columns:1fr}main{padding:22px}.closing{padding:18px}}
+
+/* The tab keeps the same geometry; only color is interpolated. */
+nav a{transition:none}
+@media(prefers-reduced-motion:reduce){nav a{transition:none}}
+
+/* Outgoing glyphs: paint only, never in the card flow. */
+.stage-ghost-root{position:fixed;inset:0;z-index:10;pointer-events:none;overflow:hidden;contain:strict}
+.stage-ghost{position:absolute;margin:0;min-height:0;min-width:0;max-width:none;box-sizing:border-box;pointer-events:none;background:transparent;border:0;overflow:visible}
+.stage-ghost[hidden]{display:none!important}
+
+/* Calm: only the small underline moves. No color/opacity transitions on content. */
+#pair-nav{position:relative}
+#pair-nav a{background:transparent;color:inherit;border-color:#777e85;position:relative;z-index:1}
+#pair-nav a[aria-current=page]{background:transparent;color:inherit;border-color:#777e85}
+.motion-indicator{position:absolute;top:0;left:0;height:3px;background:#d8e9cc;border-radius:3px;pointer-events:none;z-index:2;transition:transform 180ms ease,width 180ms ease}
+body[data-motion=still] .motion-indicator{transition:none}
+.motion-lab{border:1px solid #555d63;border-radius:12px;padding:12px 16px;margin-top:20px;color:#c2c5ca;font-size:14px}
+.lab-title{margin:0 0 8px;letter-spacing:.08em;font-size:11px}
+.lab-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+.lab-controls select{max-width:100%;background:#20252a;color:#f5f2eb;border:1px solid #777e85;border-radius:6px;padding:6px;font:inherit}
+.lab-controls input{max-width:100%;accent-color:#d8e9cc}.lab-controls output{font-variant-numeric:tabular-nums;min-width:64px}
+.lab-note{font-size:12px;margin:8px 0 0}
+@media(prefers-reduced-motion:reduce){.motion-indicator{transition:none!important}}
+
+/* Rotary laboratory: all faces exist before interaction. Geometry is outside flow. */
+.products{position:relative}
+.rotary-root{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3;isolation:isolate}
+.rotary-root[hidden],.rotary-scene[hidden],.rotary-face[hidden]{display:none!important}
+.rotary-scene{position:absolute;perspective-origin:center;overflow:visible}
+.rotary-rotor{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.rotary-face{position:absolute;inset:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform-origin:center;opacity:1}
+.rotary-face:has(> .product:only-child){grid-template-columns:1fr}
+.rotary-face .product{height:100%;opacity:1;overflow:hidden}
+.products.rotary-running > .product{visibility:hidden}
+.rotary-controls{margin-top:12px;padding-top:12px;border-top:1px solid #555d63}
+@media(max-width:620px){.rotary-face{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.rotary-root{display:none!important}.products.rotary-running > .product{visibility:visible}}
+
+/* 2D belts: clip each moving strip to its stationary viewport. No perspective, scale, or opacity animation. */
+.rotary-root[data-travel=belt] .rotary-scene{overflow:hidden;perspective:none!important;isolation:isolate}
+.rotary-root[data-travel=belt] .rotary-rotor{transform-style:flat}
+.rotary-root[data-travel=belt] .rotary-face{backface-visibility:visible;-webkit-backface-visibility:visible}
+.products.belt-inner-running > .product{visibility:visible}
+.products.belt-inner-running > .product > *{visibility:hidden!important}
+/* Nested image layers declare visibility explicitly; suppress them as well. */
+.products.belt-inner-running > .product .stage-image{visibility:hidden!important}
+.products.belt-inner-running .rotary-scene{border-radius:20px;clip-path:inset(1px round 19px)}
+.products.belt-inner-running .rotary-face .product{background:transparent;border-color:transparent}
+@media(prefers-reduced-motion:reduce){.products.belt-inner-running > .product > *{visibility:visible!important}.products.belt-inner-running > .product .stage-image:not(.is-base){visibility:hidden!important}.products.belt-inner-running > .product .stage-image.is-base{visibility:visible!important}}
+
+.products.rotary-running > .product .stage-image{visibility:hidden!important}
+@media(prefers-reduced-motion:reduce){.products.rotary-running > .product .stage-image.is-base{visibility:visible!important}}
+
+
+/* R3R13 — Rich Calm Finish. Static surfaces, no added content motion. */
+:root{
+  color-scheme:dark;
+  --canvas:#141719;--ink:#edece6;--muted:#b7bfbc;
+  --line:#46524e;--sage:#d8e5ce;--radius:22px;
+}
+body{
+  background:radial-gradient(ellipse 900px 580px at 30% 0%,#242c29 0%,#181d1e 48%,var(--canvas) 100%) no-repeat,var(--canvas);
+  color:var(--ink);font-size:16px;line-height:1.65;
+}
+main{max-width:1180px;padding:clamp(22px,5vw,64px)}
+.brand{color:#c4ccc6;text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.035em;border-bottom:1px solid #697970;padding-bottom:3px}
+.eyebrow{color:#b9ccae;letter-spacing:.19em;font-size:11px;font-weight:650;margin:36px 0 10px}
+h1{font-size:clamp(34px,5.6vw,62px);font-weight:700;letter-spacing:-.045em;line-height:1.08;margin:0 0 16px}
+#intro{max-width:72ch;margin:0;color:#c5ccc7;font-size:clamp(15px,1.7vw,18px);line-height:1.55}
+#pair-nav:not([hidden]){width:fit-content;max-width:100%;padding:5px;gap:5px;margin:26px 0 20px;background:#161d1d;border:1px solid #394842;border-radius:30px;box-shadow:inset 0 1px 2px #0003;isolation:isolate}
+#pair-nav a,#pair-nav a[aria-current=page]{background:transparent;border-color:transparent;font-size:14px;font-weight:600;color:#e1e6e0;padding:9px 15px;line-height:1.45}
+#pair-nav .motion-indicator{height:38px;border-radius:24px;z-index:0;background:linear-gradient(155deg,#47594e,#34443d);border:1px solid #738776;box-shadow:inset 0 1px 0 #d9e8d020;transition:transform 180ms ease,width 180ms ease,height 180ms ease}
+body[data-motion=still] #pair-nav .motion-indicator{transition:none}
+.products,.rotary-face{gap:16px}
+.product{
+  padding:clamp(18px,2.65vw,28px);gap:15px;border-radius:var(--radius);
+  background:linear-gradient(150deg,#293230 0%,#232b2b 43%,#202627 100%);
+  border:1px solid #4b5953;
+  box-shadow:inset 0 1px 0 #e2ead312,0 10px 30px #00000024;
+}
+.product h2{font-size:clamp(23px,2.85vw,32px);letter-spacing:-.028em;font-weight:700;line-height:1.17}
+.pain{color:#d6ddd7;font-size:15px;line-height:1.6}
+figure{border-radius:13px;background:#171e1e;box-shadow:0 0 0 1px #a9bfa32b,0 7px 20px #0003}
+/* Keep the full 7:3 artwork, no cropping or additional image filters. */
+.stage-image{background:#171e1e}
+.example{
+  padding:15px 17px;gap:6px;border-radius:13px;
+  background:linear-gradient(140deg,#17211f,#181f20);
+  border:1px solid #3c4b43;box-shadow:inset 0 1px 0 #c1d7b710;
+}
+.example>span{font-size:10px;font-weight:650;letter-spacing:.145em;color:#adbfaa}
+.example p{font-size:14px;line-height:1.5;color:#d6ddd7}
+.example strong{font-size:clamp(25px,3.25vw,35px);letter-spacing:-.035em;font-weight:700;line-height:1.15;color:#d8e5ce;font-variant-numeric:tabular-nums}
+.benefit{color:#e0e4dd;font-size:15px;line-height:1.55}
+.fit{font-size:13px;color:#b7c1ba;line-height:1.5}
+.product h3{font-size:14px;letter-spacing:.005em;color:#e5e9e0;font-weight:650}
+.primary{
+  background:linear-gradient(165deg,#e0ead7,#c5d7ba);color:#19251e;
+  border:1px solid #d9e7d0;border-radius:12px;padding:12px 14px;gap:4px;
+  box-shadow:inset 0 1px 0 #ffffff60,0 3px 8px #0002;
+  font-size:15px;line-height:1.3;font-weight:700;
+}
+.primary .stage-caption,.primary>span:not(.stage-cta-label){font-size:11px;line-height:1.3;color:#36493b;font-weight:500}
+.primary:active{background:#bacdb0;border-color:#bacdb0;box-shadow:inset 0 1px 3px #0002}
+@media(hover:hover){.primary:hover{background:linear-gradient(165deg,#e8efdf,#d2e1c8)}.details:hover,.brand:hover{color:#e8efdf}}
+.details{font-size:13px;font-weight:550;color:#c9d6c6;text-underline-offset:4px;text-decoration-color:#869b86;padding:5px}
+.closing{border-color:#45534c;border-radius:var(--radius);background:linear-gradient(140deg,#202927,#1a2122);box-shadow:inset 0 1px 0 #c4d6b910;margin:28px 0;padding:clamp(18px,2.6vw,26px)}
+.closing h2{font-size:clamp(22px,2.5vw,28px);line-height:1.2;letter-spacing:-.027em;margin-bottom:15px}
+.note,footer{color:#b7bfbc;font-size:13px}.release{color:#a7b1aa}
+a:focus-visible{outline:2px solid #e6d6a1;outline-offset:4px}
+.motion-lab{background:#181f20;border-color:#3e4b46;border-radius:14px;color:#bec8c1;font-size:12px;padding:12px 14px}.lab-title{color:#a9b9ad;font-size:10px;letter-spacing:.13em}.lab-controls select{background:#252f2c;color:#e3e8df;border-color:#64746b}.lab-note{color:#b7bfba;font-size:11px}
+/* Fixed belt frame must remain the only surface during travel. */
+.products.belt-inner-running .rotary-scene{border-radius:var(--radius);clip-path:inset(1px round 21px)}
+.products.belt-inner-running .rotary-face .product{background:transparent;border-color:transparent;box-shadow:none}
+@media(max-width:620px){main{padding:20px}#pair-nav a,#pair-nav a[aria-current=page]{font-size:12px;padding:8px 11px}#pair-nav:not([hidden]){border-radius:20px}.product{gap:14px}.closing{padding:18px}}
+@media(prefers-reduced-motion:reduce){#pair-nav .motion-indicator{transition:none!important}}
+
+/* R3R13: concise decision prompt and direct product proof. */
+.decision-question{font-size:clamp(15px,1.7vw,19px);font-weight:600;line-height:1.45;color:#d8e5ce;margin:0 0 16px;max-width:100%}.products{margin-top:0}.product .details.stage-text{text-align:center}.product .fit{color:#c1cac3}
