@@ -1,0 +1,326 @@
+{
+  "schemaVersion": 1,
+  "default": "before",
+  "pairs": [
+    {
+      "id": "before",
+      "label": "Before you buy",
+      "headline": "Stop guessing before you pay.",
+      "intro": "The next item in your cart and the price on the shelf are two different decisions. Choose the one you want to make with confidence.",
+      "options": [
+        {
+          "appId": "6802814389",
+          "heading": "I don’t want to spend more than I meant to.",
+          "body": "Set your spending limit and add prices as you shop. See what remains before checkout, on every trip with a budget.",
+          "pain": "You came in for a few things. One more item, then another. At checkout, the total is higher than you expected. Every item had a price tag; none told you how much of your budget was left. Without that number, the next trip can end the same way.",
+          "example": "Budget $100 − cart $72.",
+          "result": "$28 left to spend",
+          "fit": "No bank connection or expense dashboard.",
+          "cta": "Keep my budget in view",
+          "image": "../assets/appstore-creatives/6802814389/header-45400019-57ab-85b5-8034-fe01bdd0a4e4.png",
+          "detailLabel": "Try the web demo",
+          "detailAnchor": "cb534-demo",
+          "closeCta": "I want to shop within my budget",
+          "demo": {
+            "kind": "budget",
+            "labels": [
+              "Budget ($)",
+              "Cart total ($)"
+            ],
+            "defaults": [
+              100,
+              72
+            ],
+            "maxima": [
+              999999.99,
+              999999.99
+            ],
+            "steps": [
+              "0.01",
+              "0.01"
+            ],
+            "resultLabel": "Remaining budget (negative = over)",
+            "help": "Set your spending limit and the total already in your cart."
+          },
+          "evidence": {
+            "rank": {
+              "position": 1,
+              "country": "Russia",
+              "date": "2026-11-17",
+              "archiveAlt": "AppWinners: #1 · Russia · paid · SHOPPING · 2026-11-17",
+              "archiveImage": "./rankdock-achievements/a3fd66cae6653fb90b803c6ed424a1e2f444a1ee9a03a80f94c17bb1343c5296.png",
+              "archiveUrl": "https://appwinners.eu/share/ios/6802814389?date=2026-11-17"
+            }
+          },
+          "objections": [
+            "Start with your spending limit. Add prices as you shop.",
+            "A calculator adds prices; this tool shows what remains against your budget.",
+            "Best for a trip with a spending limit. If you only compare one item, use the target-price tool."
+          ],
+          "future": "Imagine knowing what you can still afford before adding the next item. Leave the store knowing you made the choices yourself."
+        },
+        {
+          "appId": "6804756267",
+          "heading": "I don’t want to wonder if I overpaid.",
+          "body": "Enter the regular price and the price you would pay. See the discount needed and save the comparison for the next sale.",
+          "pain": "You see a sale sign and feel the pressure to decide. Later you wonder whether that price was really worth paying. A percentage tells you how far the store moved its price, not whether it has reached yours. The next sale can bring the same doubt.",
+          "example": "Regular $120. Target $90.",
+          "result": "25% off needed",
+          "fit": "No automatic price tracking or sale predictions.",
+          "cta": "Set a price I can feel good about",
+          "image": "../assets/appstore-creatives/6804756267/header-65c00019-5985-872b-8002-fce0bf0fb853.png",
+          "detailLabel": "Try the web demo",
+          "detailAnchor": "bp530-demo",
+          "closeCta": "I want to buy on my own terms",
+          "demo": {
+            "kind": "discount",
+            "labels": [
+              "Regular price ($)",
+              "Target price ($)"
+            ],
+            "defaults": [
+              120,
+              90
+            ],
+            "maxima": [
+              999999.99,
+              999999.99
+            ],
+            "steps": [
+              "0.01",
+              "0.01"
+            ],
+            "resultLabel": "Discount needed",
+            "help": "Enter the listed price and the price you would actually pay."
+          },
+          "evidence": {
+            "rank": null
+          },
+          "objections": [
+            "Enter the regular price and your target. See the discount needed.",
+            "Start with the price you want, rather than repeatedly testing discount percentages.",
+            "Best for a specific item and a target price. It does not track prices or predict sales."
+          ],
+          "future": "Imagine walking past an offer without second-guessing yourself, or buying because the price meets a threshold you chose."
+        }
+      ],
+      "question": "Which regret would you rather leave behind: spending too much, or paying too much?",
+      "closeHeading": "What would make your next checkout feel better?"
+    },
+    {
+      "id": "after",
+      "label": "After you buy",
+      "headline": "Which deadline matters more to you?",
+      "intro": "The purchase is over. The time you have to act is not. Keep the date visible before it slips out of mind.",
+      "options": [
+        {
+          "appId": "6804756968",
+          "heading": "I don’t want to miss my chance to return it.",
+          "body": "Record items and their return periods, check days remaining, and set individual reminders if permitted. Check the retailer’s actual terms.",
+          "pain": "You bought something that didn’t quite work for you. You meant to take it back. Then the receipt went into a drawer and ordinary life took over. The return period keeps running even when the purchase is out of sight.",
+          "example": "30-day window. 23 days elapsed.",
+          "result": "7 days left*",
+          "fit": "Check retailer terms. Reminders need permission.",
+          "cta": "Keep my return window in view",
+          "image": "../assets/appstore-creatives/6804756968/header-62c00019-5985-89e8-802b-b34a8cd50704.png",
+          "detailLabel": "Try the web demo",
+          "detailAnchor": "rd524-demo",
+          "closeCta": "I want to keep my return options open",
+          "demo": {
+            "kind": "return",
+            "labels": [
+              "Return period (days)",
+              "Days elapsed"
+            ],
+            "defaults": [
+              30,
+              23
+            ],
+            "maxima": [
+              3650,
+              3650
+            ],
+            "steps": [
+              "1",
+              "1"
+            ],
+            "resultLabel": "Days remaining (negative = past)",
+            "help": "Simple elapsed days only; check the retailer’s actual deadline."
+          },
+          "evidence": {
+            "rank": {
+              "position": 1,
+              "country": "Russia",
+              "date": "2026-11-24",
+              "archiveAlt": "AppWinners: #1 · Russia · paid · SHOPPING · 2026-11-24",
+              "archiveImage": "./rankdock-achievements/b7893464face33190fb8cccd603fdf68907c9a5a1b93bee5671d2ef7eeaadc32.png",
+              "archiveUrl": "https://appwinners.eu/share/ios/6804756968?date=2026-11-24"
+            }
+          },
+          "objections": [
+            "Record a purchase and its return period. Check days remaining.",
+            "Keep multiple items and their remaining days together, with individual reminders if allowed.",
+            "Best for purchases you might return. Always check the retailer’s actual return terms."
+          ],
+          "future": "Imagine checking one place and seeing how much time you have to act. Make your return decision while the option may still be open."
+        },
+        {
+          "appId": "6804757195",
+          "heading": "I don’t want to pay for a repair that might be covered.",
+          "body": "Record products and warranty lengths, check expected expiry, and set individual reminders if permitted. Coverage depends on the actual terms.",
+          "pain": "Something you bought stops working. You remember there was a warranty, but not when it ends. Now you’re searching for paperwork while facing a possible repair bill. A warranty date is easy to lose among everything else you have to remember.",
+          "example": "12-month warranty. 10 months elapsed.",
+          "result": "2 months left*",
+          "fit": "Coverage varies. Reminders need permission.",
+          "cta": "Keep my warranty dates in view",
+          "image": "../assets/appstore-creatives/6804757195/header-6b800019-5985-8acb-8013-76227b978796.png",
+          "detailLabel": "See screenshots & details",
+          "detailAnchor": "",
+          "closeCta": "I want to check my warranty first",
+          "demo": {
+            "kind": "warranty",
+            "labels": [
+              "Warranty (months)",
+              "Months elapsed"
+            ],
+            "defaults": [
+              12,
+              10
+            ],
+            "maxima": [
+              1200,
+              1200
+            ],
+            "steps": [
+              "1",
+              "1"
+            ],
+            "resultLabel": "Months remaining (negative = past)",
+            "help": "Whole-month illustration only; actual expiry depends on terms and dates."
+          },
+          "evidence": {
+            "rank": null
+          },
+          "objections": [
+            "Record a product and its warranty length. Check expected expiry.",
+            "Keep product-specific warranty dates and reminders together rather than scattered calendar entries.",
+            "Best for purchases with warranty coverage. It cannot determine whether a repair is covered."
+          ],
+          "future": "Imagine having the expected expiry at hand before deciding how to handle a repair. One less thing to reconstruct when something goes wrong."
+        }
+      ],
+      "question": "Which worry would you rather put to rest: a missed return, or an overlooked warranty?",
+      "closeHeading": "Which purchase would you like to feel more secure about?"
+    },
+    {
+      "id": "planning",
+      "label": "Plan a purchase",
+      "headline": "Make the purchase decision before you pay.",
+      "intro": "A lower price and a better bundle are not the same thing. Choose the decision you want to understand.",
+      "options": [
+        {
+          "appId": "6804757287",
+          "heading": "I’m tired of wondering whether to buy now.",
+          "body": "Enter today’s price, your target and your willingness to wait. Compare the potential difference before deciding; no future prices are predicted.",
+          "pain": "You find something you want. Buy now and you might see a better price later. Wait and you might spend weeks thinking about it. The price difference alone doesn’t tell you what that waiting is worth to you.",
+          "example": "Today $100. Target $80. Wait 14 days.",
+          "result": "$20 potential saving",
+          "fit": "No live price tracking or sale predictions.",
+          "cta": "Make peace with my timing",
+          "image": "../assets/appstore-creatives/6804757287/header-e6800019-5985-8b27-8000-bcd87b264bb2.png",
+          "detailLabel": "See screenshots & details",
+          "detailAnchor": "",
+          "closeCta": "I want to decide when to buy",
+          "demo": {
+            "kind": "wait",
+            "labels": [
+              "Today’s price ($)",
+              "Target price ($)"
+            ],
+            "defaults": [
+              100,
+              80
+            ],
+            "maxima": [
+              999999.99,
+              999999.99
+            ],
+            "steps": [
+              "0.01",
+              "0.01"
+            ],
+            "resultLabel": "Potential price difference",
+            "help": "Price difference only; the app also compares your willingness to wait."
+          },
+          "evidence": {
+            "rank": {
+              "position": 7,
+              "country": "United States",
+              "date": "2026-11-17",
+              "archiveAlt": "AppWinners: #7 · the United States · paid · SHOPPING · 2026-11-17",
+              "archiveImage": "./rankdock-achievements/b7f15388152cb8a7cfc9bd54ff06fddee8d5471df46ae71451b2000ef61665fa.png",
+              "archiveUrl": "https://appwinners.eu/share/ios/6804757287?date=2026-11-17"
+            }
+          },
+          "objections": [
+            "Start with today’s price, your target and how long you would wait.",
+            "Compare the potential price difference and your willingness to wait in one decision.",
+            "Best when you can delay a purchase. It does not predict future prices or sales."
+          ],
+          "future": "Imagine making a decision you can explain to yourself: how much you could save at your target price, and how long you would be willing to wait."
+        },
+        {
+          "appId": "6822927747",
+          "heading": "I don’t want to buy extras I never wanted.",
+          "body": "Enter wanted and owned items, prices and bundle rules. Compare purchase plans using your own inputs; complex cases may reach a search limit.",
+          "pain": "A bundle looks like an opportunity. Some of it is exactly what you wanted; some of it you already own. You start adding up overlapping offers, wondering whether the deal is actually a deal for you. The bundle’s label does not answer that question.",
+          "example": "Two wanted items at $30 each. Bundle $50.",
+          "result": "$10 example saving",
+          "fit": "Uses your prices; complex cases may hit a search limit.",
+          "cta": "Choose the bundle that fits me",
+          "image": "../assets/appstore-creatives/6822927747/header-57800019-6ad9-8d83-8009-77b5d2939282.png",
+          "detailLabel": "See screenshots & details",
+          "detailAnchor": "",
+          "closeCta": "I want to buy what I actually need",
+          "demo": {
+            "kind": "bundle",
+            "labels": [
+              "Separate total ($)",
+              "Bundle price ($)"
+            ],
+            "defaults": [
+              60,
+              50
+            ],
+            "maxima": [
+              999999.99,
+              999999.99
+            ],
+            "steps": [
+              "0.01",
+              "0.01"
+            ],
+            "resultLabel": "Bundle difference (negative = costs more)",
+            "help": "Simple equivalent-item comparison; the app also handles owned items and bundle rules."
+          },
+          "evidence": {
+            "rank": null
+          },
+          "objections": [
+            "Start with the items you want, prices and bundle conditions.",
+            "Compare plans that include wanted and owned items, not just two totals.",
+            "Best when offers overlap or include items you own. Complex cases may reach a search limit."
+          ],
+          "future": "Imagine seeing which plan fits the things you actually want, instead of letting the offer decide what goes into your purchase."
+        }
+      ],
+      "question": "Which doubt would you rather resolve: whether to wait, or whether the bundle is worth it?",
+      "closeHeading": "Which decision would you rather feel settled about?"
+    }
+  ],
+  "release": "R3R18",
+  "publisher": {
+    "name": "Makoto Fukuoka",
+    "id": "1817908735"
+  }
+}
