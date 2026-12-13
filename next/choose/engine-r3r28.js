@@ -5,15 +5,15 @@
   const $=id=>document.getElementById(id);
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   try{
-    const [config,catalog]=await Promise.all([get('scenarios-r3r18.json'),get('../data/apps.json')]);
-    if(config.release!=='R3R18'||document.body.dataset.release!=='R3R18'||config.schemaVersion!==1||!Array.isArray(config.pairs)||!Array.isArray(catalog.apps))throw Error('schema');
+    const [config,catalog]=await Promise.all([get('scenarios-r3r28.json'),get('../data/apps.json')]);
+    if(config.release!=='R3R28'||document.body.dataset.release!=='R3R28'||config.schemaVersion!==1||!Array.isArray(config.pairs)||!Array.isArray(catalog.apps))throw Error('schema');
     const apps=new Map(catalog.apps.map(a=>[String(a.id),a]));
     if(!config.publisher||config.publisher.name!==catalog.developerName||String(config.publisher.id)!==String(catalog.developerId))throw Error('publisher mismatch');
     const keys=new Set();
     for(const pair of config.pairs){
       if(!/^[a-z]+$/.test(pair.id)||keys.has(pair.id)||!pair.label||!pair.headline||!pair.intro||!pair.question||!pair.closeHeading||!Array.isArray(pair.options)||pair.options.length!==2||pair.options[0].appId===pair.options[1].appId)throw Error('pair');
       keys.add(pair.id);
-      for(const o of pair.options){const a=apps.get(o.appId);if(!/^\d+$/.test(o.appId)||!a||!a.name||!o.heading||!o.body||!o.pain||!o.future||!o.example||!o.result||!o.fit||!o.cta||!o.closeCta||!o.detailLabel||!/^[-a-z0-9]*$/.test(o.detailAnchor)||!new RegExp('^\\.\\./assets/appstore-creatives/'+o.appId+'/header-[a-f0-9-]+\\.png$').test(o.image))throw Error('app');const u=new URL(a.appStoreUrl);if(u.origin!=='https://apps.apple.com'||!u.pathname.startsWith('/us/app/')||!u.pathname.endsWith('/id'+o.appId))throw Error('link');const d=o.demo;if(!d||!['budget','discount','return','warranty','wait','bundle'].includes(d.kind)||!['labels','defaults','maxima','steps'].every(k=>Array.isArray(d[k])&&d[k].length===2)||!d.resultLabel||!d.help)throw Error('demo schema');if(!o.evidence||!(o.evidence.rank===null||(Number.isInteger(o.evidence.rank.position)&&o.evidence.rank.position>0&&['Russia','United States'].includes(o.evidence.rank.country)&&/^\d{4}-\d{2}-\d{2}$/.test(o.evidence.rank.date))))throw Error('evidence schema');if(!Array.isArray(o.objections)||o.objections.length!==3||!o.objections.every(v=>typeof v==='string'&&v.trim()))throw Error('objections schema');}
+      for(const o of pair.options){const a=apps.get(o.appId);if(!/^\d+$/.test(o.appId)||!a||!a.name||!o.heading||!o.body||!o.pain||!o.belief||!o.consequence||!o.future||!o.identity||!o.example||!o.result||!o.fit||!o.cta||!o.closeCta||!o.detailLabel||!/^[-a-z0-9]*$/.test(o.detailAnchor)||!new RegExp('^\\.\\./assets/appstore-creatives/'+o.appId+'/header-[a-f0-9-]+\\.png$').test(o.image))throw Error('app');const u=new URL(a.appStoreUrl);if(u.origin!=='https://apps.apple.com'||!u.pathname.startsWith('/us/app/')||!u.pathname.endsWith('/id'+o.appId))throw Error('link');const d=o.demo;if(!d||!['budget','discount','return','warranty','wait','bundle'].includes(d.kind)||!['labels','defaults','maxima','steps'].every(k=>Array.isArray(d[k])&&d[k].length===2)||!d.resultLabel||!d.help)throw Error('demo schema');if(!o.evidence||!(o.evidence.rank===null||(Number.isInteger(o.evidence.rank.position)&&o.evidence.rank.position>0&&['Russia','United States'].includes(o.evidence.rank.country)&&/^\d{4}-\d{2}-\d{2}$/.test(o.evidence.rank.date))))throw Error('evidence schema');if(!Array.isArray(o.objections)||o.objections.length!==3||!o.objections.every(v=>typeof v==='string'&&v.trim()))throw Error('objections schema');}
     }
     const pairs=config.pairs;
     const currentIndex=()=>{const q=new URLSearchParams(location.search).get('pair');const i=pairs.findIndex(p=>p.id===q);return i<0?pairs.findIndex(p=>p.id===config.default):i};
@@ -109,7 +109,7 @@
       });
       fig.append(...layers);figures.push({layers,timer:0});return fig;
     }
-    // R3R18: local-only interactive illustrations. No network/storage in input handlers.
+    // R3R28: local-only interactive illustrations. No network/storage in input handlers.
     const demoState=new Map(), demoPanels=[];
     const usd=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
     const percent=new Intl.NumberFormat('en-US',{maximumFractionDigits:2});
@@ -174,7 +174,7 @@
       const el=make('article',null,'product');const ex=make('div',null,'example');
       ex.append(make('span','ILLUSTRATIVE EXAMPLE'),field('p',vals('example'),'example-copy'),field('strong',vals('result'),'example-result'));
       const detail=field('a',vals('detailLabel'),'details','detail-label'),urls=opts.map(o=>'../apps/'+o.appId+'/'+(o.detailAnchor?'#'+o.detailAnchor:''));detail.href=urls[active];links.push({el:detail,urls});
-      el.append(field('h2',vals('heading')),field('p',vals('pain'),'pain'),field('p',vals('future'),'future'),figure(opts),ex,field('p',vals('body'),'benefit'),field('p',vals('fit'),'fit'),field('h3',opts.map(o=>apps.get(o.appId).name)),action(opts,'card-cta'),detail);
+      el.append(field('h2',vals('heading')),field('p',vals('pain'),'pain'),field('p',opts.map(o=>o.belief+' '+o.consequence),'reframe'),field('p',opts.map(o=>o.future+' '+o.identity),'future'),figure(opts),ex,field('p',vals('body'),'benefit'),field('p',vals('fit'),'fit'),field('h3',opts.map(o=>apps.get(o.appId).name)),action(opts,'card-cta'),detail);
       products.append(el);closing.append(action(opts,'closing-cta'));
     }
     // Decode all six images before enabling tabs. Leave static fallback visible meanwhile.
@@ -339,14 +339,14 @@
       if(rotating){queued={index,push};return;}
       if(index===active)return;
       const previous=active;
-      if(push){const url=new URL(location.href);url.searchParams.set('pair',pairs[index].id);url.searchParams.set('r','R3R18');history.pushState(null,'',url);}
+      if(push){const url=new URL(location.href);url.searchParams.set('pair',pairs[index].id);url.searchParams.set('r','R3R28');history.pushState(null,'',url);}
       const changed=prepareText(fields.filter(f=>!f.el.closest('#try-section,#proof-section,#objection-section')&&f.values[index]!==f.node.data));
       setFields(index);paintImages(index,mode==='soft'||mode==='cinematic');active=index;animateText(changed);rotateTo(previous,index);
       tabs.forEach((a,i)=>{if(i===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
       document.body.dataset.pair=pairs[active].id;moveIndicator();scheduleQA();
     }
     const nav=document.createDocumentFragment();
-    pairs.forEach((p,i)=>{const a=make('a',p.label);const u=new URL(location.href);u.searchParams.set('pair',p.id);u.searchParams.set('r','R3R18');a.href=u.href;
+    pairs.forEach((p,i)=>{const a=make('a',p.label);const u=new URL(location.href);u.searchParams.set('pair',p.id);u.searchParams.set('r','R3R28');a.href=u.href;
       a.addEventListener('click',e=>{if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();choose(i,true)});tabs.push(a);nav.append(a);});
     active=initial<0?active:initial;setFields(active);paintImages(active,false);
     $('products').replaceChildren(products);$('closing-actions').replaceChildren(closing);$('pair-nav').replaceChildren(nav,indicator);$('pair-nav').hidden=false;setupLab();
@@ -356,7 +356,7 @@
     let lastWidth=$('products').getBoundingClientRect().width;
     if('ResizeObserver' in window)new ResizeObserver(()=>{const w=$('products').getBoundingClientRect().width;if(Math.abs(w-lastWidth)>.1){lastWidth=w;relayout()}}).observe($('products'));
 
-    tabs[active].setAttribute('aria-current','page');moveIndicator();document.body.dataset.pair=pairs[active].id;document.body.dataset.rendered='R3R18';
+    tabs[active].setAttribute('aria-current','page');moveIndicator();document.body.dataset.pair=pairs[active].id;document.body.dataset.rendered='R3R28';
     const qaEnabled=location.hostname==='127.0.0.1'&&new URL(location.href).searchParams.get('qa')==='1';
     let qaTimer=0;const qaBaselines=new Map();
     function scheduleQA(){if(!qaEnabled)return;clearTimeout(qaTimer);qaTimer=setTimeout(recordQA,Math.max(380,imageMs+100,rotaryModes.has(mode)?rotateMs+100:0))}
@@ -369,13 +369,13 @@
       const starts=[...document.querySelectorAll('.example-result')].filter(e=>!e.closest('.rotary-root')).map(e=>{const r=document.createRange();r.setStart(e.firstChild,0);r.setEnd(e.firstChild,1);return Math.round((r.getBoundingClientRect().left-e.getBoundingClientRect().left)*100)/100});
       const buttons=[...document.querySelectorAll('.primary')].filter(e=>!e.closest('.rotary-root')).map(e=>{const a=e.querySelector('.stage-cta-label'),c=e.querySelector('.stage-caption');return {height:rect(e)[3],labelHeight:rect(a)[3],gap:Math.round((c.getBoundingClientRect().top-a.getBoundingClientRect().bottom)*100)/100}});
       const ok=images.length===2&&images.every(i=>i.visible)&&maxDelta<=1&&starts.every(x=>Math.abs(x)<=1)&&buttons.every(x=>x.gap>=0&&x.gap<=5)&&fields.every(f=>f.el.childNodes.length===1&&f.el.firstChild===f.node);
-      const report={release:'R3R18',pair:pairs[active].id,width:innerWidth,mode,imageMs,rotateMs,perspective,drumAngle,easing,rotaryFaces:document.body.dataset.rotaryFaces,rotating,reducedMotion:reduce.matches,maxDelta,preloaded:document.body.dataset.preloaded,images,starts,buttons,ok};
-      console.info('R3R18 preview QA',report);document.body.dataset.previewQA=ok?'PASS':'FAIL';
-      fetch('/__tsz_r3r18_qa',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(report),cache:'no-store'}).catch(e=>console.warn('Preview QA report not saved',e));
+      const report={release:'R3R28',pair:pairs[active].id,width:innerWidth,mode,imageMs,rotateMs,perspective,drumAngle,easing,rotaryFaces:document.body.dataset.rotaryFaces,rotating,reducedMotion:reduce.matches,maxDelta,preloaded:document.body.dataset.preloaded,images,starts,buttons,ok};
+      console.info('R3R28 preview QA',report);document.body.dataset.previewQA=ok?'PASS':'FAIL';
+      fetch('/__tsz_r3r28_qa',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(report),cache:'no-store'}).catch(e=>console.warn('Preview QA report not saved',e));
     }
     scheduleQA();
     if('scrollRestoration' in history)history.scrollRestoration='manual';
     addEventListener('popstate',()=>{stopRotary();choose(currentIndex(),false)});
     reduce.addEventListener?.('change',()=>{if(reduce.matches){stopRotary();cancelTextMotion();paintImages(active,false)}});
-  }catch(e){document.body.dataset.rendered='error';console.error('R3R18 render:',e);$('status').textContent='More shopping situations are temporarily unavailable. You can still compare the two tools below.';}
+  }catch(e){document.body.dataset.rendered='error';console.error('R3R28 render:',e);$('status').textContent='More shopping situations are temporarily unavailable. You can still compare the two tools below.';}
 })();
