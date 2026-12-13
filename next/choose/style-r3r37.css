@@ -81,7 +81,7 @@ body[data-motion=still] .motion-indicator{transition:none}
 @media(prefers-reduced-motion:reduce){.products.rotary-running > .product .stage-image.is-base{visibility:visible!important}}
 
 
-/* R3R36 — Rich Calm Finish. Static surfaces, no added content motion. */
+/* R3R37 — Rich Calm Finish. Static surfaces, no added content motion. */
 :root{
   color-scheme:dark;
   --canvas:#141719;--ink:#edece6;--muted:#b7bfbc;
@@ -144,10 +144,10 @@ a:focus-visible{outline:2px solid #e6d6a1;outline-offset:4px}
 @media(max-width:620px){main{padding:20px}#pair-nav a,#pair-nav a[aria-current=page]{font-size:12px;padding:8px 11px}#pair-nav:not([hidden]){border-radius:20px}.product{gap:14px}.closing{padding:18px}}
 @media(prefers-reduced-motion:reduce){#pair-nav .motion-indicator{transition:none!important}}
 
-/* R3R36: concise decision prompt and direct product proof. */
+/* R3R37: concise decision prompt and direct product proof. */
 .decision-question{font-size:clamp(15px,1.7vw,19px);font-weight:600;line-height:1.45;color:#d8e5ce;margin:0 0 16px;max-width:100%}.products{margin-top:0}.product .details.stage-text{text-align:center}.product .fit{color:#c1cac3}
 
-/* R3R36: two compact interactive examples, separate from the moving product stage. */
+/* R3R37: two compact interactive examples, separate from the moving product stage. */
 .try-section[hidden]{display:none!important}
 .try-section{margin:28px 0;padding:clamp(18px,2.6vw,26px);border:1px solid #45534c;border-radius:var(--radius);background:linear-gradient(140deg,#202927,#1a2122);box-shadow:inset 0 1px 0 #c4d6b910}
 .try-section h2{font-size:clamp(23px,2.5vw,28px);letter-spacing:-.027em}
@@ -162,30 +162,30 @@ a:focus-visible{outline:2px solid #e6d6a1;outline-offset:4px}
 .try-reset{align-self:flex-start;background:transparent;color:#d8e5ce;border:1px solid #65776b;border-radius:7px;padding:7px 12px;min-height:36px;font:inherit;font-size:12px;cursor:pointer}
 @media(max-width:620px){.try-panels{grid-template-columns:1fr}.try-section{padding:16px}}
 
-/* R3R36: compact, stationary proof section; no external media fetch on this page. */
+/* R3R37: compact, stationary proof section; no external media fetch on this page. */
 .proof-section[hidden]{display:none!important}
 .proof-section{margin:28px 0;padding:clamp(18px,2.6vw,26px);border:1px solid #45534c;border-radius:var(--radius);background:linear-gradient(140deg,#202927,#1a2122);box-shadow:inset 0 1px 0 #c4d6b910}
 .proof-section h2{font-size:clamp(23px,2.5vw,28px);letter-spacing:-.027em;margin:0}.proof-intro,.proof-note{color:#c5ccc7;font-size:14px;margin:8px 0 16px}.proof-note{font-size:12px;line-height:1.5;margin:14px 0}
 .proof-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}.proof-card{background:#192220;border:1px solid #46544d;border-radius:14px;padding:clamp(12px,2vw,19px);display:flex;flex-direction:column;gap:10px;min-width:0}.proof-card>*{margin:0;min-width:0;flex-shrink:0}.proof-name{font-size:16px;color:#edece6;line-height:1.35}.proof-record{font-size:14px;color:#d8e5ce;line-height:1.5;font-variant-numeric:tabular-nums}.proof-card a,.proof-publisher a{color:#d8e5ce;font-size:13px;text-underline-offset:3px;line-height:1.5;overflow-wrap:anywhere}.proof-official{margin-top:auto!important;border-top:1px solid #46544d;padding-top:10px}.proof-publisher{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center;border-top:1px solid #46544d;padding-top:12px;color:#c5ccc7;font-size:13px}.proof-publisher p{margin:0}.proof-gallery{font-weight:650}
 @media(max-width:620px){.proof-panels{grid-template-columns:1fr}.proof-section{padding:16px}}
 
-/* R3R36: concise answers; static surfaces with no disclosure motion. */
+/* R3R37: concise answers; static surfaces with no disclosure motion. */
 .objection-section[hidden]{display:none!important}
 .objection-section{margin:28px 0;padding:clamp(18px,2.6vw,26px);border:1px solid #45534c;border-radius:var(--radius);background:linear-gradient(140deg,#202927,#1a2122);box-shadow:inset 0 1px 0 #c4d6b910}
 .objection-section h2{font-size:clamp(23px,2.5vw,28px);letter-spacing:-.027em;margin:0}.objection-intro{color:#c5ccc7;font-size:14px;margin:8px 0 16px}
 .objection-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}.objection-card{background:#192220;border:1px solid #46544d;border-radius:14px;padding:clamp(12px,2vw,19px);display:flex;flex-direction:column;gap:12px;min-width:0}.objection-name{font-size:16px;color:#edece6;line-height:1.35;margin:0}.objection-row{border-top:1px solid #3c4b43;padding-top:10px;min-width:0}.objection-question{font-size:13px;font-weight:650;line-height:1.4;color:#d8e5ce;margin:0 0 5px}.objection-answer{font-size:13px;line-height:1.5;color:#d6ddd7;margin:0;overflow-wrap:anywhere}
 @media(max-width:620px){.objection-panels{grid-template-columns:1fr}.objection-section{padding:16px}}
 
-/* R3R36: attainable emotional outcome, fixed in the shared field layout. */
+/* R3R37: attainable emotional outcome, fixed in the shared field layout. */
 .product .future{color:#d8e5ce;font-size:15px;font-weight:600;line-height:1.55;border-left:2px solid #78917a;padding-left:12px;overflow-wrap:anywhere}
 
 /* Five emotional angles, three live paragraphs; all share existing stage measurement. */
 .product .reframe{color:#d6ddd7;font-size:15px;line-height:1.6;overflow-wrap:anywhere}
 
-/* R3R36: your two possible futures; static surfaces, no new animation. */
+/* R3R37: your two possible futures; static surfaces, no new animation. */
 .product .reframe,.product .future{padding:14px 15px;border-radius:12px;line-height:1.55;overflow-wrap:anywhere}
 .product .reframe{background:#202827;border:1px dashed #76827a;color:#d6ddd7;font-weight:400}
 .product .future{background:linear-gradient(145deg,#293b30,#22312a);border:1px solid #78917a;border-left:3px solid #9eb897;color:#e1ecd9;font-weight:500}
 .product .reframe::before,.product .future::before{display:block;font-size:10px;letter-spacing:.10em;font-weight:650;margin-bottom:8px;line-height:1.4}
-.product .reframe::before{content:"YOUR USUAL MOMENT";color:#c1cbc3}
-.product .future::before{content:"YOUR NEXT POSSIBILITY";color:#d8e5ce}
+.product .reframe::before{content:"WHAT YOU MIGHT FACE";color:#c1cbc3}
+.product .future::before{content:"WHAT YOU CAN LOOK FORWARD TO";color:#d8e5ce}
