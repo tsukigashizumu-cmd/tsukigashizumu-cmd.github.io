@@ -1,5 +1,5 @@
 {
-  "release": "R4R14",
+  "release": "R4R20",
   "publisher": "1817908735",
   "sourceDate": "2026-10-28T02:54:55Z",
   "groups": {
@@ -2013,5 +2013,46 @@
       "answer": "No. It is a game about checking stock, earning in-game money and choosing upgrades.",
       "when": "When you want a game built around stock checks and upgrades."
     }
+  },
+  "valueCriteria": {
+    "6802814389": "Would seeing your remaining budget as you add items help you make choices before checkout?",
+    "6804756267": "Would setting your own target and calculating the required discount help you judge a sale?",
+    "6802308517": "Would checking successive discounts and reopening saved calculations be useful on your shopping trips?",
+    "6804757287": "Would weighing the current price against your target and waiting time help you decide when to buy?",
+    "6821840147": "Would comparing the two cart totals help you judge whether adding an item for shipping is worthwhile?",
+    "6822927747": "Would comparing a bundle against the items you actually want make the offer easier to judge?",
+    "6803001339": "Would comparing different package sizes on the same unit basis help you choose at the shelf?",
+    "6762347699": "Would keeping unit-price entries to revisit help when you shop for familiar items?",
+    "6804760060": "Would comparing prices after discounts and tax and saving the result help with your next purchase?",
+    "6820674560": "Would comparing the quantity you can actually use, rather than the package weight alone, matter to you?",
+    "6758993822": "Would having your own recorded prices to consult help you judge future offers?",
+    "6804756043": "Would knowing the whole-pack count and remaining quantity help you plan a purchase?",
+    "6760823598": "Would reusing familiar items and arranging shopping lists save you from rebuilding them?",
+    "6804756535": "Would resetting the same grocery checklist make recurring trips easier to prepare for?",
+    "6826459096": "Would checking your recorded quantities and locations help before you buy more household stock?",
+    "6804756968": "Would keeping return periods together with purchase dates and optional reminders suit the way you shop?",
+    "6804757195": "Would having recorded warranty periods and optional reminders help you consult your purchase records later?",
+    "6808427228": "Would keeping your maintenance and fuel entries together be useful when you need to consult vehicle records?",
+    "6781131521": "Would having a choice aid for a small gap in your day help you start something?",
+    "6781817734": "Would choosing from meals you have saved help when you are deciding what to eat?",
+    "6795788626": "Would seeing chosen time represented as a growing mine shaft make recording it meaningful to you?",
+    "6794575766": "Would collecting small moments give you a way to revisit experiences you want to remember?",
+    "6775229100": "Would recording stimuli and energy give you a useful personal record to look back on?",
+    "6768180849": "Would choosing your own breathing rhythm and session preferences be something you would use?",
+    "6796486391": "Would a guided preparation sequence and pause screen be useful as part of your own plan?",
+    "6772130038": "Would reusing prompt templates and consulting their history help with your recurring AI tasks?",
+    "6781497015": "Would marking a specific spot on an image make it easier to communicate changes?",
+    "6774479410": "Would adding visual marks to screenshots help when you need to show someone where to look?",
+    "6787928513": "Would trimming and exporting recordings for App Store previews fit your publishing workflow?",
+    "6767983547": "Would making wallpapers from your chosen colors, photos and text be enjoyable to you?",
+    "6798447816": "Would keeping cargo handling records and exporting them fit the work you need to document?",
+    "6786129971": "Would having your next contact and waiting time prepared help with your follow-up plans?",
+    "6825565448": "Would comparing barcode data, OCR candidates and supplied reference values fit your label review work?",
+    "6778138017": "Would changing glowing knot patterns for its own sake be something you enjoy returning to?",
+    "6769388691": "Would a fictional choice quiz and its playful result be an experience you want to try?",
+    "6763169050": "Would a small game of scooping pudding and deciding when to stop be fun for your breaks?",
+    "6761338604": "Would configuring a puzzle board and piece probabilities make timed rounds more interesting to you?",
+    "6765972725": "Would rolling dice and growing an in-game business be a game you want to revisit?",
+    "6768219693": "Would checking virtual stock and earning in-game upgrades be a satisfying way to play during a break?"
   }
 }
