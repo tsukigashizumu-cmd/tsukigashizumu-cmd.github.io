@@ -1,5 +1,5 @@
 {
-  "release": "R4R12",
+  "release": "R4R14",
   "publisher": "1817908735",
   "sourceDate": "2026-10-28T02:54:55Z",
   "groups": {
@@ -1816,5 +1816,202 @@
     "quiet": "When I want a break without a goal",
     "challenge": "When I feel like a little challenge"
   },
-  "heroImages": {}
+  "heroImages": {},
+  "decisionHelp": {
+    "6802814389": {
+      "question": "Is my regular calculator enough?",
+      "answer": "For a single subtraction, yes. This keeps your budget and item prices together as you add them.",
+      "when": "When you are deciding whether to put one more item in your cart."
+    },
+    "6804756267": {
+      "question": "Why not wait for a price alert?",
+      "answer": "An alert tells you a price changed. This calculates the discount needed to reach the target you enter; it does not track prices.",
+      "when": "Before a sale, when you want to decide the price you would actually accept."
+    },
+    "6802308517": {
+      "question": "Can’t I just use a calculator?",
+      "answer": "Yes. The difference is applying two discounts in order, including optional tax, and saving named calculations to reopen.",
+      "when": "When a clearance tag offers an extra percentage off the already reduced price."
+    },
+    "6804757287": {
+      "question": "Will this tell me when prices will fall?",
+      "answer": "No. It puts today’s price, your target and your waiting time side by side so you can make your own decision.",
+      "when": "When an item is on sale but still above the price you wanted."
+    },
+    "6821840147": {
+      "question": "Is free shipping always worth adding an item?",
+      "answer": "Not necessarily. Compare the entered totals with and without the extra item, instead of looking at the shipping fee alone.",
+      "when": "When your cart is just short of a free-shipping threshold."
+    },
+    "6822927747": {
+      "question": "Is the bundle automatically a better deal?",
+      "answer": "No. Compare the items you actually want with the offer using the prices and rules you enter.",
+      "when": "When a bundle includes things you did not originally plan to buy."
+    },
+    "6803001339": {
+      "question": "Can I just compare the shelf prices?",
+      "answer": "If quantities match, that may be enough. This puts different package sizes on the same unit basis.",
+      "when": "When the larger and smaller packs have different prices and quantities."
+    },
+    "6762347699": {
+      "question": "What is different from a one-off calculation?",
+      "answer": "You can compare the unit prices you enter and review saved entries later. They are not current store quotes.",
+      "when": "When you see another pack and want to revisit your earlier comparison."
+    },
+    "6804760060": {
+      "question": "Why not use the unit price on the shelf?",
+      "answer": "A shelf label may be enough. This compares the prices and quantities you enter after discounts and tax, and saves comparisons.",
+      "when": "When two packs have different quantities and different discounts."
+    },
+    "6820674560": {
+      "question": "Why not compare the weight on the label?",
+      "answer": "That works for whole-pack weight. This uses the usable quantity you estimate or measure, including losses you enter.",
+      "when": "When part of the pack will be trimmed or discarded."
+    },
+    "6758993822": {
+      "question": "Is this a live price tracker?",
+      "answer": "No. It gives you a reference from products, shops and prices you recorded yourself.",
+      "when": "When you spot a price and want to compare it with your own earlier records."
+    },
+    "6804756043": {
+      "question": "Can’t I divide the quantity myself?",
+      "answer": "Yes. This gives you the whole-pack count and remainder from the quantities you enter.",
+      "when": "When you need a particular quantity but the store sells only whole packs."
+    },
+    "6760823598": {
+      "question": "Is a paper shopping list enough?",
+      "answer": "If it works for you, yes. This lets you reuse and reorder the items in your lists.",
+      "when": "When you are preparing another trip to a store you visit regularly."
+    },
+    "6804756535": {
+      "question": "Why not write a new grocery list?",
+      "answer": "You can. This keeps regular items in a list you can check off and reset for the next trip.",
+      "when": "When you buy many of the same groceries each week."
+    },
+    "6826459096": {
+      "question": "Will it know what I have at home?",
+      "answer": "No. You maintain the quantities, locations and minimum stock yourself.",
+      "when": "Before replacing an item you might already have in a cupboard."
+    },
+    "6804756968": {
+      "question": "Why not just use my calendar?",
+      "answer": "A calendar can work. This keeps purchase dates and return periods together, with optional reminders. Store terms determine eligibility.",
+      "when": "When you get a receipt for something you may want to return."
+    },
+    "6804757195": {
+      "question": "Is a warranty email enough?",
+      "answer": "If you can easily find it, perhaps. This keeps purchase and warranty dates together, with optional reminders. It does not decide coverage.",
+      "when": "When you buy an appliance or another item with a warranty."
+    },
+    "6808427228": {
+      "question": "Do I need another vehicle log?",
+      "answer": "If your records already work, perhaps not. This keeps entered maintenance and fuel information together.",
+      "when": "When you finish a service visit or record fuel information."
+    },
+    "6781131521": {
+      "question": "Will it do my tasks for me?",
+      "answer": "No. It helps you choose something to begin in a small pocket of time.",
+      "when": "When you have a few minutes but are unsure what to start."
+    },
+    "6781817734": {
+      "question": "Will it plan a healthy diet for me?",
+      "answer": "No. It selects from the meals you have saved yourself.",
+      "when": "When dinner time arrives and your usual options feel equally appealing."
+    },
+    "6795788626": {
+      "question": "Do I have to maintain a streak?",
+      "answer": "No. It turns the time you choose to record into a growing mine shaft without a streak requirement.",
+      "when": "When you want to record a piece of time without chasing a daily target."
+    },
+    "6794575766": {
+      "question": "Is my usual diary enough?",
+      "answer": "If you enjoy it, keep it. This lets you save small experiences and feelings as grains in a collection.",
+      "when": "When a small moment feels worth keeping but you do not want to write a long entry."
+    },
+    "6775229100": {
+      "question": "Will it diagnose why I feel drained?",
+      "answer": "No. It is a personal record of stimuli and remaining energy that you can review for patterns.",
+      "when": "When you want to record how much energy remains after an experience."
+    },
+    "6768180849": {
+      "question": "Why not use a simple timer?",
+      "answer": "A timer may be enough. This lets you choose a breathing rhythm, session length and visual or haptic preferences.",
+      "when": "When you want a short pause with a rhythm you have chosen."
+    },
+    "6796486391": {
+      "question": "Is this a treatment for quitting smoking?",
+      "answer": "No. It provides a guided preparation sequence and a pause screen for the first 72 hours, not medical care or cessation treatment.",
+      "when": "When reviewing the preparation steps before your chosen first day."
+    },
+    "6772130038": {
+      "question": "Can’t I type prompts in my AI chat?",
+      "answer": "Yes. This helps you fill reusable templates, copy prompts and revisit history; it does not generate AI answers.",
+      "when": "When you need a prompt similar to one you have written before."
+    },
+    "6781497015": {
+      "question": "Will this edit my image automatically?",
+      "answer": "No. It gives your instructions a visible location reference; it does not guarantee the actual edit.",
+      "when": "When words alone make it hard to point to one part of an image."
+    },
+    "6774479410": {
+      "question": "Does it control the other person’s device?",
+      "answer": "No. It adds visual marks to an image so you can show where to look or tap.",
+      "when": "When you want to send a screenshot with a specific location marked."
+    },
+    "6787928513": {
+      "question": "Can’t I use my existing video editor?",
+      "answer": "If it fits your workflow, yes. This macOS utility trims recordings and exports MP4 for your preview workflow. Check current Apple requirements.",
+      "when": "When preparing a recorded segment for an App Store preview."
+    },
+    "6767983547": {
+      "question": "Why not use a wallpaper I already have?",
+      "answer": "Keep it if you like it. This is for creating a wallpaper with your own colors, photos and text.",
+      "when": "When you want a different background with elements you choose."
+    },
+    "6798447816": {
+      "question": "Will this guarantee what I get paid?",
+      "answer": "No. It records entered waiting and handling details, quantities and reference amounts for export; amounts are not payment guarantees.",
+      "when": "When you want to keep a reference record of waiting or cargo handling."
+    },
+    "6786129971": {
+      "question": "Will it get me a booking?",
+      "answer": "No. It helps you prepare a contact sequence and waiting time so you have a next step to review.",
+      "when": "When deciding who to contact next after waiting for a reply."
+    },
+    "6825565448": {
+      "question": "Does it certify that a label is correct?",
+      "answer": "No. It compares barcode data, OCR candidates and reference values for human review; OCR can be wrong.",
+      "when": "When checking supplied label values against what was read from the label."
+    },
+    "6778138017": {
+      "question": "What if I don’t want to chase a score?",
+      "answer": "That is the idea. Explore glowing knot patterns without a score or finish line.",
+      "when": "When you want a short break without completing a level."
+    },
+    "6769388691": {
+      "question": "Is the result a real personality assessment?",
+      "answer": "No. Ten fictional choices lead to one of twenty entertainment types.",
+      "when": "When you want a playful quiz rather than a psychological assessment."
+    },
+    "6763169050": {
+      "question": "What do I get from playing?",
+      "answer": "A game about deciding whether to scoop again or stop before caramel appears, not real food or prizes.",
+      "when": "When you want a little game built around one more scoop."
+    },
+    "6761338604": {
+      "question": "Is every round the same fixed board?",
+      "answer": "You can configure the board layout and piece probabilities before playing timed moves.",
+      "when": "When you want to try a puzzle with a different setup."
+    },
+    "6765972725": {
+      "question": "Can I earn real money from the dice?",
+      "answer": "No. Dice, funds and hiring staff are all parts of in-game progression.",
+      "when": "When you want a game about rolling dice and making progression choices."
+    },
+    "6768219693": {
+      "question": "Can I use this to manage a real shop?",
+      "answer": "No. It is a game about checking stock, earning in-game money and choosing upgrades.",
+      "when": "When you want a game built around stock checks and upgrades."
+    }
+  }
 }
