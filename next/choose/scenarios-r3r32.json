@@ -10,17 +10,17 @@
       "options": [
         {
           "appId": "6802814389",
-          "heading": "Let your next small joy find you ready.",
-          "body": "Set your budget and add prices as you shop. Your remaining amount is there when you open the tool and keep your cart updated. Think of the next trip, not just this calculation.",
-          "pain": "You spot the strawberries you would love to share tonight. You reach for them, then wonder how much of your budget is already sitting in the cart.",
+          "heading": "Keep the choices in your cart yours.",
+          "body": "Set your budget, add your prices as you shop, and keep the total up to date. You can keep this way of checking within reach for the next time you want to choose with confidence.",
+          "pain": "You see something that would make tonight special. You reach for it, then stop. Your cart is full, and you cannot remember how much you have already chosen.",
           "example": "Budget $100 − cart $72.",
           "result": "$28 left to spend",
           "fit": "No bank connection or expense dashboard.",
-          "cta": "Give your next shopping trip more room for joy",
+          "cta": "Keep your next cart in your hands",
           "image": "../assets/appstore-creatives/6802814389/header-45400019-57ab-85b5-8034-fe01bdd0a4e4.png",
           "detailLabel": "Try the web demo",
           "detailAnchor": "cb534-demo",
-          "closeCta": "Leave yourself room to choose",
+          "closeCta": "Give yourself the freedom to choose within your budget",
           "demo": {
             "kind": "budget",
             "labels": [
@@ -57,24 +57,24 @@
             "A calculator adds prices; this tool shows what remains against your budget.",
             "Best for a trip with a spending limit. If you only compare one item, use the target-price tool."
           ],
-          "future": "Imagine having your budget tool ready. With $28 left from $100 after a $72 cart, you can decide whether the strawberries fit before adding them.",
-          "belief": "You could wait until a shopping trip like this to look for a way to keep track. But that is the moment you want to enjoy, not another task to fit into it.",
-          "consequence": "You can give yourself a way to check before you reach the register.",
-          "identity": "You might carry them home with a smile, or leave them behind without wondering. You gave yourself the room to choose."
+          "future": "Picture seeing $28 left from your $100 budget after a $72 cart. You can decide whether your next item belongs there, before you reach the checkout.",
+          "belief": "You came here to choose what belongs in your life, not to let uncertainty make that choice for you.",
+          "consequence": "Without a running total, you may put back something you could afford, or buy something you would rather have left behind.",
+          "identity": "Whether you take it home or leave it on the shelf, imagine the quiet pride of knowing the choice was yours."
         },
         {
           "appId": "6804756267",
-          "heading": "Let the price be your choice, too.",
-          "body": "Enter regular and target prices, see the discount needed, and save your comparison. Give your future self a familiar way to judge an offer, without relying on a sale sign.",
-          "pain": "You have been looking forward to bringing something home. Suddenly a sale appears, and your excitement meets a question: is that really the price you want?",
+          "heading": "Make your price a choice, not a reaction.",
+          "body": "Enter your regular and target prices, calculate the required discount, and save the comparison. You can keep your own price standard ready for future choices. It does not track prices or predict sales.",
+          "pain": "You finally see the item you have been wanting. The bright sale sign makes you hesitate: are you about to buy because you want it, or because the offer looks too good to miss?",
           "example": "Regular $120. Target $90.",
           "result": "25% off needed",
           "fit": "No automatic price tracking or sale predictions.",
-          "cta": "Give your future self a price standard",
+          "cta": "Put your own price first",
           "image": "../assets/appstore-creatives/6804756267/header-65c00019-5985-872b-8002-fce0bf0fb853.png",
           "detailLabel": "Try the web demo",
           "detailAnchor": "bp530-demo",
-          "closeCta": "Leave yourself a price you trust",
+          "closeCta": "Keep your price decisions yours",
           "demo": {
             "kind": "discount",
             "labels": [
@@ -104,14 +104,14 @@
             "Start with the price you want, rather than repeatedly testing discount percentages.",
             "Best for a specific item and a target price. It does not track prices or predict sales."
           ],
-          "future": "Imagine having a comparison ready to make: your $90 target for a $120 item needs 25% off. You can check the offer against your own target.",
-          "belief": "You might rush to work it out while the offer is in front of you, then replay the decision after you get home.",
-          "consequence": "You can leave yourself a price standard before that moment arrives.",
-          "identity": "Picture the pleasure of opening what you chose, knowing the price met the standard you set."
+          "future": "Imagine setting your target at $90 for a $120 item. You see that a 25% discount would meet your target. You can compare the offer with your own number.",
+          "belief": "You can decide what a purchase is worth to you before a discount asks for your attention.",
+          "consequence": "If you have no target of your own, every new sale can reopen the same question, even after you have paid.",
+          "identity": "Picture unwrapping what you chose, without wishing the sale sign had made less of the decision for you. Your excitement can belong to the thing itself."
         }
       ],
-      "question": "When your next little joy finds you, what would you love to have ready?",
-      "closeHeading": "What would you like to leave for your next shopping trip?"
+      "question": "What would you like to keep in your own hands before you pay?",
+      "closeHeading": "Which part of your next purchase would you like to keep yours?"
     },
     {
       "id": "after",
@@ -121,17 +121,17 @@
       "options": [
         {
           "appId": "6804756968",
-          "heading": "Leave yourself the freedom to feel differently.",
-          "body": "Record purchases and return periods, check remaining days, and set reminders if you allow notifications. Keep the record ready, and check the retailer’s terms before acting.",
-          "pain": "You bring home the shoes you loved. A few days later you try them again. Something feels different, but your week is already full.",
+          "heading": "Keep the freedom to feel differently tomorrow.",
+          "body": "Record your purchases and return periods, check remaining days, and set reminders if you allow notifications. Follow the retailer’s actual terms. You can leave yourself a way to check before the window closes.",
+          "pain": "You bring home shoes you thought you loved. A week later you try them on again, and that feeling is gone. You want to think, but the receipt is already tucked away.",
           "example": "30-day window. 23 days elapsed.",
           "result": "7 days left*",
           "fit": "Check retailer terms. Reminders need permission.",
-          "cta": "Give yourself time to feel differently",
+          "cta": "Keep your room to change your mind",
           "image": "../assets/appstore-creatives/6804756968/header-62c00019-5985-89e8-802b-b34a8cd50704.png",
           "detailLabel": "Try the web demo",
           "detailAnchor": "rd524-demo",
-          "closeCta": "Leave yourself the freedom to reconsider",
+          "closeCta": "Leave yourself the choice to reconsider",
           "demo": {
             "kind": "return",
             "labels": [
@@ -168,24 +168,24 @@
             "Keep multiple items and their remaining days together, with individual reminders if allowed.",
             "Best for purchases you might return. Always check the retailer’s actual return terms."
           ],
-          "future": "Imagine recording the return period on the day you buy. With seven days left in this example, you can check the terms and decide before the window closes.",
-          "belief": "You may remember the box only after the return window closes. Looking for a deadline tool then cannot bring those days back.",
-          "consequence": "You can prepare for the possibility that your feelings change, even when you are delighted with a purchase.",
-          "identity": "Picture the relief of realizing you still have time to make the choice that feels right for you."
+          "future": "Imagine recording the return period when you buy. In a simple 30-day example after 23 days, you see seven days left to check the retailer’s actual terms and decide.",
+          "belief": "Your feelings can change after you buy. You can leave yourself a way to check how long the retailer gives you to reconsider.",
+          "consequence": "When the actual return window ends, the choice to return under that policy may be gone even if you have only just made up your mind.",
+          "identity": "Picture the relief of being able to act on what you want now, rather than what you thought you wanted last week."
         },
         {
           "appId": "6804757195",
-          "heading": "Leave a little kindness for your difficult days.",
-          "body": "Record your products and warranty lengths, check expected expiry, and set reminders if you allow notifications. Keep the actual coverage terms available too.",
-          "pain": "You reach for your favorite headphones after a long day. Instead of your favorite song, you hear nothing. You did not plan for another thing to worry about.",
+          "heading": "Keep a say in what happens to the things you love.",
+          "body": "Record your products and warranty lengths, check expected expiry, and set reminders if you allow notifications. Keep the actual coverage terms handy. Give yourself a place to start when you need it.",
+          "pain": "You reach for your favorite headphones after a long day. Nothing plays. You wanted a quiet evening, and now you are staring at a pile of old receipts.",
           "example": "12-month warranty. 10 months elapsed.",
           "result": "2 months left*",
           "fit": "Coverage varies. Reminders need permission.",
-          "cta": "Leave yourself somewhere to turn",
+          "cta": "Keep your next step within reach",
           "image": "../assets/appstore-creatives/6804757195/header-6b800019-5985-8acb-8013-76227b978796.png",
           "detailLabel": "See screenshots & details",
           "detailAnchor": "",
-          "closeCta": "Give your future self a little relief",
+          "closeCta": "Leave yourself a way to check your warranty",
           "demo": {
             "kind": "warranty",
             "labels": [
@@ -215,14 +215,14 @@
             "Keep product-specific warranty dates and reminders together rather than scattered calendar entries.",
             "Best for purchases with warranty coverage. It cannot determine whether a repair is covered."
           ],
-          "future": "Imagine opening the warranty record you made when you bought them. You can check the expected expiry and the actual coverage terms before contacting the seller.",
-          "belief": "You might have to search old messages and receipts while wondering what a repair could cost. A tool bought then cannot recreate records you never made.",
-          "consequence": "You can leave yourself somewhere to look before that day arrives.",
-          "identity": "Picture how comforting it could be to find a starting point, when all you wanted was a little peace."
+          "future": "Imagine opening a record you made when you bought them. In a simple 12-month warranty example after 10 months, you see two months remaining to check the actual coverage and contact the seller.",
+          "belief": "You cannot choose when something breaks. You can choose to leave yourself a starting point before that day comes.",
+          "consequence": "If you have to start from memory, you may face another search just when you least want one.",
+          "identity": "Picture the relief of knowing what to check next. You can take that next step instead of wondering where to begin."
         }
       ],
-      "question": "When your feelings change or something breaks, what would you be glad you had prepared?",
-      "closeHeading": "Which little kindness would you leave for that day?"
+      "question": "What freedom would you like to keep after you buy?",
+      "closeHeading": "What would you like to leave within your future reach?"
     },
     {
       "id": "planning",
@@ -232,17 +232,17 @@
       "options": [
         {
           "appId": "6804757287",
-          "heading": "Keep a little more of your life for yourself.",
-          "body": "Enter today’s price, your target and waiting period. Compare the potential difference with your willingness to wait, without predicting prices. Keep that method ready for your next decision.",
-          "pain": "You find something you have wanted for months. You close the page, but the question follows you into dinner: buy now, or wait?",
+          "heading": "Keep your evening yours.",
+          "body": "Enter today’s price, your target and the time you are willing to wait. Compare the potential difference with your waiting period. You can keep your way to decide ready; it does not predict prices.",
+          "pain": "You open the same product page again. You have been thinking about buying it for days. You would rather be enjoying your evening, but the question keeps following you.",
           "example": "Today $100. Target $80. Wait 14 days.",
           "result": "$20 potential saving",
           "fit": "No live price tracking or sale predictions.",
-          "cta": "Give yourself a way to move on",
+          "cta": "Keep your time in your hands",
           "image": "../assets/appstore-creatives/6804757287/header-e6800019-5985-8b27-8000-bcd87b264bb2.png",
           "detailLabel": "See screenshots & details",
           "detailAnchor": "",
-          "closeCta": "Leave yourself more time for life",
+          "closeCta": "Give your future evenings back to yourself",
           "demo": {
             "kind": "wait",
             "labels": [
@@ -279,24 +279,24 @@
             "Compare the potential price difference and your willingness to wait in one decision.",
             "Best when you can delay a purchase. It does not predict future prices or sales."
           ],
-          "future": "Imagine having a tool ready to compare today’s $100 price with your $80 target and the time you are willing to wait. You can weigh that potential $20 difference without knowing the future price.",
-          "belief": "You might open the page again tomorrow, and again the day after. Searching for another way to decide can become one more thing on your mind.",
-          "consequence": "You can give yourself a familiar way to weigh the choice before your next tempting purchase.",
-          "identity": "Picture setting your phone down with a plan and turning back to the people or things you love."
+          "future": "Imagine comparing today’s $100 price with your $80 target and your waiting period. You can weigh the potential $20 difference against your time, without predicting a sale.",
+          "belief": "You cannot choose tomorrow’s price. You can choose how much waiting is worth to you, and when you want to stop.",
+          "consequence": "Without your own plan, a decision that takes a moment to revisit can keep taking little pieces of your day.",
+          "identity": "Picture putting your phone down because you have a plan of your own. The rest of the evening is still yours to enjoy."
         },
         {
           "appId": "6822927747",
-          "heading": "Make room for the things you truly love.",
-          "body": "Enter your wanted and owned items, prices and bundle rules. Compare plans within the app’s search limits. Keep your next choice centered on what you love.",
-          "pain": "You see a bundle with two things you have wanted for ages. The extras look tempting, but you already own some of them. You imagine a box arriving with more than you meant to buy.",
+          "heading": "Keep what you bring home true to you.",
+          "body": "Enter your wanted and owned items, prices and bundle rules. Compare plans within the search limits. You can keep your list at the center of your next decision, rather than letting an offer decide for you.",
+          "pain": "You see a bundle with two things you love and extras you already own. You can almost picture the delivery, but the offer is beginning to reshape what you meant to buy.",
           "example": "Two wanted items at $30 each. Bundle $50.",
           "result": "$10 example saving",
           "fit": "Uses your prices; complex cases may hit a search limit.",
-          "cta": "Give yourself room for the things you love",
+          "cta": "Keep your own wish list at the center",
           "image": "../assets/appstore-creatives/6822927747/header-57800019-6ad9-8d83-8009-77b5d2939282.png",
           "detailLabel": "See screenshots & details",
           "detailAnchor": "",
-          "closeCta": "Leave yourself room for what belongs",
+          "closeCta": "Choose what really belongs in your life",
           "demo": {
             "kind": "bundle",
             "labels": [
@@ -326,17 +326,17 @@
             "Compare plans that include wanted and owned items, not just two totals.",
             "Best when offers overlap or include items you own. Complex cases may reach a search limit."
           ],
-          "future": "Imagine comparing your wanted and owned items against the bundle rules. Two wanted $30 items versus a $50 bundle illustrate a $10 difference when the terms fit.",
-          "belief": "You might try to untangle the offer while you are excited about it. Or accept the seller’s combination because it is simpler than checking your own.",
-          "consequence": "You can have a way to start with what you want and what you already own before the next bundle catches your eye.",
-          "identity": "Picture opening your delivery and feeling that what you chose belongs in your life, not just in someone else’s offer."
+          "future": "Imagine comparing your wanted and owned items under the bundle rules. Two wanted $30 items versus a $50 bundle illustrate a $10 difference when the terms fit. You can judge the whole plan for yourself.",
+          "belief": "Your wish list belongs to you. You can start with what you really want rather than with what a seller has put together.",
+          "consequence": "When the offer sets the starting point, you may find yourself choosing extras you never wanted instead of the things you were excited about.",
+          "identity": "Picture opening your order and recognizing your own choices in it. Your money has gone toward the things you actually wanted."
         }
       ],
-      "question": "When you next find something you love, what would you want within reach?",
-      "closeHeading": "What would you like your future self to have ready?"
+      "question": "What would you like to decide on your own terms?",
+      "closeHeading": "What would you like to keep for yourself?"
     }
   ],
-  "release": "R3R29",
+  "release": "R3R32",
   "publisher": {
     "name": "Makoto Fukuoka",
     "id": "1817908735"
