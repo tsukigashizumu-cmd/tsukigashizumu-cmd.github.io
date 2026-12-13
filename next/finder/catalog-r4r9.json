@@ -1,5 +1,5 @@
 {
-  "release": "R4R4R2",
+  "release": "R4R9",
   "publisher": "1817908735",
   "sourceDate": "2026-10-28T02:54:55Z",
   "groups": {
@@ -39,8 +39,8 @@
       "id": "6802814389",
       "group": "shop",
       "sub": "spend",
-      "choice": "Stay within my cart budget",
-      "headline": "Enjoy your groceries. Not the math.",
+      "choice": "Know what I can still spend at the checkout",
+      "headline": "Enjoy the shop, not the mental math.",
       "benefit": "Set a budget and enter item prices to see what remains.",
       "limit": "Requires entering your own prices; no bank connection.",
       "name": "Cart Budget Calculator",
@@ -57,30 +57,31 @@
         "calm"
       ],
       "ownership": {
-        "before": "At the checkout, you may still be adding up your cart in your head.",
-        "after": "With your budget and item prices entered, the remaining amount is ready to check.",
+        "before": "You reach the register with one last sum running through your head.",
+        "after": "Your entered prices tell you what is left before you reach the register.",
         "byDesire": {
           "confidence": {
-            "headline": "Choose the next item with your budget in view.",
-            "reason": "Make the choice yours, with a clear number for what remains."
+            "headline": "Choose the groceries you love within your own budget.",
+            "reason": "See what remains before adding another item."
           },
           "time": {
-            "headline": "Enjoy your groceries. Not the math.",
-            "reason": "Keep the running total in one place while you shop."
+            "headline": "Give your attention to dinner, not the running total.",
+            "reason": "Enter prices as you shop and keep the tally in one place."
           },
           "calm": {
             "headline": "Know before you reach the register.",
-            "reason": "See what remains as you enter each price."
+            "reason": "Your remaining budget is visible as you enter each price."
           }
-        }
+        },
+        "ready": "Before your next trip, have a place to put your budget."
       }
     },
     {
       "id": "6804756267",
       "group": "shop",
       "sub": "spend",
-      "choice": "Know what discount I need",
-      "headline": "Love what you bought. Not just the discount.",
+      "choice": "Decide what a sale is worth to me",
+      "headline": "Let your own price matter more than the sale sign.",
       "benefit": "Enter a regular price and your target to calculate the required discount.",
       "limit": "Not automatic price tracking or prediction.",
       "name": "Buy Price Calculator",
@@ -96,26 +97,27 @@
         "calm"
       ],
       "ownership": {
-        "before": "A sale sign can leave you wondering whether the price is right for you.",
-        "after": "Your own target price becomes the reference for the discount you need.",
+        "before": "A bright sale label can make it hard to remember what you wanted to pay.",
+        "after": "Your target price gives you a clear discount to look for.",
         "byDesire": {
           "confidence": {
-            "headline": "Love what you bought. Not just the discount.",
-            "reason": "Start with what you would be happy to pay, rather than the advertised percentage."
+            "headline": "Buy at a price you chose, not a price that chose you.",
+            "reason": "Your target tells you the discount you need."
           },
           "calm": {
-            "headline": "Give your next sale a clear stopping point.",
-            "reason": "Calculate the discount needed to reach your chosen price."
+            "headline": "Give yourself a clear line before the sale begins.",
+            "reason": "Compare the required discount with the offer you see."
           }
-        }
+        },
+        "ready": "Have your target ready before the next sale catches your eye."
       }
     },
     {
       "id": "6802308517",
       "group": "shop",
       "sub": "spend",
-      "choice": "Work out two successive discounts",
-      "headline": "See what you'll actually pay.",
+      "choice": "Know the price after two discounts",
+      "headline": "Look past the big numbers on the sale signs.",
       "benefit": "Calculate two successive discounts and optional tax.",
       "limit": "Uses the prices and rates you enter.",
       "name": "Discount Stack",
@@ -131,26 +133,27 @@
         "time"
       ],
       "ownership": {
-        "before": "Two discount signs can make the final cost difficult to judge.",
-        "after": "Enter both rates and optional tax to see the calculated total.",
+        "before": "Two discounts and tax leave you doing arithmetic in the aisle.",
+        "after": "The rates you enter become one calculated total.",
         "byDesire": {
           "confidence": {
-            "headline": "Know what the offer really means.",
-            "reason": "Compare the final amount rather than adding percentages together."
+            "headline": "Know what the deal actually means for your money.",
+            "reason": "Combine the entered discounts and tax into one total."
           },
           "time": {
-            "headline": "Spend your attention on the purchase, not the arithmetic.",
-            "reason": "Let the entered rates produce one calculated price."
+            "headline": "Spend your attention on what you want to buy.",
+            "reason": "Calculate successive discounts without repeating the arithmetic yourself."
           }
-        }
+        },
+        "ready": "Keep a way to check the final price before the next checkout."
       }
     },
     {
       "id": "6804757287",
       "group": "shop",
       "sub": "spend",
-      "choice": "Decide whether to buy now or wait",
-      "headline": "Close the tab. Enjoy your evening.",
+      "choice": "Stop going back and forth about buying now",
+      "headline": "Give yourself permission to close the tab.",
       "benefit": "Compare today's price, your target and how long you can wait.",
       "limit": "Does not predict future prices.",
       "name": "Buy or Wait Calculator",
@@ -167,30 +170,31 @@
         "time"
       ],
       "ownership": {
-        "before": "You may return to the same product page without a clear decision.",
-        "after": "Compare today's price with your target and the time you are willing to wait.",
+        "before": "The same product page keeps asking for your attention.",
+        "after": "Your target price and waiting time sit beside today's price.",
         "byDesire": {
           "confidence": {
-            "headline": "Give your decision a reason you can stand behind.",
-            "reason": "Put your target and waiting period next to today's price."
+            "headline": "Make the choice yours, not the sale timer's.",
+            "reason": "Compare your target, today's price and your waiting window."
           },
           "calm": {
-            "headline": "Leave the tab with a plan.",
-            "reason": "Make the wait an explicit choice, not another unresolved question."
+            "headline": "Let waiting be a decision, not an unfinished thought.",
+            "reason": "See the trade-off without a prediction of tomorrow's price."
           },
           "time": {
-            "headline": "Give your next price check a purpose.",
-            "reason": "Compare your own numbers in one place before deciding."
+            "headline": "Give your evening back to the things you enjoy.",
+            "reason": "Put your price and time considerations together before you decide."
           }
-        }
+        },
+        "ready": "Have a way to weigh your options the next time a price catches your eye."
       }
     },
     {
       "id": "6821840147",
       "group": "shop",
       "sub": "spend",
-      "choice": "Check whether free shipping is worth it",
-      "headline": "Make room for what you meant to buy.",
+      "choice": "Know whether adding an item is worth it",
+      "headline": "Buy what you came for, not what shipping asks of you.",
       "benefit": "Compare cart totals with and without an extra item for free shipping.",
       "limit": "Uses your entered amounts and threshold.",
       "name": "Vekunel",
@@ -206,26 +210,27 @@
         "time"
       ],
       "ownership": {
-        "before": "A free-shipping threshold can tempt you to add something you did not plan to buy.",
-        "after": "Compare the two cart totals before choosing.",
+        "before": "The free-shipping threshold makes another item look tempting.",
+        "after": "You can compare both cart totals before adding anything.",
         "byDesire": {
           "confidence": {
-            "headline": "Keep the purchase about what you actually want.",
-            "reason": "See whether the extra item changes the total in your favor."
+            "headline": "Keep your cart about what you want.",
+            "reason": "Compare the total with and without the extra item."
           },
           "time": {
-            "headline": "Make the shipping decision without another round of mental math.",
-            "reason": "Put both cart totals side by side using your own amounts."
+            "headline": "Make the shipping decision without another round of mental arithmetic.",
+            "reason": "Enter both amounts and the threshold to compare totals."
           }
-        }
+        },
+        "ready": "Have the comparison ready when a cart is just short of free shipping."
       }
     },
     {
       "id": "6822927747",
       "group": "shop",
       "sub": "compare",
-      "choice": "Compare a bundle with separate items",
-      "headline": "Buy what you love. Not what comes with it.",
+      "choice": "Choose the bundle for the things I want",
+      "headline": "Make room for what you actually want to own.",
       "benefit": "Compare desired items and bundle offers using your entered prices and rules.",
       "limit": "Verify inputs and bundle terms; no guarantee of cheapest combination.",
       "name": "Bundlevero",
@@ -241,26 +246,27 @@
         "time"
       ],
       "ownership": {
-        "before": "A bundle may include things you never intended to own.",
-        "after": "Compare the items you want with the bundle terms and separate prices.",
+        "before": "A bundle can make unwanted extras feel like part of the deal.",
+        "after": "Your wanted items become the starting point for comparing offers.",
         "byDesire": {
           "confidence": {
-            "headline": "Buy what you love. Not what comes with it.",
-            "reason": "Use your own list of wanted items as the starting point."
+            "headline": "Choose the things you love, not the extras in the deal.",
+            "reason": "Compare the entered bundle and individual prices for the items you want."
           },
           "time": {
-            "headline": "Give your comparison a place to live.",
-            "reason": "Put the bundle rules and item prices into one comparison."
+            "headline": "Spend less attention untangling offers.",
+            "reason": "Use your own items and bundle rules as a starting point for comparison."
           }
-        }
+        },
+        "ready": "Keep a way to compare the next bundle against your own wish list."
       }
     },
     {
       "id": "6803001339",
       "group": "shop",
       "sub": "compare",
-      "choice": "Compare big and small packs",
-      "headline": "Let the smaller pack surprise you.",
+      "choice": "See which pack gives me more for my money",
+      "headline": "Choose the pack that makes sense for you.",
       "benefit": "Compare package prices on an equal unit basis.",
       "limit": "Uses your entered quantities and prices.",
       "name": "Pack Size Price Compare",
@@ -275,22 +281,23 @@
         "confidence"
       ],
       "ownership": {
-        "before": "Different pack sizes can make the cheaper-looking price misleading.",
-        "after": "Compare the entered prices on the same quantity basis.",
+        "before": "A big pack and a small pack make price tags hard to compare.",
+        "after": "You can see their entered prices on the same unit basis.",
         "byDesire": {
           "confidence": {
-            "headline": "Choose the pack for what you get, not how big it looks.",
-            "reason": "An equal-unit comparison gives you a reference for your choice."
+            "headline": "See beyond the size of the package.",
+            "reason": "Compare the entered prices per equivalent unit before choosing."
           }
-        }
+        },
+        "ready": "Take a common basis for comparison into your next shop."
       }
     },
     {
       "id": "6762347699",
       "group": "shop",
       "sub": "compare",
-      "choice": "Compare several unit prices and save them",
-      "headline": "Choose with a clear price reference.",
+      "choice": "Take my saved unit-price comparisons with me",
+      "headline": "Take your own shopping knowledge with you.",
       "benefit": "Enter prices and quantities, compare unit prices and review saved entries.",
       "limit": "Uses your own recorded prices.",
       "name": "Unit Choice",
@@ -306,26 +313,27 @@
         "time"
       ],
       "ownership": {
-        "before": "Several sizes and prices can be difficult to remember together.",
-        "after": "Your saved unit-price entries give you a reference to revisit.",
+        "before": "You may remember a good price but not the quantity it bought.",
+        "after": "Saved comparisons give you something concrete to revisit.",
         "byDesire": {
           "confidence": {
-            "headline": "Let your own price references guide the choice.",
-            "reason": "Compare quantities on a consistent basis."
+            "headline": "Trust your own recorded comparisons more than a vague memory.",
+            "reason": "Save the unit prices you calculate for later reference."
           },
           "time": {
-            "headline": "Carry your previous comparisons into the next shop.",
-            "reason": "Review saved entries instead of recreating the same comparison."
+            "headline": "Give your next shop a head start.",
+            "reason": "Revisit your saved comparisons instead of starting every calculation from scratch."
           }
-        }
+        },
+        "ready": "Keep a record you can revisit the next time you see a familiar product."
       }
     },
     {
       "id": "6804760060",
       "group": "shop",
       "sub": "compare",
-      "choice": "Compare two unit prices with discounts and tax",
-      "headline": "Know what each unit really costs.",
+      "choice": "Compare unit prices after discounts and tax",
+      "headline": "Keep more of your money for the things you love.",
       "benefit": "Compare two items after discounts and tax, then save comparisons.",
       "limit": "Uses your own inputs, not live store prices.",
       "name": "UnitPrice Cost Compare",
@@ -340,22 +348,23 @@
         "confidence"
       ],
       "ownership": {
-        "before": "A discount or tax can change how two packs compare.",
-        "after": "Compare their entered unit prices after discounts and tax.",
+        "before": "Two packs can look like a bargain until the discounts and tax change the comparison.",
+        "after": "Your entered prices, quantities and adjustments reveal comparable unit costs.",
         "byDesire": {
           "confidence": {
-            "headline": "Look beyond the price on the label.",
-            "reason": "Compare the calculated cost per unit with the adjustments you enter."
+            "headline": "Know what your money is getting you.",
+            "reason": "Compare entered unit costs after discounts and tax, rather than just the shelf prices."
           }
-        }
+        },
+        "ready": "Have a way to compare the next pair of price tags before you choose."
       }
     },
     {
       "id": "6820674560",
       "group": "shop",
       "sub": "compare",
-      "choice": "Compare only the part I can use",
-      "headline": "Pay attention to what you actually get.",
+      "choice": "Know the cost of the part I actually use",
+      "headline": "Make your money count for the part you actually use.",
       "benefit": "Compare prices by usable quantity, accounting for estimated or measured losses.",
       "limit": "Results depend on your usable-quantity inputs.",
       "name": "Nokarvo",
@@ -370,22 +379,23 @@
         "confidence"
       ],
       "ownership": {
-        "before": "The weight you pay for may include parts you cannot use.",
-        "after": "Compare the estimated or measured usable quantities instead.",
+        "before": "The weight on a label may include parts that never reach your plate.",
+        "after": "Your usable-quantity estimates give you a different basis for comparing prices.",
         "byDesire": {
           "confidence": {
-            "headline": "Choose for what makes it into your kitchen.",
-            "reason": "Use the usable amount as your reference, not just the package weight."
+            "headline": "Choose based on what reaches your plate.",
+            "reason": "Compare the cost of the usable portion using your own loss estimates."
           }
-        }
+        },
+        "ready": "Keep a usable-quantity comparison ready for your next food shop."
       }
     },
     {
       "id": "6758993822",
       "group": "shop",
       "sub": "prepare",
-      "choice": "Remember prices at different shops",
-      "headline": "Take your own price history shopping.",
+      "choice": "Remember what I paid at different shops",
+      "headline": "Let your own shopping history guide you.",
       "benefit": "Record products, shops and prices; review unit costs and recorded statistics.",
       "limit": "Not a live market-price service.",
       "name": "Kaidoki Log",
@@ -401,26 +411,27 @@
         "time"
       ],
       "ownership": {
-        "before": "A familiar product may have a price you cannot quite recall.",
-        "after": "Your recorded shop and product prices give you a personal reference.",
+        "before": "A familiar price can be surprisingly hard to recall at the shelf.",
+        "after": "Your recorded products, shops and prices give you a personal reference.",
         "byDesire": {
           "confidence": {
-            "headline": "Trust your own recorded prices more than a vague memory.",
-            "reason": "Review your own unit costs and past entries."
+            "headline": "Give your next choice a memory of its own.",
+            "reason": "Refer to the prices and shops you recorded."
           },
           "time": {
-            "headline": "Take your previous shopping knowledge with you.",
-            "reason": "Keep product and shop price records ready to revisit."
+            "headline": "Save yourself from trying to remember every price tag.",
+            "reason": "Keep recorded prices and unit costs in one place."
           }
-        }
+        },
+        "ready": "Keep today's recorded price as a reference for another day."
       }
     },
     {
       "id": "6804756043",
       "group": "shop",
       "sub": "prepare",
-      "choice": "Know how many packs to buy",
-      "headline": "Bring home enough, without guessing.",
+      "choice": "Come home with the right number of packs",
+      "headline": "Come home with the amount you meant to buy.",
       "benefit": "Calculate whole packs needed and the remaining quantity.",
       "limit": "Uses compatible units and your entered needs.",
       "name": "Pack Quantity Calculator",
@@ -436,26 +447,27 @@
         "time"
       ],
       "ownership": {
-        "before": "Knowing the total amount you need does not always tell you how many packs to buy.",
-        "after": "Enter the quantity needed and pack size to see the whole-pack count and remainder.",
+        "before": "Knowing your required quantity leaves another question: how many whole packs?",
+        "after": "Your entered pack size and needed quantity give you a pack count and remainder.",
         "byDesire": {
           "confidence": {
-            "headline": "Bring home enough, with a reason for the number of packs.",
-            "reason": "See the calculated count and remainder before choosing."
+            "headline": "Choose the number of packs with your actual needs in mind.",
+            "reason": "Enter the quantity you need and the pack size to see whole packs and remainder."
           },
           "time": {
-            "headline": "Make the pack calculation before you reach the shelf.",
-            "reason": "Use your entered quantities to find a whole-pack count."
+            "headline": "Give your shopping trip one less calculation.",
+            "reason": "Work out whole packs from your entered needs before you go."
           }
-        }
+        },
+        "ready": "Have the pack-count calculation ready for your next shopping list."
       }
     },
     {
       "id": "6760823598",
       "group": "shop",
       "sub": "prepare",
-      "choice": "Keep lists for different stores",
-      "headline": "Walk into the store with a plan.",
+      "choice": "Have my list ready for each shop",
+      "headline": "Walk into the shop with room to enjoy it.",
       "benefit": "Create shopping lists, reuse items and reorder them.",
       "limit": "Lists are maintained by you.",
       "name": "ShopSuggest",
@@ -472,30 +484,31 @@
         "calm"
       ],
       "ownership": {
-        "before": "A new shopping trip can start with rebuilding a list from memory.",
-        "after": "Reuse and organize your own lists for the stores you visit.",
+        "before": "Your usual items can be scattered across different shopping lists.",
+        "after": "Lists you maintain can be reused and reordered for each store.",
         "byDesire": {
           "time": {
-            "headline": "Give your next trip a head start.",
-            "reason": "Keep familiar items ready to reuse."
+            "headline": "Bring your own plan to the shop.",
+            "reason": "Reuse and reorder the items you choose."
           },
           "confidence": {
-            "headline": "Walk into the store with a plan of your own.",
-            "reason": "Arrange your lists around the places you actually shop."
+            "headline": "Give yourself a head start before leaving home.",
+            "reason": "Reuse the shopping items you already saved."
           },
           "calm": {
-            "headline": "Carry a list you can check, not a list you have to remember.",
-            "reason": "Keep the items you entered available for the trip."
+            "headline": "Let your list carry the things you need to remember.",
+            "reason": "Keep the items you maintain together for each shop."
           }
-        }
+        },
+        "ready": "Keep your familiar lists ready for the next trip."
       }
     },
     {
       "id": "6804756535",
       "group": "shop",
       "sub": "prepare",
-      "choice": "Reuse my usual grocery list",
-      "headline": "Keep your familiar groceries close.",
+      "choice": "Keep my usual groceries ready to check off",
+      "headline": "Make the familiar shop feel familiar again.",
       "benefit": "Check off your regular items and reset the list for the next trip.",
       "limit": "Not a recipe or meal planner.",
       "name": "Repeat Grocery List",
@@ -511,26 +524,27 @@
         "calm"
       ],
       "ownership": {
-        "before": "Even familiar groceries can mean rewriting the same list.",
-        "after": "Check off your regular items and reset the list for next time.",
+        "before": "The same groceries can mean writing the same list again.",
+        "after": "Your regular list is ready to reset after each trip.",
         "byDesire": {
           "time": {
-            "headline": "Make the usual shop feel less like starting over.",
-            "reason": "Reuse the same grocery checklist on your next trip."
+            "headline": "Start your next shop with a list, not a blank page.",
+            "reason": "Reset your regular list for the next trip."
           },
           "calm": {
-            "headline": "Keep the everyday essentials within reach.",
-            "reason": "Check the items you recorded instead of relying on memory alone."
+            "headline": "Give yourself one less thing to remember at the shelf.",
+            "reason": "Keep your usual items together and check them off as you go."
           }
-        }
+        },
+        "ready": "Have your usual groceries ready to check off next time."
       }
     },
     {
       "id": "6826459096",
       "group": "shop",
       "sub": "prepare",
-      "choice": "Know what is left at home",
-      "headline": "Shop with your cupboards in mind.",
+      "choice": "Know what I already have at home",
+      "headline": "Know what you already have before buying more.",
       "benefit": "Record quantities, locations and minimum stock for household items.",
       "limit": "Manual records, not live inventory.",
       "name": "Nokunera",
@@ -547,30 +561,31 @@
         "calm"
       ],
       "ownership": {
-        "before": "At the store, it can be difficult to remember what is left at home.",
-        "after": "Your recorded quantities and locations give you a reference for the next purchase.",
+        "before": "You can find yourself wondering what is still in the cupboard.",
+        "after": "Your recorded quantities and locations give you a reference before buying.",
         "byDesire": {
           "time": {
-            "headline": "Take your cupboards shopping with you.",
-            "reason": "Review the stock you recorded before making another list."
+            "headline": "Give your next shopping trip a head start at home.",
+            "reason": "Check the quantities and locations you recorded."
           },
           "confidence": {
-            "headline": "Buy with your own stock records in view.",
-            "reason": "Use your entered quantities and minimum levels as a reference."
+            "headline": "Choose what your home needs, not what you vaguely remember.",
+            "reason": "Refer to your recorded stock and minimum amounts."
           },
           "calm": {
-            "headline": "Know where to look before you wonder what is missing.",
-            "reason": "Keep household quantities and locations in one record."
+            "headline": "Give the contents of your cupboards a place in your notes.",
+            "reason": "Keep a personal record of what you have and where it is."
           }
-        }
+        },
+        "ready": "Keep a record of your cupboards that you can consult before the next shop."
       }
     },
     {
       "id": "6804756968",
       "group": "shop",
       "sub": "after",
-      "choice": "Remember when I can return something",
-      "headline": "Give yourself time to change your mind.",
+      "choice": "Keep my freedom to return a purchase",
+      "headline": "Keep the freedom to change your mind.",
       "benefit": "Record purchase dates and return periods, and set optional reminders.",
       "limit": "Retailer terms apply; reminders require permission.",
       "name": "Return Deadline Tracker",
@@ -586,26 +601,27 @@
         "confidence"
       ],
       "ownership": {
-        "before": "A purchase you are unsure about can leave you wondering how long you have to decide.",
-        "after": "Record the return period and purchase date so the deadline is available to check.",
+        "before": "A return window can be difficult to remember after the receipt goes away.",
+        "after": "Your recorded purchase date and return period give you a deadline to check.",
         "byDesire": {
           "calm": {
-            "headline": "Give yourself time to change your mind.",
-            "reason": "Keep the recorded deadline where you can revisit it."
+            "headline": "Give tomorrow's you a date to check.",
+            "reason": "Record the return period and use optional reminders if you choose."
           },
           "confidence": {
-            "headline": "Make the next decision with the return date in view.",
-            "reason": "Use the recorded period as a reference, alongside the retailer's terms."
+            "headline": "Keep your options open after you buy.",
+            "reason": "Refer to your recorded deadline and the retailer's actual terms before deciding."
           }
-        }
+        },
+        "ready": "Record the next purchase while its return details are still in reach."
       }
     },
     {
       "id": "6804757195",
       "group": "shop",
       "sub": "after",
-      "choice": "Remember when a warranty ends",
-      "headline": "Know where to start when something breaks.",
+      "choice": "Have a warranty date ready to check",
+      "headline": "Keep the details of the things you hope to use for years.",
       "benefit": "Record purchases and warranty lengths, with optional reminders.",
       "limit": "Actual coverage depends on terms; reminders require permission.",
       "name": "Warranty Deadline Tracker",
@@ -621,26 +637,27 @@
         "confidence"
       ],
       "ownership": {
-        "before": "When something breaks, its purchase date or warranty period may be hard to find.",
-        "after": "A recorded warranty gives you a date to check when you need it.",
+        "before": "A product can outlast your memory of its warranty.",
+        "after": "Your purchase and warranty records give you a date to revisit.",
         "byDesire": {
           "calm": {
-            "headline": "Keep a place to look when something you love breaks.",
-            "reason": "Record the warranty length before it becomes a question."
+            "headline": "Give yourself somewhere to start if something breaks.",
+            "reason": "Keep the purchase date and warranty length you entered within reach."
           },
           "confidence": {
-            "headline": "Make your next warranty check a little more informed.",
-            "reason": "Bring the recorded expiry date to your review of the actual coverage terms."
+            "headline": "Look after the things you chose to buy.",
+            "reason": "Record warranty dates rather than relying on a memory of the purchase."
           }
-        }
+        },
+        "ready": "Record a warranty when you buy, so the date is there to consult later."
       }
     },
     {
       "id": "6808427228",
       "group": "shop",
       "sub": "after",
-      "choice": "Keep track of my car's maintenance",
-      "headline": "Give your car a little room in your memory.",
+      "choice": "Keep my car’s history where I can find it",
+      "headline": "Give the car you depend on a history you can find.",
       "benefit": "Keep vehicle records, including maintenance and fuel information.",
       "limit": "User-maintained records; check actual service requirements.",
       "name": "IkmahLog: Vehicle Records",
@@ -657,30 +674,31 @@
         "confidence"
       ],
       "ownership": {
-        "before": "Vehicle maintenance and fuel records can end up in different places.",
-        "after": "Keep the information you enter together for future reference.",
+        "before": "Maintenance and fuel details can get scattered over time.",
+        "after": "Your entered vehicle records are together for later reference.",
         "byDesire": {
           "time": {
-            "headline": "Make your next vehicle check easier to start.",
-            "reason": "Revisit your own maintenance and fuel records in one place."
+            "headline": "Give future you a place to look first.",
+            "reason": "Find the maintenance and fuel details you recorded."
           },
           "calm": {
-            "headline": "Give your car a little room in your memory.",
-            "reason": "Keep the recorded details available when you need to look back."
+            "headline": "Keep the history of your car close at hand.",
+            "reason": "Revisit your vehicle records when you need them."
           },
           "confidence": {
-            "headline": "Know what you have recorded before deciding what to check next.",
-            "reason": "Use the history you maintain as a reference, not a service schedule."
+            "headline": "Make your next vehicle decision with your own records in view.",
+            "reason": "Refer to the information you entered rather than guessing about past work."
           }
-        }
+        },
+        "ready": "Keep your next maintenance or fuel record alongside the previous ones."
       }
     },
     {
       "id": "6781131521",
       "group": "life",
       "sub": "time",
-      "choice": "Choose what to start with a few free minutes",
-      "headline": "Spend your five minutes doing, not deciding.",
+      "choice": "Make a little free time count",
+      "headline": "Give those spare minutes a chance to become yours.",
       "benefit": "Use Minpick to shorten the choice of what to start in a small pocket of time.",
       "limit": "A personal choice aid, not automatic task completion.",
       "name": "Minpick",
@@ -696,26 +714,27 @@
         "confidence"
       ],
       "ownership": {
-        "before": "A small pocket of free time can disappear while you decide what to start.",
-        "after": "Use your choice aid to select a starting point for those few minutes.",
+        "before": "A small gap in the day can disappear while you decide what to start.",
+        "after": "You have a choice aid for finding something to begin.",
         "byDesire": {
           "time": {
-            "headline": "Spend your five minutes doing, not deciding.",
-            "reason": "Give that small stretch of time a starting point."
+            "headline": "Make the next little pocket of time yours.",
+            "reason": "Use the tool to help choose what to start."
           },
           "confidence": {
-            "headline": "Choose a next step you can actually begin.",
-            "reason": "Use a short personal decision aid instead of waiting for the perfect plan."
+            "headline": "Choose something to begin instead of weighing every possibility.",
+            "reason": "Use the choice aid when you have a few minutes to spend."
           }
-        }
+        },
+        "ready": "Keep a choice aid ready for the next small gap in your day."
       }
     },
     {
       "id": "6781817734",
       "group": "life",
       "sub": "time",
-      "choice": "Decide what to eat today",
-      "headline": "Let dinner be one less decision.",
+      "choice": "Choose dinner without starting from scratch",
+      "headline": "Give yourself an evening about more than deciding dinner.",
       "benefit": "Choose a meal from your own saved options.",
       "limit": "Not a nutrition or medical recommendation.",
       "name": "MealDrift",
@@ -732,30 +751,31 @@
         "confidence"
       ],
       "ownership": {
-        "before": "The question of what to eat can return every evening.",
-        "after": "Choose from the meal options you have saved.",
+        "before": "The question of what to eat can take up another part of your evening.",
+        "after": "Your own saved meals give you a place to choose from.",
         "byDesire": {
           "time": {
-            "headline": "Let dinner be one less decision.",
-            "reason": "Return to your own saved options instead of starting from nothing."
+            "headline": "Let dinner have a starting point before the evening begins.",
+            "reason": "Choose from meals you already saved."
           },
           "calm": {
-            "headline": "Give the evening a familiar place to start.",
-            "reason": "Choose a meal from your list when deciding feels like another chore."
+            "headline": "Give yourself something familiar to turn to at dinner time.",
+            "reason": "Your own meal options are there to choose from."
           },
           "confidence": {
-            "headline": "Make a dinner choice from meals you already considered.",
-            "reason": "Your own saved options are the basis for the decision."
+            "headline": "Make dinner a choice from things you actually like.",
+            "reason": "Use your saved meal options as the basis for the decision."
           }
-        }
+        },
+        "ready": "Keep your own meal options ready before tomorrow's dinner question."
       }
     },
     {
       "id": "6795788626",
       "group": "life",
       "sub": "time",
-      "choice": "Keep the time I chose for myself",
-      "headline": "Keep a little time that belongs to you.",
+      "choice": "See the time I made for myself",
+      "headline": "Give the time you choose for yourself a visible place.",
       "benefit": "Record chosen time as a growing mine shaft.",
       "limit": "No streak or achievement requirement.",
       "name": "Kizami",
@@ -772,30 +792,31 @@
         "play"
       ],
       "ownership": {
-        "before": "Time you choose for yourself can pass without leaving much of a trace.",
-        "after": "Record that time as a mine shaft that grows with your entries.",
+        "before": "A little time for yourself can pass without leaving a trace.",
+        "after": "The time you record becomes part of a growing mine shaft.",
         "byDesire": {
           "calm": {
-            "headline": "Keep a little time that belongs to you.",
-            "reason": "Your chosen time can have a visible record, without a streak to maintain."
+            "headline": "Let a little time for you leave a trace.",
+            "reason": "Your recorded time becomes part of a growing mine shaft."
           },
           "time": {
-            "headline": "Give the time you set aside a visible place.",
-            "reason": "Record it as part of your growing mine shaft."
+            "headline": "Make those moments yours, even after they pass.",
+            "reason": "Record chosen time and see it represented in the mine."
           },
           "play": {
-            "headline": "Enjoy watching your chosen time take shape.",
-            "reason": "See the mine shaft develop through your own entries, without an achievement goal."
+            "headline": "Enjoy seeing a little world grow from time you chose.",
+            "reason": "Each recorded stretch adds to the mine shaft."
           }
-        }
+        },
+        "ready": "Keep a place to record the next stretch of time you make for yourself."
       }
     },
     {
       "id": "6794575766",
       "group": "life",
       "sub": "reflect",
-      "choice": "Keep small moments from my day",
-      "headline": "Keep the moments you might otherwise forget.",
+      "choice": "Keep the little moments I want to remember",
+      "headline": "Keep the little moments that nobody else saw.",
       "benefit": "Save small experiences and feelings as grains in a collection.",
       "limit": "A personal memory record.",
       "name": "Hitotsubu",
@@ -811,26 +832,27 @@
         "play"
       ],
       "ownership": {
-        "before": "A tiny moment can matter even if you never took a photo.",
-        "after": "Save experiences and feelings as grains in a collection you can revisit.",
+        "before": "Something lovely can happen without anyone taking a picture.",
+        "after": "Your saved experience or feeling becomes a grain you can revisit.",
         "byDesire": {
           "calm": {
-            "headline": "Keep the moments you might otherwise forget.",
-            "reason": "Give small experiences a place in your personal collection."
+            "headline": "Keep a piece of today that matters only to you.",
+            "reason": "Save an experience or feeling as a grain to revisit."
           },
           "play": {
-            "headline": "Enjoy collecting little pieces of your own day.",
-            "reason": "Turn a feeling or experience into a grain you can revisit."
+            "headline": "Give an ordinary day a little treasure of your own.",
+            "reason": "Collect the small experiences you choose to save."
           }
-        }
+        },
+        "ready": "Have a place for the next small joy that you want to remember."
       }
     },
     {
       "id": "6775229100",
       "group": "life",
       "sub": "reflect",
-      "choice": "Record what wears me down",
-      "headline": "Make a little space for your own limits.",
+      "choice": "Notice what feels draining in my day",
+      "headline": "Give your own limits a place in your day.",
       "benefit": "Record stimuli and your remaining energy, and look back at patterns.",
       "limit": "Not a diagnosis; optional paid features may apply.",
       "name": "Quiet Reserve",
@@ -846,26 +868,27 @@
         "time"
       ],
       "ownership": {
-        "before": "It can be difficult to remember which situations left you feeling drained.",
-        "after": "Record stimuli and remaining energy, then look back at your own entries.",
+        "before": "It can be hard to remember which situations felt draining.",
+        "after": "Your records of stimuli and remaining energy give you observations to revisit.",
         "byDesire": {
           "calm": {
-            "headline": "Make a little space for your own limits.",
-            "reason": "Your records can give you something concrete to reflect on."
+            "headline": "Make room to notice what your day feels like.",
+            "reason": "Record stimuli and remaining energy in your own observations."
           },
           "time": {
-            "headline": "Give your energy records a place you can revisit.",
-            "reason": "Keep observations together rather than reconstructing them later."
+            "headline": "Give future you something to look back on.",
+            "reason": "Revisit your recorded observations rather than trying to recall them all."
           }
-        }
+        },
+        "ready": "Keep a personal record available when you want to reflect on your energy."
       }
     },
     {
       "id": "6768180849",
       "group": "life",
       "sub": "reflect",
-      "choice": "Set my own breathing rhythm",
-      "headline": "A little space to breathe at your pace.",
+      "choice": "Take a pause at my own breathing pace",
+      "headline": "Make a quiet pause feel like your own.",
       "benefit": "Choose breathing rhythms, session length and visual or haptic preferences.",
       "limit": "Not medical treatment.",
       "name": "Soft Count",
@@ -881,18 +904,19 @@
         "play"
       ],
       "ownership": {
-        "before": "A pause can feel more comfortable when its pace is your own.",
-        "after": "Choose the rhythm, length and visual or haptic preferences of your session.",
+        "before": "A fixed rhythm may not be the pace you want for a pause.",
+        "after": "You choose the rhythm and length of your session.",
         "byDesire": {
           "calm": {
-            "headline": "A little space to breathe at your pace.",
-            "reason": "Choose a rhythm that suits the pause you want to take."
+            "headline": "Take a moment at a pace you choose.",
+            "reason": "Set your breathing rhythm and session length."
           },
           "play": {
-            "headline": "Make a quiet moment your own.",
-            "reason": "Explore your preferred rhythm and visual or haptic settings."
+            "headline": "Enjoy a quiet moment on your own terms.",
+            "reason": "Choose visual or haptic preferences and your own pace."
           }
-        }
+        },
+        "ready": "Have a rhythm you can choose the next time you want a pause."
       }
     },
     {
@@ -900,7 +924,7 @@
       "group": "life",
       "sub": "reflect",
       "choice": "Prepare for my first three smoke-free days",
-      "headline": "Focus on the next step, not a lifetime.",
+      "headline": "Give your first three smoke-free days a place to begin.",
       "benefit": "A guided 72-hour sequence with preparation and a pause screen for cravings.",
       "limit": "Not a substitute for medical care or cessation treatment.",
       "name": "BreakThree",
@@ -915,22 +939,23 @@
         "calm"
       ],
       "ownership": {
-        "before": "Thinking about every smoke-free day at once may feel daunting.",
-        "after": "Use the preparation steps and pause screen in a guided 72-hour sequence.",
+        "before": "Thinking about every future smoke-free day can feel daunting.",
+        "after": "A preparation sequence and pause screen are available for the first 72 hours.",
         "byDesire": {
           "calm": {
-            "headline": "Focus on the next step, not a lifetime.",
-            "reason": "Use the guided first-three-days sequence as one possible support alongside appropriate care."
+            "headline": "Focus on the first three days rather than every day ahead.",
+            "reason": "Use the guided sequence and pause screen alongside any care you need."
           }
-        }
+        },
+        "ready": "Have the preparation sequence and pause screen available before the first day."
       }
     },
     {
       "id": "6772130038",
       "group": "work",
       "sub": "create",
-      "choice": "Reuse structured AI prompts",
-      "headline": "Keep your ideas moving.",
+      "choice": "Give my AI prompts a reusable starting point",
+      "headline": "Give your ideas a starting point that belongs to you.",
       "benefit": "Fill reusable prompt templates, copy results and revisit history.",
       "limit": "A prompt builder; not an AI answer generator.",
       "name": "PromptDock AI",
@@ -946,26 +971,27 @@
         "time"
       ],
       "ownership": {
-        "before": "Rewriting the same prompt structure can interrupt an idea.",
-        "after": "Fill a reusable template, copy the result and revisit its history.",
+        "before": "Writing the same prompt structure can interrupt the thought you wanted to express.",
+        "after": "Your reusable templates and history give you a place to begin.",
         "byDesire": {
           "create": {
-            "headline": "Keep your ideas moving.",
-            "reason": "Give your instructions a reusable structure without losing your own wording."
+            "headline": "Put your thought into words without starting with an empty prompt.",
+            "reason": "Fill the template you chose and copy the result."
           },
           "time": {
-            "headline": "Start from the prompt structure you already prepared.",
-            "reason": "Fill the fields and copy the result rather than rebuilding the template."
+            "headline": "Keep your attention on the idea, not rebuilding its structure.",
+            "reason": "Reuse templates and revisit your prompt history."
           }
-        }
+        },
+        "ready": "Keep your reusable prompt structures ready for the next idea."
       }
     },
     {
       "id": "6781497015",
       "group": "work",
       "sub": "create",
-      "choice": "Point to a place in an image for AI",
-      "headline": "Show exactly where your idea belongs.",
+      "choice": "Show exactly where I want an image changed",
+      "headline": "Let someone see the exact place you have in mind.",
       "benefit": "Mark a location in an image to communicate what you want changed.",
       "limit": "Does not itself guarantee AI edits.",
       "name": "Herebit",
@@ -981,26 +1007,27 @@
         "time"
       ],
       "ownership": {
-        "before": "Describing a specific spot in an image can take several attempts.",
-        "after": "Mark the location you want to refer to before sharing your instructions.",
+        "before": "Words alone can leave the spot you mean unclear.",
+        "after": "A visible mark gives your image instructions a reference point.",
         "byDesire": {
           "create": {
-            "headline": "Show exactly where your idea belongs.",
-            "reason": "Give your creative direction a visible reference point."
+            "headline": "Make the detail you see visible to someone else.",
+            "reason": "Mark a location in your image to communicate the change you want."
           },
           "time": {
-            "headline": "Spend less of the explanation pointing with words.",
-            "reason": "Mark the relevant location in the image itself."
+            "headline": "Give the next image instruction a clear starting point.",
+            "reason": "Use a visual mark rather than describing the location alone."
           }
-        }
+        },
+        "ready": "Have a way to point to the spot the next time words are not enough."
       }
     },
     {
       "id": "6774479410",
       "group": "work",
       "sub": "create",
-      "choice": "Show someone where to tap or look",
-      "headline": "Make your help easier to follow.",
+      "choice": "Show someone where to look or tap",
+      "headline": "Make your help easier for someone to follow.",
       "benefit": "Add visual marks to images to show where to tap or look.",
       "limit": "Image annotation, not remote device control.",
       "name": "CuePic",
@@ -1016,26 +1043,27 @@
         "time"
       ],
       "ownership": {
-        "before": "A written instruction can leave someone guessing where to tap.",
-        "after": "Add visible marks to the image so the intended spot is clear.",
+        "before": "A written instruction can leave someone searching for the right spot.",
+        "after": "Your marks show where to look or tap in the image.",
         "byDesire": {
           "create": {
-            "headline": "Make your help easier to follow.",
-            "reason": "Put your explanation on the image you want someone to see."
+            "headline": "Show the exact spot you mean.",
+            "reason": "Add visual marks to the image you want to explain."
           },
           "time": {
-            "headline": "Give your next instruction a visual shortcut.",
-            "reason": "Mark where to look or tap rather than describing the location alone."
+            "headline": "Let a marked image carry part of your explanation.",
+            "reason": "Point out where to tap or look with annotations."
           }
-        }
+        },
+        "ready": "Keep a way to mark an image ready for the next time someone asks for help."
       }
     },
     {
       "id": "6787928513",
       "group": "work",
       "sub": "create",
-      "choice": "Prepare an App Store preview video",
-      "headline": "Give your app a clear first impression.",
+      "choice": "Share the part of my app recording I choose",
+      "headline": "Show the part of your app you are proud to share.",
       "benefit": "Trim a recording and export an MP4 for App Store previews.",
       "limit": "macOS utility; check Apple's current requirements.",
       "name": "App Preview MP4",
@@ -1051,26 +1079,27 @@
         "time"
       ],
       "ownership": {
-        "before": "An app recording is not always the clip you want to present.",
-        "after": "Trim the recording and export an MP4 for the preview workflow.",
+        "before": "A full recording may not be the clip you want people to see.",
+        "after": "Your chosen segment can become an exported MP4 for your preview workflow.",
         "byDesire": {
           "create": {
-            "headline": "Show the part of your app you want people to see.",
-            "reason": "Choose the portion of your recording that tells your story."
+            "headline": "Make the moment you want to show the center of the clip.",
+            "reason": "Trim your recording to the segment you choose and export MP4."
           },
           "time": {
-            "headline": "Keep your preview preparation focused on the clip.",
-            "reason": "Trim and export an MP4 from the recording you have."
+            "headline": "Give your next preview a direct path from recording to clip.",
+            "reason": "Choose the segment and export it in your preview workflow."
           }
-        }
+        },
+        "ready": "Keep the export tool ready for the next recording you want to refine."
       }
     },
     {
       "id": "6767983547",
       "group": "work",
       "sub": "create",
-      "choice": "Make a personal phone wallpaper",
-      "headline": "Make your screen feel like yours.",
+      "choice": "Make my screen feel like mine",
+      "headline": "Give your screen a little piece of your personality.",
       "benefit": "Create wallpapers with colors, photos and text.",
       "limit": "Wallpaper creation, not automatic device customization.",
       "name": "Palette Spin",
@@ -1086,26 +1115,27 @@
         "play"
       ],
       "ownership": {
-        "before": "A familiar screen can be an opportunity for something more personal.",
-        "after": "Combine colors, photos and text in a wallpaper you create.",
+        "before": "A familiar screen is an opportunity to make something of your own.",
+        "after": "Your colors, photos and words can become a wallpaper you create.",
         "byDesire": {
           "create": {
-            "headline": "Make your screen feel a little more like you.",
-            "reason": "Choose colors, photos and words for your own wallpaper."
+            "headline": "Make the screen you look at feel a little more like you.",
+            "reason": "Create a wallpaper from your colors, photos and words."
           },
           "play": {
-            "headline": "Enjoy a moment of playing with your own colors.",
-            "reason": "Try combinations and make a wallpaper that feels right to you."
+            "headline": "Enjoy playing with the look of your own screen.",
+            "reason": "Choose colors, photos and text for a wallpaper you make."
           }
-        }
+        },
+        "ready": "Keep a place to make a wallpaper whenever you want a change."
       }
     },
     {
       "id": "6798447816",
       "group": "work",
       "sub": "records",
-      "choice": "Keep a record of waiting and cargo work",
-      "headline": "Keep the work you did from disappearing.",
+      "choice": "Keep the details of my cargo work",
+      "headline": "Give the work you did a record you can return to.",
       "benefit": "Record waiting, cargo handling, quantities and reference amounts; export records.",
       "limit": "Reference amounts are not payment guarantees.",
       "name": "HaulStamp",
@@ -1121,26 +1151,27 @@
         "confidence"
       ],
       "ownership": {
-        "before": "Waiting and handling details may be difficult to reconstruct later.",
-        "after": "Record the quantities, waiting and cargo-handling details, and export your records.",
+        "before": "Waiting and handling details can be hard to reconstruct later.",
+        "after": "Your entered quantities and work details can be exported for reference.",
         "byDesire": {
           "time": {
-            "headline": "Give your work a record you can return to.",
-            "reason": "Keep the details you enter together for later reference."
+            "headline": "Give future you a record of the details that are easy to forget.",
+            "reason": "Record waiting, quantities and handling, then export them for reference."
           },
           "confidence": {
-            "headline": "Keep a reference for the work you recorded.",
-            "reason": "Review the entered quantities and reference amounts without treating them as promised payment."
+            "headline": "Keep the details of your work in your own records.",
+            "reason": "Review entered quantities and reference amounts without assuming a payment guarantee."
           }
-        }
+        },
+        "ready": "Keep a place ready for the next cargo handling record."
       }
     },
     {
       "id": "6786129971",
       "group": "work",
       "sub": "records",
-      "choice": "Prepare for a client cancellation",
-      "headline": "Be ready when a slot opens.",
+      "choice": "Have a next contact ready when plans change",
+      "headline": "Leave yourself somewhere to turn when plans change.",
       "benefit": "Prepare who to contact next and how long to wait for a reply.",
       "limit": "Does not guarantee a booking or income.",
       "name": "TwelveOath",
@@ -1157,30 +1188,31 @@
         "calm"
       ],
       "ownership": {
-        "before": "When you are waiting for a reply, the next contact may be unclear.",
-        "after": "Prepare the next contact and the waiting time you choose.",
+        "before": "Waiting for one reply can leave the next contact undecided.",
+        "after": "Your chosen sequence and waiting time give you a next step to revisit.",
         "byDesire": {
           "time": {
-            "headline": "Know where to turn next.",
-            "reason": "Keep your intended contact sequence ready to revisit."
+            "headline": "Give your next decision a starting point.",
+            "reason": "Keep the contact sequence and waiting time you chose ready to revisit."
           },
           "confidence": {
-            "headline": "Make the next outreach decision with a plan.",
-            "reason": "Use the sequence and waiting time you set as a reference."
+            "headline": "Choose your next step before a reply leaves you waiting.",
+            "reason": "Set your own order of contacts and waiting periods."
           },
           "calm": {
-            "headline": "Leave yourself a next step while you wait.",
-            "reason": "Prepare who to contact next without assuming a reply will arrive."
+            "headline": "Have somewhere to turn when a plan is still uncertain.",
+            "reason": "Refer to the sequence you prepared, without assuming a booking."
           }
-        }
+        },
+        "ready": "Prepare your next contact and waiting time before you need them."
       }
     },
     {
       "id": "6825565448",
       "group": "work",
       "sub": "records",
-      "choice": "Review possible label mismatches",
-      "headline": "Give a questionable label a second look.",
+      "choice": "Check label data with my own judgment",
+      "headline": "Give your careful review a clearer place to begin.",
       "benefit": "Compare barcode data, OCR candidates and supplied reference values.",
       "limit": "Human review required; not certification.",
       "name": "LabelAuditLab",
@@ -1196,26 +1228,27 @@
         "time"
       ],
       "ownership": {
-        "before": "Barcode data, text candidates and reference values may need careful comparison.",
-        "after": "Review the supplied values and candidates side by side.",
+        "before": "Barcode data, candidate text and reference values need careful comparison.",
+        "after": "You can review the supplied values side by side.",
         "byDesire": {
           "confidence": {
-            "headline": "Know what you are checking, not just what was detected.",
-            "reason": "Use the comparison as a starting point for your own review."
+            "headline": "Make your own judgment with the values in view.",
+            "reason": "Compare supplied barcode data, OCR candidates and reference values side by side."
           },
           "time": {
-            "headline": "Keep the comparison together while you review a label.",
-            "reason": "Bring barcode data, OCR candidates and reference values into one workflow."
+            "headline": "Give your next review a place to start.",
+            "reason": "Bring the supplied values together for human comparison."
           }
-        }
+        },
+        "ready": "Keep the review tool available for the next label you need to check."
       }
     },
     {
       "id": "6778138017",
       "group": "play",
       "sub": "quiet",
-      "choice": "Turn glowing patterns with no score",
-      "headline": "Enjoy a moment with nothing to achieve.",
+      "choice": "Enjoy glowing patterns without a goal",
+      "headline": "Not every moment of your life needs a goal.",
       "benefit": "Tap glowing knot tiles to change patterns.",
       "limit": "No score or completion goal.",
       "name": "Knotless",
@@ -1231,26 +1264,27 @@
         "calm"
       ],
       "ownership": {
-        "before": "Even leisure can come with another target to reach.",
-        "after": "Tap glowing knot tiles and explore their patterns without a score or completion goal.",
+        "before": "Even a break can turn into another target to reach.",
+        "after": "Glowing patterns are there to explore without a score or finish line.",
         "byDesire": {
           "play": {
-            "headline": "Enjoy a moment with nothing to achieve.",
-            "reason": "Turn glowing patterns at your own pace; there is no score to chase."
+            "headline": "Enjoy a moment that asks nothing of you.",
+            "reason": "Turn glowing patterns at your own pace, with no score or finish line."
           },
           "calm": {
-            "headline": "Not every moment needs to be productive.",
-            "reason": "Give yourself a quiet kind of play with no completion goal."
+            "headline": "Let a quiet pause be enough.",
+            "reason": "Explore glowing tiles without a completion goal."
           }
-        }
+        },
+        "ready": "Keep a little space on your phone where nothing needs to be achieved."
       }
     },
     {
       "id": "6769388691",
       "group": "play",
       "sub": "quiet",
-      "choice": "Explore my choices in a personality quiz",
-      "headline": "See which choices feel like you.",
+      "choice": "Explore my choices in a fictional quiz",
+      "headline": "Enjoy a little curiosity about the choices you make.",
       "benefit": "Answer ten fictional choice questions to see one of twenty types.",
       "limit": "Entertainment, not a psychological assessment.",
       "name": "Good Person Test",
@@ -1266,26 +1300,27 @@
         "confidence"
       ],
       "ownership": {
-        "before": "A familiar personality quiz can feel like another right-or-wrong test.",
-        "after": "Explore ten fictional choices and see which entertainment type appears.",
+        "before": "A quiz can feel like another test with a right answer.",
+        "after": "Ten fictional choices lead to one of twenty entertainment types.",
         "byDesire": {
           "play": {
-            "headline": "Enjoy seeing where your choices lead.",
-            "reason": "Treat the resulting type as a playful outcome, not a judgment."
+            "headline": "Let yourself wonder what your next choice will reveal.",
+            "reason": "Ten fictional choices lead to one of twenty entertainment types."
           },
           "confidence": {
-            "headline": "Explore your own choices without a verdict on your character.",
-            "reason": "See one of the fictional types as entertainment, not assessment."
+            "headline": "Explore your choices without treating them as a verdict.",
+            "reason": "Enjoy the fictional quiz rather than a psychological assessment."
           }
-        }
+        },
+        "ready": "Keep a fictional quiz ready for a moment of playful curiosity."
       }
     },
     {
       "id": "6763169050",
       "group": "play",
       "sub": "challenge",
-      "choice": "Play a quick push-your-luck game",
-      "headline": "Enjoy the little thrill of one more scoop.",
+      "choice": "Enjoy the suspense of one more scoop",
+      "headline": "Give your break one more delicious little decision.",
       "benefit": "Scoop pudding and stop before caramel appears.",
       "limit": "A game, not real food or rewards.",
       "name": "PuddingScoop",
@@ -1300,22 +1335,23 @@
         "play"
       ],
       "ownership": {
-        "before": "A small break may be all the time you want to spend on a game.",
-        "after": "Try scooping pudding and choose when to stop before caramel appears.",
+        "before": "Sometimes a short playful distraction is all you want.",
+        "after": "You choose whether to scoop again or stop before caramel appears.",
         "byDesire": {
           "play": {
-            "headline": "Enjoy one more little scoop.",
-            "reason": "Make the stop-or-continue decision in a playful pudding game."
+            "headline": "Enjoy the suspense of one more scoop.",
+            "reason": "Choose to scoop again or stop before caramel appears."
           }
-        }
+        },
+        "ready": "Keep a tiny game ready for the next moment you want to play."
       }
     },
     {
       "id": "6761338604",
       "group": "play",
       "sub": "challenge",
-      "choice": "Design my own block puzzle rules",
-      "headline": "Play a puzzle on your own terms.",
+      "choice": "Make a block puzzle with my own rules",
+      "headline": "Make your next puzzle your kind of challenge.",
       "benefit": "Configure board layout and piece probabilities, then play timed moves.",
       "limit": "A configurable block puzzle.",
       "name": "Bacchus Karma",
@@ -1331,26 +1367,27 @@
         "create"
       ],
       "ownership": {
-        "before": "A fixed puzzle may not offer the kind of challenge you want today.",
-        "after": "Configure the board and piece probabilities, then play timed moves.",
+        "before": "A fixed board may not be the puzzle you feel like playing.",
+        "after": "You can choose the layout and piece probabilities before timed moves.",
         "byDesire": {
           "play": {
-            "headline": "Make your next puzzle your kind of challenge.",
-            "reason": "Choose a configuration and see how the timed moves play out."
+            "headline": "Enjoy a challenge that starts with your own choices.",
+            "reason": "Choose the layout and piece probabilities before timed moves."
           },
           "create": {
-            "headline": "Create a board that feels like your own experiment.",
-            "reason": "Adjust the layout and piece probabilities before playing."
+            "headline": "Make a puzzle that feels like your own creation.",
+            "reason": "Configure the board and probabilities, then try your chosen rules."
           }
-        }
+        },
+        "ready": "Have a puzzle you can configure before the next round."
       }
     },
     {
       "id": "6765972725",
       "group": "play",
       "sub": "challenge",
-      "choice": "Grow a team by rolling dice",
-      "headline": "Enjoy watching your little team grow.",
+      "choice": "See my team grow with each roll",
+      "headline": "Enjoy seeing where the next roll takes your little team.",
       "benefit": "Roll dice, collect in-game funds and hire staff.",
       "limit": "In-game progression, not real earnings.",
       "name": "Jiiya Roll",
@@ -1366,21 +1403,22 @@
       ],
       "ownership": {
         "before": "Sometimes you want a game where the next roll is the whole point.",
-        "after": "Roll dice, collect in-game funds and hire staff as you progress.",
+        "after": "Dice rolls, in-game funds and staff choices become your progression.",
         "byDesire": {
           "play": {
-            "headline": "See where your next roll takes you.",
-            "reason": "Enjoy the in-game progression and staff choices, without real-world earnings."
+            "headline": "See what the next roll brings to your team.",
+            "reason": "Roll dice, collect in-game funds and choose staff as you progress."
           }
-        }
+        },
+        "ready": "Keep a small dice game ready for your next break."
       }
     },
     {
       "id": "6768219693",
       "group": "play",
       "sub": "challenge",
-      "choice": "Build an automated inventory game",
-      "headline": "Turn a tiny task into a growing system.",
+      "choice": "Watch my little shop grow in a game",
+      "headline": "Enjoy watching a little shop grow through your choices.",
       "benefit": "Tap to check stock, earn in-game money and buy upgrades.",
       "limit": "A game, not a business inventory tool.",
       "name": "Stockout Zero",
@@ -1395,34 +1433,36 @@
         "play"
       ],
       "ownership": {
-        "before": "A short game can be a chance to watch a little system grow.",
-        "after": "Tap to check stock, earn in-game money and choose upgrades.",
+        "before": "A short break can be a chance to play with a growing system.",
+        "after": "Your stock checks and in-game upgrades shape the shop in the game.",
         "byDesire": {
           "play": {
-            "headline": "Enjoy watching your little shop grow.",
-            "reason": "Choose in-game upgrades as you play, without managing a real business."
+            "headline": "Make a few choices and see what your shop becomes.",
+            "reason": "Check stock and use in-game money for upgrades in the game."
           }
-        }
+        },
+        "ready": "Keep a little shop to play with when you want a break."
       }
     }
   ],
   "desires": {
-    "confidence": "Make choices I feel good about",
-    "time": "Make more room in my day",
-    "calm": "Feel a little more at ease",
-    "create": "Make something that feels like mine",
-    "play": "Enjoy a moment for myself"
+    "confidence": "End the day feeling good about my choices",
+    "time": "Have more time for what I love",
+    "calm": "Have a little less on my mind",
+    "create": "Make something of my own",
+    "play": "Enjoy a moment just for me"
   },
   "situations": {
-    "spend": "Make a spending decision",
-    "compare": "Compare products or offers",
-    "prepare": "Prepare for my next shop",
-    "after": "Keep track after buying",
-    "time": "Make room for my time",
-    "reflect": "Take care of my everyday self",
-    "create": "Make or explain something",
-    "records": "Keep important work records",
-    "quiet": "Play or explore quietly",
-    "challenge": "Enjoy a small challenge"
-  }
+    "spend": "When I am about to spend",
+    "compare": "When two offers look tempting",
+    "prepare": "When I am getting ready to shop",
+    "after": "When I want to look after what I own",
+    "time": "When a few spare minutes open up",
+    "reflect": "When I want to pause and reflect",
+    "create": "When an idea is ready to take shape",
+    "records": "When I want to remember the work I did",
+    "quiet": "When I want a break without a goal",
+    "challenge": "When I feel like a little challenge"
+  },
+  "heroImages": {}
 }
