@@ -76,7 +76,7 @@
         "ready": "Before your next trip, have a place to put your budget."
       },
       "closing": {
-        "futureHeadline": "Your next grocery trip can start with a budget, not a guess.",
+        "futureHeadline": "Know what you can still afford before checkout.",
         "default": "Keep your next cart within the budget you choose.",
         "byDesire": {
           "confidence": "Keep your next cart within the budget you choose.",
@@ -122,7 +122,7 @@
         "ready": "Have your target ready before the next sale catches your eye."
       },
       "closing": {
-        "futureHeadline": "Next time a sale catches your eye, have your own price in mind.",
+        "futureHeadline": "Choose your price before a sale chooses it for you.",
         "default": "Set the discount you need before the sale decides for you.",
         "byDesire": {
           "confidence": "Set the discount you need before the sale decides for you.",
@@ -167,7 +167,7 @@
         "ready": "Keep a way to check the final price before the next checkout."
       },
       "closing": {
-        "futureHeadline": "At the next double-discount sale, see what you would actually pay.",
+        "futureHeadline": "Know what you'll pay before you reach the register.",
         "default": "Compare the final amount rather than adding discount percentages.",
         "byDesire": {
           "confidence": "Compare the final amount rather than adding discount percentages.",
@@ -217,7 +217,7 @@
         "ready": "Have a way to weigh your options the next time a price catches your eye."
       },
       "closing": {
-        "futureHeadline": "When you next hesitate over a purchase, give yourself a clear way to decide.",
+        "futureHeadline": "Buy today or wait? Decide by your own numbers.",
         "default": "Compare the price today with the target you choose.",
         "byDesire": {
           "confidence": "Compare the price today with the target you choose.",
@@ -263,7 +263,7 @@
         "ready": "Have the comparison ready when a cart is just short of free shipping."
       },
       "closing": {
-        "futureHeadline": "At your next checkout, know whether that extra item is worth adding.",
+        "futureHeadline": "Free shipping isn't always the cheaper choice.",
         "default": "Compare what you would pay with and without the extra item.",
         "byDesire": {
           "confidence": "Compare what you would pay with and without the extra item.",
@@ -308,7 +308,7 @@
         "ready": "Keep a way to compare the next bundle against your own wish list."
       },
       "closing": {
-        "futureHeadline": "Next time a bundle tempts you, keep what you really want in view.",
+        "futureHeadline": "Buy what you want, not just what comes in the bundle.",
         "default": "Compare the bundle with the items you actually want.",
         "byDesire": {
           "confidence": "Compare the bundle with the items you actually want.",
@@ -348,7 +348,7 @@
         "ready": "Take a common basis for comparison into your next shop."
       },
       "closing": {
-        "futureHeadline": "The next time two pack sizes compete for your attention, compare like with like.",
+        "futureHeadline": "Find out which pack size really costs less.",
         "default": "See the price per equal unit before choosing the pack.",
         "byDesire": {
           "confidence": "See the price per equal unit before choosing the pack."
@@ -392,7 +392,7 @@
         "ready": "Keep a record you can revisit the next time you see a familiar product."
       },
       "closing": {
-        "futureHeadline": "At your next shop, compare quantities rather than guessing from the label.",
+        "futureHeadline": "Compare quantities, not just price tags.",
         "default": "Keep your choice grounded in the unit prices you enter.",
         "byDesire": {
           "confidence": "Keep your choice grounded in the unit prices you enter.",
@@ -432,7 +432,7 @@
         "ready": "Have a way to compare the next pair of price tags before you choose."
       },
       "closing": {
-        "futureHeadline": "Next time two price tags compete, look beyond the sticker price.",
+        "futureHeadline": "The higher price tag might be the better deal.",
         "default": "Have a way to compare the unit costs after your discounts and tax.",
         "byDesire": {
           "confidence": "Have a way to compare the unit costs after your discounts and tax."
@@ -471,7 +471,7 @@
         "ready": "Keep a usable-quantity comparison ready for your next food shop."
       },
       "closing": {
-        "futureHeadline": "Before your next purchase, compare the part you can actually use.",
+        "futureHeadline": "Compare the price of what you can actually use.",
         "default": "Judge the price by usable quantity rather than the whole pack.",
         "byDesire": {
           "confidence": "Judge the price by usable quantity rather than the whole pack."
@@ -515,7 +515,7 @@
         "ready": "Keep today's recorded price as a reference for another day."
       },
       "closing": {
-        "futureHeadline": "At your next shop, bring your own price history with you.",
+        "futureHeadline": "Bring your own price history to the store.",
         "default": "Compare against the prices you actually recorded.",
         "byDesire": {
           "confidence": "Compare against the prices you actually recorded.",
@@ -560,7 +560,7 @@
         "ready": "Have the pack-count calculation ready for your next shopping list."
       },
       "closing": {
-        "futureHeadline": "Before your next project, know how many whole packs you need.",
+        "futureHeadline": "Know how many packs to buy before you start.",
         "default": "Work out the packs and the leftover quantity before buying.",
         "byDesire": {
           "confidence": "Work out the packs and the leftover quantity before buying.",
@@ -610,7 +610,7 @@
         "ready": "Keep your familiar lists ready for the next trip."
       },
       "closing": {
-        "futureHeadline": "Next time you head out shopping, take your own list with you.",
+        "futureHeadline": "Leave for the store with your list ready.",
         "default": "Reuse the items you regularly buy instead of starting over.",
         "byDesire": {
           "time": "Reuse the items you regularly buy instead of starting over.",
@@ -656,7 +656,7 @@
         "ready": "Have your usual groceries ready to check off next time."
       },
       "closing": {
-        "futureHeadline": "Your next regular grocery trip can begin with a list you already made.",
+        "futureHeadline": "Stop rewriting the same grocery list every week.",
         "default": "Reset your regular list instead of writing it again.",
         "byDesire": {
           "time": "Reset your regular list instead of writing it again.",
@@ -706,7 +706,7 @@
         "ready": "Keep a record of your cupboards that you can consult before the next shop."
       },
       "closing": {
-        "futureHeadline": "Next time you wonder what is left at home, have your own stock record.",
+        "futureHeadline": "Know what you already have before buying more.",
         "default": "Check your recorded quantities and locations before searching.",
         "byDesire": {
           "time": "Check your recorded quantities and locations before searching.",
@@ -752,7 +752,7 @@
         "ready": "Record the next purchase while its return details are still in reach."
       },
       "closing": {
-        "futureHeadline": "Before your next purchase, keep the freedom to reconsider it.",
+        "futureHeadline": "Don't let your chance to return something slip away.",
         "default": "Record the return period while you have the receipt.",
         "byDesire": {
           "calm": "Record the return period while you have the receipt.",
@@ -797,7 +797,7 @@
         "ready": "Record a warranty when you buy, so the date is there to consult later."
       },
       "closing": {
-        "futureHeadline": "When something you own needs attention, know where to check its warranty date.",
+        "futureHeadline": "Know when your purchase's warranty ends.",
         "default": "Record the warranty while the purchase details are fresh.",
         "byDesire": {
           "calm": "Record the warranty while the purchase details are fresh.",
@@ -847,7 +847,7 @@
         "ready": "Keep your next maintenance or fuel record alongside the previous ones."
       },
       "closing": {
-        "futureHeadline": "At your next fuel stop or service visit, have a place for the record.",
+        "futureHeadline": "Keep your vehicle's maintenance history in one place.",
         "default": "Keep the next vehicle entry alongside earlier ones.",
         "byDesire": {
           "time": "Keep the next vehicle entry alongside earlier ones.",
@@ -893,7 +893,7 @@
         "ready": "Keep a choice aid ready for the next small gap in your day."
       },
       "closing": {
-        "futureHeadline": "When a few minutes open up, give yourself a place to start.",
+        "futureHeadline": "Turn a spare few minutes into a small start.",
         "default": "Have a choice aid ready instead of starting from a blank slate.",
         "byDesire": {
           "time": "Have a choice aid ready instead of starting from a blank slate.",
@@ -943,7 +943,7 @@
         "ready": "Keep your own meal options ready before tomorrow's dinner question."
       },
       "closing": {
-        "futureHeadline": "Tomorrow evening, have your own dinner ideas ready to choose from.",
+        "futureHeadline": "Choose dinner without starting from a blank page.",
         "default": "Return to your saved meal options when dinner time arrives.",
         "byDesire": {
           "time": "Return to your saved meal options when dinner time arrives.",
@@ -994,7 +994,7 @@
         "ready": "Keep a place to record the next stretch of time you make for yourself."
       },
       "closing": {
-        "futureHeadline": "Let your next stretch of chosen time leave a small trace.",
+        "futureHeadline": "See the time you chose turn into something visible.",
         "default": "Keep a record of time you chose for yourself.",
         "byDesire": {
           "calm": "Keep a record of time you chose for yourself.",
@@ -1040,7 +1040,7 @@
         "ready": "Have a place for the next small joy that you want to remember."
       },
       "closing": {
-        "futureHeadline": "The next small joy you notice can have somewhere to stay.",
+        "futureHeadline": "Give the little things that made you happy somewhere to stay.",
         "default": "Save a little moment before the day moves on.",
         "byDesire": {
           "calm": "Save a little moment before the day moves on.",
@@ -1085,7 +1085,7 @@
         "ready": "Keep a personal record available when you want to reflect on your energy."
       },
       "closing": {
-        "futureHeadline": "Next time you want to reflect on your energy, have your own notes ready.",
+        "futureHeadline": "Notice what drains your energy and what leaves you room.",
         "default": "Record stimuli and remaining energy when you choose.",
         "byDesire": {
           "calm": "Record stimuli and remaining energy when you choose.",
@@ -1130,7 +1130,7 @@
         "ready": "Have a rhythm you can choose the next time you want a pause."
       },
       "closing": {
-        "futureHeadline": "When you want a quiet pause, have a rhythm you can choose.",
+        "futureHeadline": "Find a quiet rhythm you can make your own.",
         "default": "Keep a breathing rhythm available for your next pause.",
         "byDesire": {
           "calm": "Keep a breathing rhythm available for your next pause.",
@@ -1170,7 +1170,7 @@
         "ready": "Have the preparation sequence and pause screen available before the first day."
       },
       "closing": {
-        "futureHeadline": "If you choose to begin a 72-hour challenge, have its preparation ready.",
+        "futureHeadline": "Give your next 72-hour challenge a plan.",
         "default": "Review the preparation sequence before your chosen first day.",
         "byDesire": {
           "calm": "Review the preparation sequence before your chosen first day."
@@ -1214,7 +1214,7 @@
         "ready": "Keep your reusable prompt structures ready for the next idea."
       },
       "closing": {
-        "futureHeadline": "When your next idea arrives, have a prompt structure ready for it.",
+        "futureHeadline": "Start your next prompt with the structure you already use.",
         "default": "Start from a template you can fill with your own idea.",
         "byDesire": {
           "create": "Start from a template you can fill with your own idea.",
@@ -1259,7 +1259,7 @@
         "ready": "Have a way to point to the spot the next time words are not enough."
       },
       "closing": {
-        "futureHeadline": "Next time words cannot quite point to the change, show the exact spot.",
+        "futureHeadline": "Show the exact spot instead of explaining it again.",
         "default": "Mark the place in an image that you want to change.",
         "byDesire": {
           "create": "Mark the place in an image that you want to change.",
@@ -1304,7 +1304,7 @@
         "ready": "Keep a way to mark an image ready for the next time someone asks for help."
       },
       "closing": {
-        "futureHeadline": "When someone asks where to tap, have a clearer way to show them.",
+        "futureHeadline": "Show someone where to tap, not just what to do.",
         "default": "Create an image mark that points to the right place.",
         "byDesire": {
           "create": "Create an image mark that points to the right place.",
@@ -1349,7 +1349,7 @@
         "ready": "Keep the export tool ready for the next recording you want to refine."
       },
       "closing": {
-        "futureHeadline": "Your next app recording can have a place to become a preview.",
+        "futureHeadline": "Turn your app recording into a preview.",
         "default": "Trim the recording you want to present.",
         "byDesire": {
           "create": "Trim the recording you want to present.",
@@ -1394,7 +1394,7 @@
         "ready": "Keep a place to make a wallpaper whenever you want a change."
       },
       "closing": {
-        "futureHeadline": "Next time you unlock your phone, see a wallpaper you made yourself.",
+        "futureHeadline": "Make a wallpaper that feels like yours.",
         "default": "Bring your own colors, photos and words into a wallpaper.",
         "byDesire": {
           "create": "Bring your own colors, photos and words into a wallpaper.",
@@ -1439,7 +1439,7 @@
         "ready": "Keep a place ready for the next cargo handling record."
       },
       "closing": {
-        "futureHeadline": "At the next cargo handling job, have a place to record the details.",
+        "futureHeadline": "Keep the details of your cargo work in one place.",
         "default": "Keep waiting and handling entries together for later export.",
         "byDesire": {
           "time": "Keep waiting and handling entries together for later export.",
@@ -1489,7 +1489,7 @@
         "ready": "Prepare your next contact and waiting time before you need them."
       },
       "closing": {
-        "futureHeadline": "Before your next contact, decide who comes next and how long to wait.",
+        "futureHeadline": "Know who to contact next when a reply hasn't arrived.",
         "default": "Have the next contact plan ready instead of starting over.",
         "byDesire": {
           "time": "Have the next contact plan ready instead of starting over.",
@@ -1535,7 +1535,7 @@
         "ready": "Keep the review tool available for the next label you need to check."
       },
       "closing": {
-        "futureHeadline": "At your next label review, have the barcode and reference comparison ready.",
+        "futureHeadline": "Compare the label with the information you were given.",
         "default": "Compare supplied reference values with barcode data and OCR candidates.",
         "byDesire": {
           "confidence": "Compare supplied reference values with barcode data and OCR candidates.",
@@ -1580,7 +1580,7 @@
         "ready": "Keep a little space on your phone where nothing needs to be achieved."
       },
       "closing": {
-        "futureHeadline": "Give your next quiet moment a little space of its own.",
+        "futureHeadline": "Make a little room for play with glowing patterns.",
         "default": "Keep a pattern to explore with no finish line to reach.",
         "byDesire": {
           "play": "Keep a pattern to explore with no finish line to reach.",
@@ -1625,7 +1625,7 @@
         "ready": "Keep a fictional quiz ready for a moment of playful curiosity."
       },
       "closing": {
-        "futureHeadline": "Next time curiosity strikes, explore a fictional choice just for fun.",
+        "futureHeadline": "Explore fictional choices and see your result, just for fun.",
         "default": "Have a playful quiz ready when you want a different kind of break.",
         "byDesire": {
           "play": "Have a playful quiz ready when you want a different kind of break.",
@@ -1665,7 +1665,7 @@
         "ready": "Keep a tiny game ready for the next moment you want to play."
       },
       "closing": {
-        "futureHeadline": "Keep a tiny pudding challenge for the next moment you want to play.",
+        "futureHeadline": "One more scoop—or stop before the caramel?",
         "default": "Try another scoop and see when you choose to stop.",
         "byDesire": {
           "play": "Try another scoop and see when you choose to stop."
@@ -1709,7 +1709,7 @@
         "ready": "Have a puzzle you can configure before the next round."
       },
       "closing": {
-        "futureHeadline": "Make your next puzzle round a challenge you helped shape.",
+        "futureHeadline": "Shape the puzzle before you play it.",
         "default": "Keep a puzzle you can configure for your next round.",
         "byDesire": {
           "play": "Keep a puzzle you can configure for your next round.",
@@ -1749,7 +1749,7 @@
         "ready": "Keep a small dice game ready for your next break."
       },
       "closing": {
-        "futureHeadline": "Next time you want a quick game, have a little dice world to revisit.",
+        "futureHeadline": "Build a little dice world, one roll at a time.",
         "default": "Roll, collect in-game funds and decide what to do next.",
         "byDesire": {
           "play": "Roll, collect in-game funds and decide what to do next."
@@ -1788,7 +1788,7 @@
         "ready": "Keep a little shop to play with when you want a break."
       },
       "closing": {
-        "futureHeadline": "Keep a little shop to play with on your next break.",
+        "futureHeadline": "Run a little shop in a spare moment.",
         "default": "Check stock, collect in-game money and choose upgrades at your pace.",
         "byDesire": {
           "play": "Check stock, collect in-game money and choose upgrades at your pace."
