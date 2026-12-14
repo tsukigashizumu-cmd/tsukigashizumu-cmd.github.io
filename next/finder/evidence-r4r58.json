@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "records": [
+    {
+      "appId": "6802308517",
+      "platform": "ios",
+      "country": "HK",
+      "category": "Shopping",
+      "chart": "paid",
+      "rank": 3,
+      "observedOn": "2026-12-13",
+      "reviewedOn": "2026-12-14",
+      "source": "AppWinners",
+      "sourceURL": "https://appwinners.eu/app/ios/6802308517/discount-stack",
+      "reviewed": true
+    },
+    {
+      "appId": "6802308517",
+      "platform": "ios",
+      "country": "US",
+      "category": "Shopping",
+      "chart": "paid",
+      "rank": 16,
+      "observedOn": "2026-12-13",
+      "reviewedOn": "2026-12-14",
+      "source": "AppWinners",
+      "sourceURL": "https://appwinners.eu/app/ios/6802308517/discount-stack",
+      "reviewed": true
+    },
+    {
+      "appId": "6802814389",
+      "platform": "ios",
+      "country": "RU",
+      "category": "Shopping",
+      "chart": "paid",
+      "rank": 1,
+      "observedOn": "2026-12-13",
+      "reviewedOn": "2026-12-14",
+      "source": "AppWinners",
+      "sourceURL": "https://appwinners.eu/app/ios/6802814389/cart-budget-calculator",
+      "reviewed": true
+    },
+    {
+      "appId": "6802814389",
+      "platform": "ios",
+      "country": "US",
+      "category": "Shopping",
+      "chart": "paid",
+      "rank": 26,
+      "observedOn": "2026-12-13",
+      "reviewedOn": "2026-12-14",
+      "source": "AppWinners",
+      "sourceURL": "https://appwinners.eu/app/ios/6802814389/cart-budget-calculator",
+      "reviewed": true
+    },
+    {
+      "appId": "6804756968",
+      "platform": "ios",
+      "country": "RU",
+      "category": "Shopping",
+      "chart": "paid",
+      "rank": 42,
+      "observedOn": "2026-12-13",
+      "reviewedOn": "2026-12-14",
+      "source": "AppWinners",
+      "sourceURL": "https://appwinners.eu/app/ios/6804756968/return-deadline-tracker",
+      "reviewed": true
+    },
+    {
+      "appId": "6804756968",
+      "platform": "ios",
+      "country": "IN",
+      "category": "Shopping",
+      "chart": "paid",
+      "rank": 51,
+      "observedOn": "2026-12-13",
+      "reviewedOn": "2026-12-14",
+      "source": "AppWinners",
+      "sourceURL": "https://appwinners.eu/app/ios/6804756968/return-deadline-tracker",
+      "reviewed": true
+    },
+    {
+      "appId": "6762347699",
+      "platform": "ios",
+      "country": "HK",
+      "category": "Shopping",
+      "chart": "paid",
+      "rank": 13,
+      "observedOn": "2026-11-25",
+      "reviewedOn": "2026-12-14",
+      "source": "AppWinners",
+      "sourceURL": "https://appwinners.eu/app/ios/6762347699/unit-choice",
+      "reviewed": true
+    },
+    {
+      "appId": "6821840147",
+      "platform": "ios",
+      "country": "CN",
+      "category": "Shopping",
+      "chart": "paid",
+      "rank": 66,
+      "observedOn": "2026-11-25",
+      "reviewedOn": "2026-12-14",
+      "source": "AppWinners",
+      "sourceURL": "https://appwinners.eu/app/ios/6821840147/vekunel",
+      "reviewed": true
+    },
+    {
+      "appId": "6804756267",
+      "platform": "ios",
+      "country": "JP",
+      "category": "Shopping",
+      "chart": "grossing",
+      "rank": 51,
+      "observedOn": "2026-11-25",
+      "reviewedOn": "2026-12-14",
+      "source": "AppWinners",
+      "sourceURL": "https://appwinners.eu/app/ios/6804756267/buy-price-calculator",
+      "reviewed": true
+    }
+  ]
+}
