@@ -24,7 +24,7 @@ const get=async p=>{const r=await fetch(p,{credentials:'omit'});if(!r.ok)throw E
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
 const link=(text,url,cls)=>{const a=el('a',text,cls);a.href=url;return a};
 const validText=x=>typeof x==='string'&&x.trim();
-const english=()=>{const s=el('script');s.src='engine-r4r20.js?v=r4r56';document.head.append(s)};
+const english=()=>{const s=el('script');s.src='engine-r4r20.js?v=r4r57';document.head.append(s)};
 let mapping, ui, common;
 try{[mapping,ui,common]=await Promise.all([get('../data/locale-storefronts.json'),get('../locales/'+lang+'.json'),get('../data/tsz-r39r4-common-ui.json')]);if(Object.keys(mapping.storefrontByLocale).length!==50||!localeData.every(([c])=>mapping.storefrontByLocale[c])||!common.locales[lang])throw Error('locale contract')}catch(e){if(lang==='en-US'&&(!q.has('storefront')||q.get('storefront')==='us')){english();return}const p=el('p','Localized page unavailable. Choose English (US).');p.lang='en';p.append(link(' English (US)','?language=en-US&storefront=us'));document.querySelector('main').prepend(p);return}
 const countries=[...new Set(Object.values(mapping.storefrontByLocale))].sort(), country=countries.includes(q.get('storefront'))?q.get('storefront'):mapping.storefrontByLocale[lang], c=common.locales[lang];

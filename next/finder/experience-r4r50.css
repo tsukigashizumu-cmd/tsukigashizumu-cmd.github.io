@@ -106,3 +106,22 @@ body[data-r55-auto=true][data-compare=true]:not([data-compare-count=many]) #tile
 #result .r56-slider-close .store,#result .r56-close .store{width:100%;min-height:48px;box-sizing:border-box;margin:0}
 #result .sample-future .r56-demo-price{margin:5px 0}
 @media(max-width:380px){#result .r56-experience[open],#result .r56-close,#result .r56-slider-close{padding:10px}}
+
+/* R4R57: calm, clearly separate related apps and studio introduction. */
+#result .r57-related,#result .r57-brand{margin:24px 0 0;padding:20px 0 0;border-top:1px solid var(--line);min-width:0;overflow-wrap:anywhere}
+#result .r57-related h2,#result .r57-brand h2{font-size:clamp(20px,2.7vw,28px);line-height:1.3;margin:7px 0 10px}
+#result .r57-intro,#result .r57-brand p{line-height:1.55;color:var(--muted);margin:8px 0;max-width:66ch}
+#result .r57-related-group h3{font-size:15px;line-height:1.4;margin:17px 0 9px}
+#result .r57-related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+#result .r57-related-card{display:flex;align-items:flex-start;gap:12px;width:100%;min-width:0;text-align:left;border:1px solid var(--line);border-radius:12px;padding:13px;background:#23332a;color:var(--text);font:inherit;cursor:pointer;box-sizing:border-box;animation:none;transition:none;transform:none;box-shadow:none}
+#result .r57-related-card:hover{border-color:#829b82;background:#2b4032}
+#result .r57-related-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#result .r57-related-card .art{width:56px;height:56px;flex:0 0 56px;align-self:flex-start;margin:0;animation:none;transform:none}
+#result .r57-related-card .art img{width:100%;height:100%;object-fit:cover;animation:none;transform:none}
+#result .r57-related-copy{display:flex;flex-direction:column;gap:7px;min-width:0;flex:1;overflow-wrap:anywhere}
+#result .r57-related-copy strong{font-size:15px;line-height:1.3}
+#result .r57-reason{font-size:13px;line-height:1.45;color:var(--muted)}
+#result .r57-explore,#result .r57-brand-promise{color:var(--accent);font-size:13px;font-weight:650}
+#result .r57-brand{padding:22px 18px;background:#23332a;border:1px solid var(--line);border-radius:12px}
+#result .r57-brand a{display:inline-block;margin-top:8px}
+@media(max-width:390px){#result .r57-related-card{padding:10px;gap:9px}#result .r57-related-card .art{width:48px;height:48px;flex-basis:48px}#result .r57-brand{padding:16px 12px}}
