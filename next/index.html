@@ -102,7 +102,22 @@
         <div class="eyebrow"><span class="live-dot"></span><span id="storefront-eyebrow" dir="auto">APP STORE · UNITED STATES</span></div>
         <h1 id="headline"><span id="hero-line1">One task.</span><br><em id="hero-line2">One useful app.</em></h1>
         <p class="intro" id="hero-intro">For shopping, everyday records and a little fun. Small apps with clear purposes.</p>
-        <nav class="hero-actions" aria-label="Site sections"><a class="button-primary" href="#choose"><span id="hero-cta-browse">Narrow the choices</span> <span aria-hidden="true">↗</span></a><a class="button-outline" href="#free-now"><span id="hero-cta-free">See free apps</span></a></nav>
+        <!-- TSZ_R4R44_FINDER_ENTRY -->
+      <nav class="hero-actions" aria-label="Site sections"><a id="tsz-finder-entry" class="button-primary" href="./finder/"><span id="tsz-finder-entry-label" lang="en">Find your app</span> <span aria-hidden="true">↗</span></a><a class="button-outline" href="#choose"><span id="hero-cta-browse">Narrow the choices</span> <span aria-hidden="true">↗</span></a><a class="button-outline" href="#free-now"><span id="hero-cta-free">See free apps</span></a></nav>
+      <script id="tsz-finder-entry-locale">
+      (() => {
+        const update = () => {
+          const label = document.getElementById('tsz-finder-entry-label');
+          if (!label) return;
+          const ja = /^ja(?:-|$)/i.test(String(window.TSZ_I18N?.locale || document.documentElement.lang || 'en'));
+          label.textContent = ja ? 'あなたに合うアプリを見つける（英語）' : 'Find your app';
+          label.lang = ja ? 'ja' : 'en';
+        };
+        document.addEventListener('tsz-locale-changed', update);
+        document.addEventListener('DOMContentLoaded', update);
+        update();
+      })();
+      </script>
         <div class="hero-lower">
           <div class="stat"><strong id="app-count">—</strong><span data-i18n="appsFound">Apps found</span></div>
           <div class="stat"><strong id="free-count">—</strong><span data-i18n="freeAt">Free at last check</span></div>
