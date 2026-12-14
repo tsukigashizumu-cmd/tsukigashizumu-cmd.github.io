@@ -9,3 +9,51 @@ body[data-r50-product] .match-copy,body[data-r50-product] .global-detail>div:fir
 .r50-demo h2{margin:5px 0 8px}.r50-kicker{font-size:11px;letter-spacing:.13em;color:#b9dbcb;font-weight:700;margin:0}.r50-demo-note{font-size:.88rem;color:var(--muted)}.r50-sliders{display:grid;gap:12px;margin:20px 0}.r50-slider{display:grid;gap:7px}.r50-slider>span,.r50-chart-row>div:first-child{display:flex;justify-content:space-between;gap:8px;align-items:center}.r50-slider output,.r50-chart-row strong{font-weight:750;font-variant-numeric:tabular-nums}.r50-slider input{width:100%;accent-color:#bee1c7;min-height:32px;cursor:pointer}.r50-chart{display:grid;gap:12px}.r50-track{height:12px;background:#ffffff18;border-radius:20px;overflow:hidden;margin-top:6px}.r50-track span{height:100%;display:block;background:#8daba1;border-radius:20px}.r50-chart-row:nth-child(2) .r50-track span{background:#8fc1a5}.r50-chart-row:nth-child(3) .r50-track span{background:#c9ebbd}.r50-totals{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}.r50-totals>div{padding:14px 8px;text-align:center;border:1px solid #99b9a64a;border-radius:12px;background:#132b22;min-width:0;color:#c9e1d1;font-size:.85rem}.r50-totals strong{display:block;font-size:clamp(21px,4vw,36px);line-height:1.2;color:#e0f6d8;font-variant-numeric:tabular-nums;margin-top:4px}.r50-reset{background:none;border:0;color:var(--muted);padding:10px 0;margin-bottom:10px;min-height:44px;text-decoration:underline}.r50-demo .sample-buy{display:block}
 @media(prefers-reduced-motion:no-preference){.r50-track span{transition:width 280ms cubic-bezier(.2,.8,.2,1)}body[data-r50-product] #result .result-media,body[data-r50-product] .global-detail>div:nth-child(2){animation:none}body[data-r50-product] #result .proof:not(.proof-loading) img,body[data-r50-product] .global-detail .global-shot img{animation:none}.r50-demo{animation:tsz-detail-arrive 420ms var(--motion-ease) backwards}}
 @media(prefers-reduced-motion:reduce){.r50-flight{display:none!important}.r50-inflight{opacity:1!important}}
+
+/* R51: no entry flashes on question choices or candidate tiles. */
+#answers>.answer, #tiles>.tile { animation:none!important; }
+#answers>.answer, #tiles>.tile, #tiles .tile .art {transition:background-color 180ms ease,border-color 180ms ease,color 180ms ease;box-shadow:none!important}
+#answers>.answer:hover,#answers>.answer:active,#answers>.answer:hover>span:last-child,#tiles>.tile:hover,#tiles>.tile:active,#tiles>.tile:hover .art {transform:none!important;box-shadow:none!important}
+#quiet-status{margin:8px 0 12px;color:var(--accent);font-weight:650;font-size:clamp(15px,2vw,20px);font-variant-numeric:tabular-nums}
+#answer-history[open] summary{display:none}#answer-history #answer-trail{gap:8px;margin:8px 0 12px}#answer-trail .answer-chip{color:var(--accent);background:#304237;border-color:#6d8b73;transition:background-color 180ms ease;overflow-wrap:anywhere;max-width:100%}
+#quiet-toggle{width:auto!important;font-size:12px!important;min-width:80px;padding:6px 8px;border:1px solid var(--line)!important;color:var(--muted);white-space:nowrap;flex-shrink:0}
+#quiet-toggle[aria-pressed=true]{background:#304237!important;color:var(--accent)}
+#quiet-toggle[hidden],#quiet-status[hidden]{display:none!important}
+html[data-motion51=off] *,html[data-motion51=off] *::before,html[data-motion51=off] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html[data-motion51=off] .r50-flight{display:none!important}html[data-motion51=off] .r50-inflight{opacity:1!important}
+@media(max-width:380px){#quiet-toggle{min-width:66px;font-size:11px!important;padding-inline:4px}#journey{gap:3px}#journey button:not(#quiet-toggle){width:36px}#progress{font-size:12px}}
+
+
+/* R52: the next question and old question share one physical flow. */
+#r52-flow,#r52-incoming,#r52-content,.r52-outgoing{display:flow-root;min-width:0;box-sizing:border-box;overflow-anchor:none}
+html[data-r52-flow=active]{overflow-anchor:none;scroll-behavior:auto!important}
+html[data-r52-flow=active] #r52-incoming,.r52-outgoing{overflow:hidden;overflow:clip}
+.r52-outgoing{pointer-events:none;user-select:none}
+html[data-r52-flow=active] #finder *,html[data-r52-flow=active] #finder *::before,html[data-r52-flow=active] #finder *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+#answers .answer[data-r52-chosen=true]{background:#344b3a;border-color:#a6b99c;color:#edf2e8}
+/* Keep the guided header/nav anchored across question -> comparison. */
+body[data-mode=compare] main>header h1{display:block}
+body[data-mode=compare] main>header{margin-bottom:0}
+body[data-mode=compare] #journey{margin-bottom:8px}
+body[data-mode=compare] main{padding-inline:28px}
+@media(max-width:600px){body[data-mode=compare] main{padding-inline:12px}}
+
+.r52-scroll-reserve{display:block;width:1px;pointer-events:none;overflow-anchor:none}
+/* Do not restart legacy entry animations when the flow's clipping is released. */
+body[data-r52-guided=true] #featured-grid>.featured-card,body[data-r52-guided=true] #result .ownership-hero,body[data-r52-guided=true] #result .match-copy,body[data-r52-guided=true] #result .result-media,body[data-r52-guided=true] #result .proof img,body[data-r52-guided=true] #result .r50-demo{animation:none!important}
+
+/* R53: tactile choice feedback; the chosen answer remains visually continuous. */
+#r53-lab[hidden]{display:none!important}
+#r53-lab{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px;color:var(--muted);font-size:12px}
+#r53-profile{max-width:100%;font:inherit;color:var(--text);background:#27352d;border:1px solid var(--line);border-radius:8px;padding:7px;min-height:36px}
+@media(prefers-reduced-motion:no-preference){
+html:not([data-motion51=off]):not([data-r53-profile=off]) #answers>.answer{transition:transform 100ms ease-out,background-color 140ms ease-out,border-color 140ms ease-out,color 140ms ease-out}
+html:not([data-motion51=off]):not([data-r53-profile=off]) #answers>.answer:active{transform:scale(.985)!important;transition-duration:60ms;background:#31463a;border-color:#879e88}
+}
+.r53-answer-flight{position:fixed!important;z-index:6;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;margin:0!important;background:#344b3a!important;color:#edf2e8!important;border:1px solid #a6b99c!important;box-shadow:none!important;text-align:left;overflow:hidden;pointer-events:none!important;user-select:none;animation:none!important;transition:none!important;will-change:transform}
+.r53-answer-flight span:first-child{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.r53-answer-flight span:last-child{flex-shrink:0;color:#d5e5ce}
+@media(prefers-reduced-motion:reduce){.r53-answer-flight{display:none!important}}
+html[data-motion51=off] .r53-answer-flight{display:none!important}
+
+html[data-r53-profile=off] #answers>.answer,html[data-r53-profile=off] #tiles>.tile{transition:none!important;transform:none!important}
