@@ -169,3 +169,18 @@ body[data-r55-auto=true][data-compare=true]:not([data-compare-count=many]) #tile
 .r60-card:hover,.r60-card:focus-visible{border-color:currentColor}.r60-card .art{width:42px;height:42px;flex:0 0 42px;border-radius:10px}.r60-card .art img{width:100%;height:100%;object-fit:cover}.r60-copy{display:grid;gap:.25rem;min-width:0;overflow-wrap:anywhere}.r60-copy strong{font-size:.95rem}.r60-copy .r57-reason,.r60-copy .r57-explore{font-size:.8rem;line-height:1.4}
 #r60-next{margin-top:.85rem;border-top:1px solid rgba(177,199,174,.25);padding-top:.7rem}#r60-next-title{font-size:.85rem;margin:0 0 .5rem;letter-spacing:.045em}.r60-note{font-size:.76rem;line-height:1.4;margin:.75rem 0 0;opacity:.85}
 #r60-preview{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:.8rem;font-size:.78rem}#r60-preview input,#r60-preview button{font:inherit;max-width:100%;color:inherit;background:transparent;border:1px solid currentColor;border-radius:6px;padding:.3rem;min-width:0}
+
+/* R62 — desire first, less visible copy. All images and motion rules are unchanged. */
+body[data-r62=true][data-entry=true] #question-panel{margin-bottom:clamp(16px,3vw,30px)}
+body[data-r62=true] #featured-apps{margin-top:clamp(12px,2vw,24px)}
+body[data-r62=true] #r60-season{margin-top:clamp(18px,3vw,32px)}
+body[data-r62=true] #r62-studio{font-size:13px;line-height:1.5;margin:0 0 10px;color:var(--muted)}
+#r62-studio[hidden]{display:none!important}
+body[data-r62=true] #result .r62-outcome{font-size:clamp(14px,1.7vw,17px);font-weight:550;line-height:1.5;margin:8px 0}
+body[data-r62=true] #result .r62-fold{display:block;min-width:0;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:10px;background:transparent;padding:10px 12px;margin:10px 0;animation:none;transition:none}
+body[data-r62=true] #result .r62-fold[hidden]{display:none!important}
+body[data-r62=true] #result .r62-fold>summary{cursor:pointer;line-height:1.5;color:var(--muted);font-size:13px;font-weight:550;min-height:24px;overflow-wrap:anywhere}
+body[data-r62=true] #result .r62-fold[open]>summary{margin-bottom:10px;color:var(--text)}
+body[data-r62=true] #result .decision-help{margin:8px 0 12px}
+body[data-r62=true] #result .result-actions{margin-top:16px}
+body[data-r62=true] #result .store{white-space:normal;overflow-wrap:anywhere;text-align:center}
