@@ -108,13 +108,23 @@
       (() => {
         const update = () => {
           const label = document.getElementById('tsz-finder-entry-label');
-          if (!label) return;
-          const ja = /^ja(?:-|$)/i.test(String(window.TSZ_I18N?.locale || document.documentElement.lang || 'en'));
-          label.textContent = ja ? 'あなたに合うアプリを見つける（英語）' : 'Find your app';
-          label.lang = ja ? 'ja' : 'en';
+          const link = document.getElementById('tsz-finder-entry');
+          if (!label || !link) return;
+          const i = window.TSZ_I18N;
+          const lang = i?.locale || 'en-US';
+          const country = document.getElementById('tsz-storefront-select')?.value;
+          const q = new URLSearchParams({language: lang});
+          if (/^[a-z]{2}$/.test(country || '')) q.set('storefront', country);
+          link.href = './finder/?' + q;
+          const translated = i?.t('explore');
+          label.textContent = translated && translated !== 'explore' ? translated : 'Find your app';
+          label.lang = translated && translated !== 'explore' ? lang : 'en-US';
         };
         document.addEventListener('tsz-locale-changed', update);
+        document.addEventListener('tsz-storefront-changed', update);
         document.addEventListener('DOMContentLoaded', update);
+        document.getElementById('tsz-finder-entry')?.addEventListener('click', update);
+        document.getElementById('tsz-storefront-select')?.addEventListener('change', update);
         update();
       })();
       </script>
