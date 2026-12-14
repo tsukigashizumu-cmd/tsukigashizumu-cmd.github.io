@@ -1,0 +1,86 @@
+/* R4R49 — restrained, tactile product selection. No scripts, timers, or layout changes. */
+:root {
+  --motion-ease: cubic-bezier(.18,.82,.24,1);
+  --motion-gold: #e8d5a8;
+}
+/* All effects are opt-in for users who have not requested reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .featured-card, #tiles .tile, .global-app, #answers .answer,
+  #journey button, #answer-trail button, .controls button,
+  #result .store, .global-buy, #gallery button, #result .proof, .global-shot a {
+    transition: transform 180ms var(--motion-ease), background-color 220ms ease,
+      border-color 220ms ease, box-shadow 240ms ease, color 180ms ease;
+  }
+  .featured-card .featured-link, #answers .answer > span:last-child {
+    transition: transform 220ms var(--motion-ease), color 220ms ease;
+  }
+  #tiles .tile .art, .global-app .global-art {
+    transition: transform 240ms var(--motion-ease), box-shadow 240ms ease;
+  }
+  /* The initial showcase enters once. Items stay visible throughout. */
+  #featured-grid > .featured-card, .global-featured > .featured-card {
+    animation: tsz-card-arrive 380ms var(--motion-ease) backwards;
+  }
+  #featured-grid > .featured-card:nth-child(2), .global-featured > .featured-card:nth-child(2) {animation-delay:35ms}
+  #featured-grid > .featured-card:nth-child(3), .global-featured > .featured-card:nth-child(3) {animation-delay:70ms}
+  #featured-grid > .featured-card:nth-child(4), .global-featured > .featured-card:nth-child(4) {animation-delay:105ms}
+  /* The existing engine replaces these elements when a choice is made. */
+  #answers > .answer {animation: tsz-choice-arrive 300ms var(--motion-ease) backwards}
+  #answers > .answer:nth-child(2) {animation-delay:25ms}
+  #answers > .answer:nth-child(3) {animation-delay:50ms}
+  #answers > .answer:nth-child(4) {animation-delay:75ms}
+  #answers > .answer:nth-child(n+5) {animation-delay:90ms}
+  body[data-compare="true"] #tiles > .tile:nth-child(-n+6) {
+    animation: tsz-choice-arrive 320ms var(--motion-ease) backwards;
+  }
+  /* Reward choosing a product, not purchasing one. Existing links stay live. */
+  #result .ownership-hero, .global-detail > div:first-child {
+    animation: tsz-detail-arrive 410ms var(--motion-ease) backwards;
+  }
+  #result .match-copy {
+    animation: tsz-detail-arrive 410ms var(--motion-ease) 35ms backwards;
+  }
+  #result .result-media, .global-detail > div:nth-child(2) {
+    animation: tsz-art-arrive 460ms var(--motion-ease) backwards;
+  }
+  #result .proof:not(.proof-loading) img, .global-detail .global-shot img {
+    animation: tsz-selected-glow 680ms ease-out;
+  }
+  #gallery[open] {animation: tsz-gallery-arrive 280ms var(--motion-ease) backwards}
+  #gallery[open]::backdrop {animation: tsz-backdrop-arrive 240ms ease-out backwards}
+  #gallery[open] #shot:not([hidden]) {animation: tsz-art-arrive 250ms var(--motion-ease) backwards}
+  /* Hover only on real hover-capable pointers: never sticky on touch. */
+  @media (hover:hover) and (pointer:fine) {
+    .featured-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--motion-gold);
+      box-shadow: 0 12px 30px #0005, 0 0 0 1px #e8d5a82b, 0 0 22px #e8d5a812;
+    }
+    .featured-card:hover .featured-link {color:var(--motion-gold);transform:translateX(3px)}
+    #tiles .tile:hover, .global-app:hover {transform:translateY(-2px);color:var(--motion-gold)}
+    #tiles .tile:hover .art, .global-app:hover .global-art {transform:scale(1.065);box-shadow:0 7px 17px #0005,0 0 0 1px #e8d5a866}
+    #answers .answer:hover {border-color:var(--motion-gold);background-color:#33443a;box-shadow:0 4px 16px #0003}
+    #answers .answer:hover > span:last-child {transform:translateX(3px);color:var(--motion-gold)}
+    #result .store:hover, .global-buy:hover {transform:translateY(-2px);box-shadow:0 6px 20px #d8e5ce28}
+    #journey button:not(:disabled):hover, #gallery button:not(:disabled):hover {color:var(--motion-gold)}
+    [dir="rtl"] .featured-card:hover .featured-link, [dir="rtl"] #answers .answer:hover > span:last-child {transform:translateX(-3px)}
+  }
+  /* Active state works on touch, mouse, and keyboard activation. No click delay. */
+  .featured-card:active, #tiles .tile:active, .global-app:active,
+  #answers .answer:active, #result .store:active, .global-buy:active,
+  #journey button:not(:disabled):active, #gallery button:not(:disabled):active {
+    transform:scale(.975);transition-duration:85ms;
+  }
+  @keyframes tsz-card-arrive {from{opacity:.86;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes tsz-choice-arrive {from{opacity:.75;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @keyframes tsz-detail-arrive {from{opacity:.78;transform:translateY(12px)}to{opacity:1;transform:none}}
+  @keyframes tsz-art-arrive {from{opacity:.85;transform:translateY(12px) scale(.975)}to{opacity:1;transform:none}}
+  @keyframes tsz-selected-glow {0%{box-shadow:0 0 0 1px #e8d5a8aa,0 0 24px #e8d5a846}100%{box-shadow:0 0 0 1px #e8d5a800,0 0 24px #e8d5a800}}
+  @keyframes tsz-gallery-arrive {from{opacity:.8;transform:scale(.98)}to{opacity:1;transform:none}}
+  @keyframes tsz-backdrop-arrive {from{opacity:.75}to{opacity:1}}
+}
+.featured-card:focus-visible, .global-app:focus-visible, #answers .answer:focus-visible,
+#tiles .tile:focus-visible {outline:2px solid var(--motion-gold);outline-offset:3px}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
