@@ -190,7 +190,7 @@
       anchor.dataset.tszShownPriceCheckedUtc=new Date(checked).toISOString();
     }
   }
-  function card(app, catalogRanking = false) {
+  function card(app, rankingScope = null) {
     const article = el('article', 'app-card');
     const top = el('div', 'app-top');
     const art = trustedUrl(app.artworkUrl,'art');
@@ -217,7 +217,10 @@
       if(store) bottom.insertBefore(story,store);
     }
     article.append(top,category,title);if(subtitle)article.append(subtitle);
-    if(catalogRanking) window.TSZ_CATALOG_RANKING_R67A?.attach(article,app.id,i18n?.locale);
+    if(rankingScope && priceVerified() && Number.isFinite(app.price) && app.price>0) {
+      window.TSZ_RANKING_R67B?.attach(article,app.id,i18n?.locale,model.country,
+        {appID:String(app.id),country:model.country,price:app.price,currency:app.currency,checkedAt:Date.parse(model.checkedUTC),verified:true},rankingScope);
+    }
     article.append(description,bottom);return article;
   }
   function categoryKey(app) { return String(app.category || 'App').trim() || 'App'; }
@@ -300,7 +303,7 @@
         selected=candidates[(day+countryHash)%candidates.length]; }
       model.pickId=selected.id;
     }
-    target.replaceChildren(card(selected));
+    target.replaceChildren(card(selected,'pick'));
   }
   // P19-7R3: a failed or pending live price lookup must never leave an empty
   // decorative shelf that looks like missing products. This is NOT a FREE claim.
@@ -392,7 +395,7 @@
     const matches=paidTierState.key==='all'?candidates:(tiers.get(paidTierState.key)||[]);
     const visible=matches.slice(0,paidTierState.visible);
     const frag=document.createDocumentFragment();
-    visible.forEach(a=>frag.append(card(a)));
+    visible.forEach(a=>frag.append(card(a,'paid-shelf')));
     if(verified)list.replaceChildren(frag);
     else showUnverifiedShelf(list);
     count.textContent=verified ? t('shown',{count:visible.length})+' / '+matches.length:t('checkPrice');
@@ -504,7 +507,7 @@
     const previousLocale=lastRenderedOverviewLocale;
     const readingState=previousLocale===i18n.locale ? captureReadingState(area) : new Map();
     const rankingFocus=area.contains(document.activeElement) && document.activeElement.closest('.r67-ranking') ? document.activeElement : null;
-    apps.forEach(app=>frag.append(card(app,true)));area.replaceChildren(frag);
+    apps.forEach(app=>frag.append(card(app,'catalog')));area.replaceChildren(frag);
     if(rankingFocus && area.contains(rankingFocus)) rankingFocus.focus({preventScroll:true});
     restoreReadingState(area,readingState);
     lastRenderedOverviewLocale=i18n.locale;

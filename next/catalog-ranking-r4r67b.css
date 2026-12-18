@@ -1,0 +1,27 @@
+/* R67B — only the ranking component, on every surface. */
+.r67-ranking[hidden], .r67-ranking .r67-more[hidden] {display:none!important}
+.r67-ranking {min-width:0;max-width:100%;display:grid;gap:9px;padding:12px 0 2px;border-top:1px solid rgba(163,175,151,.22);color:inherit}
+.r67-ranking .r67-heading {font-size:11px;line-height:1.45;font-weight:650;color:inherit;opacity:.83;overflow-wrap:anywhere}
+.r67-ranking .r67-chips {list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0;min-width:0}
+.r67-ranking .r67-chip {display:flex;flex-direction:column;gap:2px;min-width:0;max-width:100%;padding:6px 9px;border:1px solid rgba(152,167,157,.40);border-radius:8px;background:#252c29;color:#edf3ed;overflow-wrap:anywhere;line-height:1.3}
+.r67-ranking .r67-chip.r67-first {background:#3b301c;color:#ffe5aa;border-color:#bd9550}
+.r67-ranking .r67-chip.r67-top10 {background:#24392e;color:#d3f4cf;border-color:#688d6e}
+.r67-ranking .r67-rank {font-size:12px;font-weight:760;unicode-bidi:isolate}
+.r67-ranking .r67-context {font-size:10px;font-weight:450;opacity:.9}
+.r67-ranking .r67-details,.r67-ranking .r67-gallery,.r67-ranking .r67-extra {min-width:0;max-width:100%}
+.r67-ranking .r67-summary,.r67-ranking .r67-more {font-size:12px;font-weight:700;line-height:1.45;cursor:pointer;overflow-wrap:anywhere;color:inherit}
+.r67-ranking .r67-summary {padding:7px 0;text-decoration:underline;text-underline-offset:3px}
+.r67-ranking .r67-gallery,.r67-ranking .r67-extra {display:grid;gap:12px}
+.r67-ranking .r67-gallery {padding:8px 0}
+.r67-ranking .r67-figure {display:grid;gap:6px;margin:0;min-width:0;padding:8px;border:1px solid rgba(163,175,151,.30);border-radius:9px}
+.r67-ranking .r67-caption {display:flex;flex-direction:column;gap:3px;font-size:11px;line-height:1.45;overflow-wrap:anywhere}
+.r67-ranking .r67-caption strong {font-size:13px}
+.r67-ranking .r67-date {font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;text-align:start}
+.r67-ranking .r67-original {display:block;min-width:0}
+.r67-ranking .r67-image {display:block;width:100%;height:auto;max-width:100%;object-fit:contain;border-radius:5px}
+.r67-ranking .r67-more {justify-self:start;border:1px solid currentColor;border-radius:7px;background:transparent;padding:8px 10px;max-width:100%;white-space:normal}
+.r67-ranking .r67-status:empty,.r67-ranking .r67-extra:empty {display:none}
+.r67-ranking .r67-status,.r67-ranking .r67-img-error {font-size:12px;overflow-wrap:anywhere}
+
+.r67-ranking.r67-individual {margin:16px 0;max-width:100%;}
+.r67-ranking.r67-individual .r67-gallery, .r67-ranking.r67-finder .r67-gallery {grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));}
