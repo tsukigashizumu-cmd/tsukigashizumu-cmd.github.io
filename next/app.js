@@ -190,7 +190,7 @@
       anchor.dataset.tszShownPriceCheckedUtc=new Date(checked).toISOString();
     }
   }
-  function card(app) {
+  function card(app, catalogRanking = false) {
     const article = el('article', 'app-card');
     const top = el('div', 'app-top');
     const art = trustedUrl(app.artworkUrl,'art');
@@ -216,7 +216,9 @@
       const store=bottom.querySelector('a[href]');
       if(store) bottom.insertBefore(story,store);
     }
-    article.append(top,category,title);if(subtitle)article.append(subtitle);article.append(description,bottom);return article;
+    article.append(top,category,title);if(subtitle)article.append(subtitle);
+    if(catalogRanking) window.TSZ_CATALOG_RANKING_R67A?.attach(article,app.id,i18n?.locale);
+    article.append(description,bottom);return article;
   }
   function categoryKey(app) { return String(app.category || 'App').trim() || 'App'; }
   function priceVerified() { return model.catalogReady && !model.fallbackUS && !model.stale && !isStale(model.checkedUTC); }
@@ -501,7 +503,9 @@
     const area=$('apps');const frag=document.createDocumentFragment();
     const previousLocale=lastRenderedOverviewLocale;
     const readingState=previousLocale===i18n.locale ? captureReadingState(area) : new Map();
-    apps.forEach(app=>frag.append(card(app)));area.replaceChildren(frag);
+    const rankingFocus=area.contains(document.activeElement) && document.activeElement.closest('.r67-ranking') ? document.activeElement : null;
+    apps.forEach(app=>frag.append(card(app,true)));area.replaceChildren(frag);
+    if(rankingFocus && area.contains(rankingFocus)) rankingFocus.focus({preventScroll:true});
     restoreReadingState(area,readingState);
     lastRenderedOverviewLocale=i18n.locale;
     statusUpdate(apps.length);
