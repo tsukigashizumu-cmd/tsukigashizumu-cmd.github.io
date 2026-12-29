@@ -29,6 +29,33 @@
     const locale=String(control(languageSelectors)?.value||document.documentElement.lang||'en-US');
     return {country,locale,block};
   }
+  /* --- R570: App Store links follow the selected storefront ---------------------------
+     Older sections carry hard-coded /us/ links. Point every App Store app link at the page's
+     own selected country. Some sections rewrite their own links; after three resets leave that
+     link alone and correct it at the moment it is used, so the two can never fight. */
+  const JAPAN_ONLY='6758993822', touched=new WeakMap();
+  function localized(href,country){
+    try{
+      const u=new URL(href);
+      if(u.origin!=='https://apps.apple.com')return null;
+      const m=u.pathname.match(/^\/(?:([a-z]{2})\/)?(app\/(?:[^/]+\/)?id(\d{8,12})\/?)$/);
+      if(!m)return null;
+      const cc=m[3]===JAPAN_ONLY?'jp':country;
+      if(m[1]===cc)return null;
+      u.pathname='/'+cc+'/'+m[2];return u.href;
+    }catch(_){return null}
+  }
+  const storeCountry=()=>{const c=String(control(countrySelectors)?.value||'').toLowerCase();return /^[a-z]{2}$/.test(c)?c:'';};
+  function fixLink(a,force){
+    const c=storeCountry(),next=c&&localized(a.href,c);if(!next)return;
+    const t=touched.get(a),n=t&&t.c===c?t.n:0;
+    if(!force&&n>=3)return;
+    touched.set(a,{c,n:n+1});a.href=next;
+  }
+  const fixLinks=()=>document.querySelectorAll('a[href*="apps.apple.com/"]').forEach(a=>fixLink(a,false));
+  for(const type of ['pointerdown','click','auxclick','contextmenu'])window.addEventListener(type,e=>{
+    const a=e.target.closest?.('a[href*="apps.apple.com/"]');if(a)fixLink(a,true);
+  },true);
   function invalidate(){
     serial++;pending=false;proof=null;attemptedAt=0;currentCountry='';api.hide(host);
   }
@@ -46,6 +73,7 @@
   }
   function refresh(){
     frame=0;
+    fixLinks();
     const ctx=context();
     if(!ctx){if(currentCountry||pending||!host.hidden)invalidate();return;}
     place(ctx.block);

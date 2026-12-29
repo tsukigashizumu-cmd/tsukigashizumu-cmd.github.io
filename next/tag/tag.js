@@ -166,22 +166,24 @@ const CAT={Shopping:'ショッピング',Utilities:'ユーティリティ',Lifes
 /* 端末がその言語の国名や月名を持たないとき（AE、M12 など）は、国名は省き、日付は数字だけにする */
 const country=c=>{const n=new Intl.DisplayNames([loc],{type:'region'}).of(c);return n===c?'':n};
 const dates=(f,a,b)=>{const s=f.formatRange?f.formatRange(a,b):f.format(b);if(!/M\d\d/.test(s))return s;const z=d=>d.toISOString().slice(0,10).replace(/-/g,'/');return z(a)+'–'+z(b)};
+/* 実績は有料Appの順位なので、その国でいま有料だと確かめられたときだけ出す（0円の間・値段が読めない間は隠す） */
+const paidNow=id=>live[id]?.price>0;
 const got={},asking={};
 const records=id=>asking[id]??=fetch(`finder/ranking-r4r66b/${id}/all.json`).then(r=>r.ok?r.json():null).then(d=>{got[id]=(d?.records||[]).filter(x=>x.chart==='paid'&&x.publicationApproved===true&&Number.isInteger(x.rank)&&x.rank>0&&x.rank<=10)}).catch(()=>{got[id]=[]});
 /* いちばん良い順位。同じ順位なら、見ている人の国 → 新しい日付の順。11位より下は出さない */
 const top=(id,c)=>{const h=region().toUpperCase();return(got[id]||[]).filter(x=>!c||x.country===c).sort((a,b)=>a.rank-b.rank||(b.country===h)-(a.country===h)||b.periodEnd.localeCompare(a.periodEnd))[0]};
 const span=b=>{const D=s=>new Date(s+'T00:00:00Z');return dates(new Intl.DateTimeFormat(loc,{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'}),D(b.periodStart),D(b.periodEnd))};
 const no=n=>raw('no',{n:String(n)}).replace(/[\u2066\u2069]/g,''),join=(...x)=>x.filter(Boolean).join(' · ');
-async function rank(id,el=$('.rank')){try{await records(id);const b=top(id);if(!b||!el||!el.isConnected)return;
+async function rank(id,el=$('.rank')){try{if(el)el.dataset.id=id;await records(id);if(!el||!el.isConnected)return;const b=paidNow(id)&&top(id);if(!b){el.hidden=true;return}
  el.textContent=t('rank',{n:b.rank,g:cat(b.category),c:country(b.country),d:span(b)}).replace(/ · (?= ·)/g,'');el.hidden=false}catch(_){}}
 /* めくった値札の、いちばん目立つ実績。国・分野・有料・日付・出典を必ず添える */
-const wonHTML=id=>{const b=top(id);if(!b)return'';const h=b.country!==region().toUpperCase()&&top(id,region().toUpperCase());
+const wonHTML=id=>{const b=paidNow(id)&&top(id);if(!b)return'';const h=b.country!==region().toUpperCase()&&top(id,region().toUpperCase());
  return`<b class="medal${b.rank===1?' gold':''}"><bdi>${no(b.rank)}</bdi></b><p><strong>${esc(join(country(b.country),cat(b.category)))}</strong><small>${esc(join(raw('paid'),span(b),S[lang].src||'AppWinners'))}</small>${h?`<small class="home">${esc(country(h.country)||place(region()))} <bdi>${no(h.rank)}</bdi> · ${esc(span(h))}</small>`:''}</p>`};
-async function won(id){await records(id);const e=dlg.open&&dlg.dataset.id===id&&dlg.querySelector('.won');if(e&&!e.firstChild)e.innerHTML=wonHTML(id)}
+async function won(id){await records(id);const e=dlg.open&&dlg.dataset.id===id&&dlg.querySelector('.won');if(e)e.innerHTML=wonHTML(id)}
 /* 棚：1位を取った値札にシール。棚の頭に、何本が1位を取ったか */
 const SEAL='<svg viewBox="0 0 100 100" aria-hidden="true"><path d="'+Array.from({length:36},(_,i)=>{const r=i%2?43:49,x=i*Math.PI/18;return(i?'L':'M')+(50+r*Math.cos(x)).toFixed(1)+' '+(50+r*Math.sin(x)).toFixed(1)}).join('')+'Z"/></svg>';
 const seal=()=>`<b class="seal">${SEAL}<bdi>${no(1)}</bdi></b>`;
-function crown(){const W=A.filter(a=>top(a[0])?.rank===1);
+function crown(){const W=A.filter(a=>paidNow(a[0])&&top(a[0])?.rank===1);
  for(const a of W)document.querySelectorAll(`#shelves .mini[data-id="${a[0]}"] .sw`).forEach(s=>{if(!s.querySelector('.seal'))s.insertAdjacentHTML('afterbegin',seal())});
  $('#won')?.remove();if(W.length<2)return;
  const C=[...new Set(W.flatMap(a=>got[a[0]].filter(x=>x.rank===1).map(x=>country(x.country)).filter(Boolean)))].sort((a,b)=>a.localeCompare(b,loc));
@@ -280,7 +282,7 @@ let ready=false;async function ask_(){if(!ready)return;readWins();const c=region
   for(const x of d.results||[]){if(x.wrapperType!=='software'||String(x.artistId)!=='1817908735')continue;got++;const id=String(x.trackId),shots=(x.screenshotUrls||[]).filter(ok).slice(0,3);live[id]={...live[id],shots,free:x.price===0,price:+x.price,cur:/^[A-Z]{3}$/.test(x.currency||'')?x.currency:'',at:new Date().toISOString(),label:String(x.formattedPrice||''),genre:String(x.primaryGenreId||''),gname:String(x.primaryGenreName||'')};
    if(!A.some(a=>a[0]===id)&&ok(x.artworkUrl512)){const p=String(x.description||'').split(/\n\s*\n/).map(s=>s.replace(/\s*\n\s*/g,' ').trim()).filter(s=>s&&!/[$¥€£₩]\s?\d|\d\s?円/.test(s)),nm=String(x.trackName);live[id].fresh=true;live[id].icon=x.artworkUrl512;A.unshift([id,'new',nm,nm,p[0]||nm,p[0]||nm,p[1]||p[0]||'',p[1]||p[0]||'']);add++}}
   shelves();labels();if(add)readWins();if(view==='b'&&bill.wait)back();
-  if(dlg.open&&!dlg.querySelector('.shots'))openTag(dlg.dataset.id);else if(dlg.open)dlg.querySelector('.np').innerHTML=nowPrice(dlg.dataset.id)}catch(_){}finally{clearTimeout(tm);if(!got&&region()===c){asked='';stNote(t('stOff',{region:esc(place(c))}))}}}
+  if(dlg.open&&!dlg.querySelector('.shots'))openTag(dlg.dataset.id);else if(dlg.open){dlg.querySelector('.np').innerHTML=nowPrice(dlg.dataset.id);won(dlg.dataset.id)}const rk=$('#act .rank');if(rk?.dataset.id)rank(rk.dataset.id,rk)}catch(_){}finally{clearTimeout(tm);if(!got&&region()===c){asked='';stNote(t('stOff',{region:esc(place(c))}))}}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)ask_()});
 new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting))ask_()},{rootMargin:'300px'}).observe($('#shelf'));
 const pick_=$('#lang');pick_.innerHTML=LOC.map(l=>`<option value="${l[0]}" lang="${l[0]}">${l[1]}</option>`).join('');
