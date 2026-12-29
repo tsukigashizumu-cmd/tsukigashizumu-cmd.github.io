@@ -1,0 +1,72 @@
+/* false にすると「0円の入口」がすべて消える */
+window.TAG_SHOW_FREE=true;
+/* false にすると「松・竹・梅」が消える */
+window.TAG_SHOW_TRIO=true;
+/* 文章はすべてここ。言語を足すときは en と同じキーで追加する。アプリの値段は書かない。 */
+window.TAG_STRINGS = {
+en: {
+  stL: "App Store country or region", stOff: "Latest prices unavailable for {region}", stAuto: "Match App Store to language",
+  trioH: "Three from one category", trioP: "Picked by today’s App Store price: the highest, the one nearest the middle, and the lowest that isn’t free.", rk0: "Top", rk1: "Middle", rk2: "Small", rw0: "Highest price", rw1: "Near the middle", rw2: "Lowest price", nowPrice: "{p} right now",
+  zeroTop: "{n} free now", zeroH: "Free right now", zeroP: "The App Store in your region lists these at zero at the moment. That can change with the country and the hour, so check before you get one.", sticker: "Free", winBack: "Win it back", winBackP: "{n} of the tags on the shelf say zero right now.",
+  hint: "Pull the tag toward your answer, or tap it", pull: "Keep pulling for {a}", let: "Let go to answer {a}", watch: "Three items go in, one at a time", item: "Item {n} of 3", flip: "Turn over", shelfH: "{n} apps. Every one has a tag.", shelfP: "Turn one over to see what the app does, what its screens look like, and its current App Store price.", more: "More about {app}", back: "Put it back", nextTag: "Next tag", newG: "Just released", jump: "See all {n} apps",
+  title: "Can you beat the price tag?", desc: "Five price tags. Every wrong guess costs you. Get your receipt.",
+  h1: "Can you beat<br>the price tag?", dare: "Someone lost {x} here. Can you lose less?",
+  took: "Price tags took", left: "Tag {n} of 5",
+  dailyH: "Today’s<br>price tag", dailyStreak: "{n} days in a row", dailyStreak1: "Day one", 
+  regular: "Regular", off: "{n}% off", extra: "Extra {n}% off", cart: "Cart", ship: "Shipping", freeAt: "{x} more for free shipping",
+  budget: "Budget", perUnit: "g",
+  qStack: "What will you pay?", qShip: "Add a {x} item?", qUnit: "Which costs less per gram?", qCart: "Is it enough?",
+  add: "Add it", skip: "Don’t add", enough: "Enough", short: "Not enough", flash: "Show me the tags",
+  win: "You beat it.", lose: "It took {x}.",
+  wStack: "The second discount only applies to what’s left. {p} becomes {m}, then {r}.",
+  wShipYes: "Adding it: {b}. Not adding it: {a}. You get more and pay less.",
+  wShipNo: "Adding it: {b}. Not adding it: {a}. “Free” shipping costs {d}.",
+  wUnit: "Per 100 g: {a} against {b}. The dearer pack is the cheaper one.",
+  wUnitA: "Per 100 g: {a} against {b}. Bigger was not cheaper.",
+  wCart: "{t} in the cart. You’d find out at the register, {d} short.",
+  shows: "{app} shows this while you’re still in the aisle.", showsDaily: "{app} does this with your own numbers.",
+  store: "See {app} on the App Store", next: "Next tag", print: "Print my receipt", done: "Done for today",
+  real: "Actual app screen", rank: "Reached #{n} among paid apps in {g}, {c}, {d}. Chart observation by AppWinners.",
+  rTitle: "What price tags took", rStack: "Double discount", rShip1: "{x} for free shipping", rUnit: "Big pack, small pack", rCart: "Cart total",
+  kept: "beat it", total: "Taken from you", zero: "Nothing. Not one cent.",
+  best: "The one that got you most", bestZero: "You can do this in your head. This is for the days you’re tired.",
+  share: "Challenge someone", shareText: "Price tags took {x} from me. How much will they take from you?", shareZero: "Price tags took nothing from me. Your turn.",
+  copied: "Link copied. The picture was saved.", copyFail: "The picture was saved.", again: "Play again", daily: "Open today’s tag",
+  tomorrow: "A new tag goes up tomorrow.", example: "Numbers are examples from the game, not savings you’re promised.",
+  
+  g_shop: "Before you pay", g_life: "For your own time", g_work: "For making things", g_play: "Just for fun",
+  privacy: "Website privacy", all: "Studio home"
+},
+ja: {
+  stL: "App Storeの国・地域", stOff: "{region}の最新価格を取得できませんでした", stAuto: "App Storeを表示言語に合わせる",
+  trioH: "今日の松・竹・梅", trioP: "同じカテゴリから、App Storeのいまの値段で3本。いちばん高いもの、まんなかに近いもの、0円を除いていちばん安いもの。", rk0: "松", rk1: "竹", rk2: "梅", rw0: "いちばん高い", rw1: "まんなか", rw2: "いちばん安い", nowPrice: "いま {p}",
+  zeroTop: "いま0円 {n}枚", zeroH: "いま、0円の棚", zeroP: "お住まいの地域のApp Storeで、いま0円と出ているものです。国や時刻で変わることがあるので、入手する前に確かめてください。", sticker: "0円", winBack: "取り返しに行く", winBackP: "いま、棚に0円の値札が{n}枚あります。",
+  hint: "答えの側へ値札を引っぱるか、タップ", pull: "もっと引くと「{a}」", let: "はなすと「{a}」で決まり", watch: "3つの品が、1つずつ入ります", item: "{n}つ目（全部で3つ）", flip: "めくる", shelfH: "全{n}本。どれにも、値札。", shelfP: "めくると、何をするアプリか、実際の画面、App Storeのいまの値段が出ます。", more: "{app}をくわしく", back: "棚にもどす", nextTag: "となりの値札", newG: "出たばかり", jump: "全{n}本の棚へ",
+  title: "値札に、勝てますか。", desc: "値札は5枚。まちがえた分だけ、取られます。最後にレシートが出ます。",
+  h1: "値札に、<br>勝てますか。", dare: "{x} 取られた人からの挑戦です。",
+  took: "値札に取られた額", left: "5枚中 {n}枚目",
+  dailyH: "今日の<br>値札", dailyStreak: "{n}日連続", dailyStreak1: "1日目",
+  regular: "定価", off: "{n}%オフ", extra: "さらに{n}%オフ", cart: "カゴの中", ship: "送料", freeAt: "あと{x}で送料無料",
+  budget: "予算", perUnit: "g",
+  qStack: "レジで払うのは？", qShip: "{x}の品を足す？", qUnit: "1gあたり安いのは？", qCart: "予算で足りる？",
+  add: "足す", skip: "足さない", enough: "足りる", short: "足りない", flash: "値札を見る",
+  win: "見抜いた。", lose: "{x} 取られた。",
+  wStack: "2つ目の割引は、残った額にしかかかりません。{p}が{m}に、それから{r}に。",
+  wShipYes: "足すと{b}、足さないと{a}。1品増えて、払う額は減ります。",
+  wShipNo: "足すと{b}、足さないと{a}。「送料無料」に{d}払うことになります。",
+  wUnit: "100gあたり{a}と{b}。高いほうが、安い。",
+  wUnitA: "100gあたり{a}と{b}。大きいほうが、割高。",
+  wCart: "カゴの中は{t}。レジで気づくと、{d}足りません。",
+  shows: "{app}なら、売り場にいるうちに分かります。", showsDaily: "{app}なら、自分の数字で分かります。",
+  store: "{app}をApp Storeで見る", next: "次の値札", print: "レシートを出す", done: "今日はここまで",
+  real: "実際のアプリ画面", rank: "「{g}」の有料Appで{n}位を記録（{c}、{d}、AppWinnersの記録）",
+  rTitle: "値札に取られた額", rStack: "割引の重ねがけ", rShip1: "あと{x}で送料無料", rUnit: "大袋と小袋", rCart: "カゴの合計",
+  kept: "見抜いた", total: "取られた額", zero: "1円も取られていません。",
+  best: "いちばん取られた値札", bestZero: "暗算で勝てる人へ。疲れている日のために。",
+  share: "誰かに挑ませる", shareText: "値札に{x}取られました。あなたは、いくら取られる？", shareZero: "値札に1円も取られませんでした。次はあなたの番。",
+  copied: "リンクをコピーし、画像を保存しました。", copyFail: "画像を保存しました。", again: "もう一度", daily: "今日の値札をめくる",
+  tomorrow: "明日、新しい値札に替わります。", example: "金額はゲーム用の例です。節約を約束するものではありません。",
+  
+  g_shop: "払う前に", g_life: "自分の時間に", g_work: "作る人に", g_play: "ただ遊ぶ",
+  privacy: "プライバシー", all: "スタジオのトップ"
+}};

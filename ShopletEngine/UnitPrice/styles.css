@@ -1,0 +1,13 @@
+@font-face{font-family:Tag;src:url(assets/tag.woff) format("woff");font-display:swap}
+:root{color-scheme:light;--ink:#17164A;--flyer:#FFD400;--red:#E2001A}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#F3F4FA;color:var(--ink);font:500 17px/1.7 -apple-system,"Segoe UI","Hiragino Sans","Noto Sans JP","Noto Sans",sans-serif}
+.top{background:var(--flyer)}.top>div,main,footer{width:min(760px,calc(100% - 40px));margin:0 auto}
+.top>div{padding:28px 0 34px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;color:inherit;text-decoration:none}.brand img{width:52px;height:52px;border-radius:12px}
+h1{font:400 clamp(38px,7vw,62px)/1.12 Tag,"Hiragino Sans","Noto Sans JP",sans-serif;margin:24px 0 0;overflow-wrap:anywhere;text-wrap:balance}
+:lang(ja) h1,h1:lang(ja){font-weight:900;font-size:clamp(28px,5vw,42px);line-height:1.35}
+.lead{font-size:19px;font-weight:600;margin:14px 0 0}main{padding:30px 0 10px}.art{display:block;width:100%;height:auto;aspect-ratio:3/2;border-top:8px solid var(--ink);margin-bottom:26px}
+h2{font-size:19px;line-height:1.45;margin:28px 0 4px}p{margin:0 0 12px;overflow-wrap:anywhere}a{color:inherit;font-weight:700;text-underline-offset:4px}
+.go{display:inline-flex;align-items:center;min-height:56px;padding:8px 24px;background:var(--ink);color:#fff;border-radius:6px;text-decoration:none;margin:10px 0 6px}
+.ja{border-top:3px dashed #c9cde0;margin-top:44px;padding-top:8px}nav{display:flex;flex-wrap:wrap;gap:4px 24px;margin:30px 0 0}nav a{display:inline-flex;align-items:center;min-height:44px}
+footer{padding:20px 0 48px;font-size:14px}:focus-visible{outline:4px solid #2B5BFF;outline-offset:3px}

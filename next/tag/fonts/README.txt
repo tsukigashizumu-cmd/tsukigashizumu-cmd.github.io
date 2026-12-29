@@ -1,0 +1,2 @@
+Fonts used under the SIL Open Font License 1.1 (https://openfontlicense.org). All files are subsets of the originals.
+Anton (The Anton Project Authors) / Noto Sans CJK, Noto Sans Hebrew, Noto Nastaliq Urdu, Noto Naskh Arabic (The Noto Project Authors, Adobe) / Lalezar (The Lalezar Project Authors) / Anek (The Anek Project Authors) / Sofia Sans Extra Condensed (The Sofia Sans Project Authors) / Black Han Sans (The Black Han Sans Project Authors) / Kanit (The Kanit Project Authors)
