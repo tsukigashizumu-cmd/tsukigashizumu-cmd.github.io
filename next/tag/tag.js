@@ -217,7 +217,8 @@ function trioHTML(){if(!window.TAG_SHOW_TRIO)return'';const T=trios();if(!T.leng
 const pic=a=>live[a[0]]?.fresh?live[a[0]].icon:`tag/icons/${a[0]}.webp`,art=a=>live[a[0]]?.fresh?live[a[0]].icon:`tag/art/${a[0]}.webp`;
 function shelves(){const G=['new','shop','life','work','play'];
  G.unshift('zero');$('#shelves').innerHTML=G.map(g=>{const L=g==='zero'?zeros():A.filter(a=>a[1]===g);return L.length?`<div class="rack"${g==='zero'?' id="zero"':''}><h3>${t(g==='zero'?'zeroH':g==='new'?'newG':'g_'+g)}</h3>${g==='zero'?`<p class="note">${t('zeroP')}</p>`:''}<div class="goods">${L.map(a=>`<button class="mini" data-id="${a[0]}" aria-haspopup="dialog"><span class="sw">${isZero(a)?`<b class="sticker" style="--n:${raw('sticker').length}">${t('sticker')}</b>`:''}<span class="mf"><img class="art" src="${esc(art(a))}" alt="" loading="lazy" width="780" height="520"><span class="mq">${esc(jb(q_(a)))}</span><span class="mn"><img src="${esc(pic(a))}" alt="" width="40" height="40" loading="lazy"><span>${esc(nm_(a))}</span></span><span class="turn${raw('flip').length>5?' lg':''}">${t('flip')}</span></span></span></button>`).join('')}</div></div>`:''}).join('');
- const first=$('#shelves').firstElementChild,H=trioHTML();if(H){if(first&&first.id==='zero')first.insertAdjacentHTML('afterend',H);else $('#shelves').insertAdjacentHTML('afterbegin',H)}
+ /* 先に松竹梅の値段、そのあとに0円の棚。0円を先に見せると、ほかの値段が高く見えるため */
+ const H=trioHTML();if(H)$('#shelves').insertAdjacentHTML('afterbegin',H)
  $('#shelves').querySelectorAll('.cats button').forEach(b=>b.onclick=()=>{tg=b.dataset.g;shelves();$(`.cats [data-g="${tg}"]`)?.focus({preventScroll:true})});
  $('#shelves').querySelectorAll('.mini').forEach(b=>{const go=()=>openTag(b.dataset.id,b.closest('#trio')?'trio':b.closest('#zero')?'zero':'shelf');pull(b,b,b.querySelector('.sw'),()=>innerWidth<=760?74:110,go);b.onclick=go})}
 const dlg=$('#tagbox');
