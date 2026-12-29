@@ -166,10 +166,28 @@ const CAT={Shopping:'ショッピング',Utilities:'ユーティリティ',Lifes
 /* 端末がその言語の国名や月名を持たないとき（AE、M12 など）は、国名は省き、日付は数字だけにする */
 const country=c=>{const n=new Intl.DisplayNames([loc],{type:'region'}).of(c);return n===c?'':n};
 const dates=(f,a,b)=>{const s=f.formatRange?f.formatRange(a,b):f.format(b);if(!/M\d\d/.test(s))return s;const z=d=>d.toISOString().slice(0,10).replace(/-/g,'/');return z(a)+'–'+z(b)};
-async function rank(id,el=$('.rank')){try{const r=await fetch(`finder/ranking-r4r66b/${id}/all.json`);if(!r.ok)return;const d=await r.json();
- const b=d.records.filter(x=>x.chart==='paid'&&x.publicationApproved===true&&x.rank<=10).sort((a,b)=>a.rank-b.rank||b.periodEnd.localeCompare(a.periodEnd))[0];if(!b||!el||!el.isConnected)return;
- const f=new Intl.DateTimeFormat(loc,{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'}),D=s=>new Date(s+'T00:00:00Z');
- el.textContent=t('rank',{n:b.rank,g:cat(b.category),c:country(b.country),d:dates(f,D(b.periodStart),D(b.periodEnd))}).replace(/ · (?= ·)/g,'');el.hidden=false}catch(_){}}
+const got={},asking={};
+const records=id=>asking[id]??=fetch(`finder/ranking-r4r66b/${id}/all.json`).then(r=>r.ok?r.json():null).then(d=>{got[id]=(d?.records||[]).filter(x=>x.chart==='paid'&&x.publicationApproved===true&&Number.isInteger(x.rank)&&x.rank>0&&x.rank<=10)}).catch(()=>{got[id]=[]});
+/* いちばん良い順位。同じ順位なら、見ている人の国 → 新しい日付の順。11位より下は出さない */
+const top=(id,c)=>{const h=region().toUpperCase();return(got[id]||[]).filter(x=>!c||x.country===c).sort((a,b)=>a.rank-b.rank||(b.country===h)-(a.country===h)||b.periodEnd.localeCompare(a.periodEnd))[0]};
+const span=b=>{const D=s=>new Date(s+'T00:00:00Z');return dates(new Intl.DateTimeFormat(loc,{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'}),D(b.periodStart),D(b.periodEnd))};
+const no=n=>raw('no',{n:String(n)}).replace(/[\u2066\u2069]/g,''),join=(...x)=>x.filter(Boolean).join(' · ');
+async function rank(id,el=$('.rank')){try{await records(id);const b=top(id);if(!b||!el||!el.isConnected)return;
+ el.textContent=t('rank',{n:b.rank,g:cat(b.category),c:country(b.country),d:span(b)}).replace(/ · (?= ·)/g,'');el.hidden=false}catch(_){}}
+/* めくった値札の、いちばん目立つ実績。国・分野・有料・日付・出典を必ず添える */
+const wonHTML=id=>{const b=top(id);if(!b)return'';const h=b.country!==region().toUpperCase()&&top(id,region().toUpperCase());
+ return`<b class="medal${b.rank===1?' gold':''}"><bdi>${no(b.rank)}</bdi></b><p><strong>${esc(join(country(b.country),cat(b.category)))}</strong><small>${esc(join(raw('paid'),span(b),S[lang].src||'AppWinners'))}</small>${h?`<small class="home">${esc(country(h.country)||place(region()))} <bdi>${no(h.rank)}</bdi> · ${esc(span(h))}</small>`:''}</p>`};
+async function won(id){await records(id);const e=dlg.open&&dlg.dataset.id===id&&dlg.querySelector('.won');if(e&&!e.firstChild)e.innerHTML=wonHTML(id)}
+/* 棚：1位を取った値札にシール。棚の頭に、何本が1位を取ったか */
+const SEAL='<svg viewBox="0 0 100 100" aria-hidden="true"><path d="'+Array.from({length:36},(_,i)=>{const r=i%2?43:49,x=i*Math.PI/18;return(i?'L':'M')+(50+r*Math.cos(x)).toFixed(1)+' '+(50+r*Math.sin(x)).toFixed(1)}).join('')+'Z"/></svg>';
+const seal=()=>`<b class="seal">${SEAL}<bdi>${no(1)}</bdi></b>`;
+function crown(){const W=A.filter(a=>top(a[0])?.rank===1);
+ for(const a of W)document.querySelectorAll(`#shelves .mini[data-id="${a[0]}"] .sw`).forEach(s=>{if(!s.querySelector('.seal'))s.insertAdjacentHTML('afterbegin',seal())});
+ $('#won')?.remove();if(W.length<2)return;
+ const C=[...new Set(W.flatMap(a=>got[a[0]].filter(x=>x.rank===1).map(x=>country(x.country)).filter(Boolean)))].sort((a,b)=>a.localeCompare(b,loc));
+ $('#shelves').insertAdjacentHTML('afterbegin',`<div id="won">${seal()}<div><h3>${t('won',{w:W.length,n:A.length})}</h3><p>${esc(join(raw('paid'),C.join(lang==='ja'?'、':RTL.includes(loc)?'، ':', '),S[lang].src||'AppWinners'))}</p><div class="wins">${W.map(a=>`<button data-id="${a[0]}" aria-haspopup="dialog" aria-label="${esc(nm_(a))}" title="${esc(nm_(a))}"><img src="${esc(pic(a))}" alt="" width="52" height="52"></button>`).join('')}</div></div></div>`);
+ $('#won').querySelectorAll('button').forEach(b=>b.onclick=()=>openTag(b.dataset.id,'won'))}
+async function readWins(){const q=A.map(a=>a[0]).filter(id=>!asking[id]);if(!q.length)return;await Promise.all(Array.from({length:6},async()=>{for(let id;id=q.shift();)await records(id)}));crown()}
 const rows=()=>[t('rStack'),...[1,2].map(n=>t('rShip1',{x:$$(FIVE[n].item)})),t('rUnit'),t('rCart')];
 function bars(){let x=0,o='';const seed=miss.join('')+lostNow().join('')+'73915';for(let n=0;x<300;n++){const w=1+(+seed[n%seed.length]+n*7)%5;if(n%2===0)o+=`<rect x="${x}" width="${w}" height="46"/>`;x+=w}return`<svg class="bars" viewBox="0 0 300 46" width="100%" preserveAspectRatio="none" fill="#17164A" aria-hidden="true">${o}</svg>`}
 function back(){const n=zeros().length,b=$('.back');if(!b||!n||!taken())return;bill.wait=false;b.innerHTML=`<p class="lead">${t('winBackP',{n})}</p><button class="go" data-z>${t('winBack')}</button>`;b.querySelector('button').onclick=()=>{ev('lp_win_back',{});$('#zero').scrollIntoView({behavior:still?'auto':'smooth'})};const s=$('[data-s]');s.className='ghost'}
@@ -220,7 +238,7 @@ function shelves(){const G=['new','shop','life','work','play'];
  /* 先に松竹梅の値段、そのあとに0円の棚。0円を先に見せると、ほかの値段が高く見えるため */
  const H=trioHTML();if(H)$('#shelves').insertAdjacentHTML('afterbegin',H)
  $('#shelves').querySelectorAll('.cats button').forEach(b=>b.onclick=()=>{tg=b.dataset.g;shelves();$(`.cats [data-g="${tg}"]`)?.focus({preventScroll:true})});
- $('#shelves').querySelectorAll('.mini').forEach(b=>{const go=()=>openTag(b.dataset.id,b.closest('#trio')?'trio':b.closest('#zero')?'zero':'shelf');pull(b,b,b.querySelector('.sw'),()=>innerWidth<=760?74:110,go);b.onclick=go})}
+ $('#shelves').querySelectorAll('.mini').forEach(b=>{const go=()=>openTag(b.dataset.id,b.closest('#trio')?'trio':b.closest('#zero')?'zero':'shelf');pull(b,b,b.querySelector('.sw'),()=>innerWidth<=760?74:110,go);b.onclick=go});crown()}
 const dlg=$('#tagbox');
 /* 棚の値札を手で引っぱる。紐の付け根を支点に傾き、下へは紐が少しだけ伸びる。はなすと揺れて戻り、引きすぎるとめくれる */
 function pull(host,grip,sw,limit,done){let g=null,th=0,om=0,ex=0,ev=0,raf=0,last=0,moved=false;const amt=k=>host.style.setProperty('--pull',k.toFixed(3));
@@ -241,10 +259,10 @@ document.addEventListener('dragstart',e=>e.preventDefault());
 /* いまの値段。App Storeから読めたときだけ出す。0円は赤い丸で示すので出さない */
 const nowPrice=id=>live[id]?.price>0&&live[id].label?t('nowPrice',{p:esc(live[id].label)}):'';
 function openTag(id,from='next'){if(dlg.dataset.id!==id||!dlg.open)ev('lp_tag_open',{target_app_id:id,lp_place:from});const a=A.find(x=>x[0]===id),n=A.indexOf(a),nm=nm_(a),sh=live[id]?.shots||[];
- dlg.innerHTML=`<div class="bigwrap"><div class="bigsw"><i class="bs"></i><div class="bigface"><img class="art" src="${esc(art(a))}" alt="" width="780" height="520">${isZero(a)?`<b class="sticker" style="--n:${raw('sticker').length}">${t('sticker')}</b>`:''}<div class="bt"><h2 tabindex="-1">${esc(jb(q_(a)))}</h2><div class="app"><img src="${esc(pic(a))}" alt=""><p><strong>${esc(nm)}</strong><span class="np">${nowPrice(id)}</span></p></div>${b_(a)?`<p class="body">${esc(jb(b_(a)))}</p>`:''}${link(id,'shelf_tag',' class="bd big"')}${badge(esc(nm))}</a><p class="rank" hidden></p>${sh.length?`<figure class="shots">${sh.map(u=>`<img src="${esc(u)}" alt="${esc(raw('real')+': '+nm)}" loading="lazy">`).join('')}</figure>`:''}<div class="row">${have(id)?`<a href="apps/${id}/?language=${loc}">${t('more',{app:esc(nm)})}</a>`:''}<button data-n>${t('nextTag')}</button><button data-x>${t('back')}</button></div></div></div></div></div>`;
+ dlg.innerHTML=`<div class="bigwrap"><div class="bigsw"><i class="bs"></i><div class="bigface"><img class="art" src="${esc(art(a))}" alt="" width="780" height="520">${isZero(a)?`<b class="sticker" style="--n:${raw('sticker').length}">${t('sticker')}</b>`:''}<div class="bt"><h2 tabindex="-1">${esc(jb(q_(a)))}</h2><div class="app"><img src="${esc(pic(a))}" alt=""><p><strong>${esc(nm)}</strong><span class="np">${nowPrice(id)}</span></p></div><div class="won">${wonHTML(id)}</div>${b_(a)?`<p class="body">${esc(jb(b_(a)))}</p>`:''}${link(id,'shelf_tag',' class="bd big"')}${badge(esc(nm))}</a>${sh.length?`<figure class="shots">${sh.map(u=>`<img src="${esc(u)}" alt="${esc(raw('real')+': '+nm)}" loading="lazy">`).join('')}</figure>`:''}<div class="row">${have(id)?`<a href="apps/${id}/?language=${loc}">${t('more',{app:esc(nm)})}</a>`:''}<button data-n>${t('nextTag')}</button><button data-x>${t('back')}</button></div></div></div></div></div>`;
  if(!dlg.open)dlg.showModal();document.documentElement.style.overflow='hidden';dlg.scrollTop=0;dlg.querySelector('h2').focus({preventScroll:true});dlg.dataset.id=id;
  dlg.querySelector('[data-x]').onclick=()=>dlg.close();dlg.querySelector('[data-n]').onclick=()=>openTag(A[(n+1)%A.length][0]);
- rank(id,dlg.querySelector('.rank'));
+ won(id);
  /* 大きい値札も、絵をつかんで横へ引きすぎると、となりの値札になる */
  const bw=dlg.querySelector('.bigsw');pull(bw,dlg.querySelector('.art'),bw,()=>innerWidth<=760?90:130,dx=>openTag(A[(n+(dx<0?1:A.length-1))%A.length][0]))}
 dlg.addEventListener('close',()=>{document.documentElement.style.overflow='';const b=document.querySelector(`.mini[data-id="${dlg.dataset.id}"]`);if(b){b.focus({preventScroll:true});b.scrollIntoView({block:'nearest'})}});
@@ -254,14 +272,14 @@ let asked='',askedAt=0;
 const stSel=$('#store'),stNote=s=>{$('#storeNote').textContent=s};
 function storePick(){const c=region();$('#storeL').textContent=t('stL');const L=STORES.map(x=>[x,place(x)]).sort((a,b)=>a[1].localeCompare(b[1],loc));stSel.innerHTML=(myStore?`<option value="">${esc(raw('stAuto'))}</option>`:'')+L.map(([x,n])=>`<option value="${x}">${esc(n)}</option>`).join('');stSel.value=c}
 stSel.onchange=()=>{myStore=stSel.value;store.set('store',myStore);storePick();const was=CUR;setCur();if(CUR!==was){view==='a'?reveal():view==='b'?bill():question();stSel.focus({preventScroll:true})}ask_();ev('lp_store_region',{lp_region:region()})};
-let ready=false;async function ask_(){if(!ready)return;const c=region();if(asked===c&&Date.now()-askedAt<6e5)return;
+let ready=false;async function ask_(){if(!ready)return;readWins();const c=region();if(asked===c&&Date.now()-askedAt<6e5)return;
  /* 国が変わったら、前の国の値段は先に消す。ちがう国の値段を見せない */
  if(asked&&asked!==c){for(const id in live)live[id]=live[id].fresh?{fresh:true,icon:live[id].icon}:{};shelves();labels();if(dlg.open)openTag(dlg.dataset.id)}
  asked=c;askedAt=Date.now();stNote('');let got=0;const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),9000);
  try{const r=await fetch(`https://itunes.apple.com/lookup?id=1817908735&entity=software&limit=200&country=${c}`,{mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',signal:ctl.signal});if(!r.ok)return;const d=await r.json();if(region()!==c)return;const ok=u=>/^https:\/\/[a-z0-9-]+\.mzstatic\.com\//.test(u||'');let add=0;
   for(const x of d.results||[]){if(x.wrapperType!=='software'||String(x.artistId)!=='1817908735')continue;got++;const id=String(x.trackId),shots=(x.screenshotUrls||[]).filter(ok).slice(0,3);live[id]={...live[id],shots,free:x.price===0,price:+x.price,cur:/^[A-Z]{3}$/.test(x.currency||'')?x.currency:'',at:new Date().toISOString(),label:String(x.formattedPrice||''),genre:String(x.primaryGenreId||''),gname:String(x.primaryGenreName||'')};
    if(!A.some(a=>a[0]===id)&&ok(x.artworkUrl512)){const p=String(x.description||'').split(/\n\s*\n/).map(s=>s.replace(/\s*\n\s*/g,' ').trim()).filter(s=>s&&!/[$¥€£₩]\s?\d|\d\s?円/.test(s)),nm=String(x.trackName);live[id].fresh=true;live[id].icon=x.artworkUrl512;A.unshift([id,'new',nm,nm,p[0]||nm,p[0]||nm,p[1]||p[0]||'',p[1]||p[0]||'']);add++}}
-  shelves();labels();if(view==='b'&&bill.wait)back();
+  shelves();labels();if(add)readWins();if(view==='b'&&bill.wait)back();
   if(dlg.open&&!dlg.querySelector('.shots'))openTag(dlg.dataset.id);else if(dlg.open)dlg.querySelector('.np').innerHTML=nowPrice(dlg.dataset.id)}catch(_){}finally{clearTimeout(tm);if(!got&&region()===c){asked='';stNote(t('stOff',{region:esc(place(c))}))}}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)ask_()});
 new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting))ask_()},{rootMargin:'300px'}).observe($('#shelf'));
