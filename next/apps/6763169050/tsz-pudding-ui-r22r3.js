@@ -32,7 +32,7 @@
   const n=document.getElementById('r22r2-editorial-source');
   const fallback=document.getElementById('p199-fallback');
   if(editorial?.locale===l && editorial.applied===5 && editorial.unknown?.length===0 && n && !n.hidden && n.textContent.trim()){
-   if(fallback){fallback.hidden=true;state.fallbackHidden=true;}
+   if(fallback){if(!fallback.hidden)fallback.hidden=true;state.fallbackHidden=true;}
   }else state.unresolved.push('editorial_not_stable');
   state.complete=!state.unresolved.length&&state.fallbackHidden;
  }finally{writing=false;}}

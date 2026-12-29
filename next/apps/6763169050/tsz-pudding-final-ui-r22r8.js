@@ -75,10 +75,10 @@
      if(now===old&&old!==next)full.textContent=d.editorial.full;
      state.specialFullVerified=plain(full.textContent)===next;
      if(state.specialFullVerified){
-      if(fallback)fallback.hidden=true;else state.errors.push('MISSING_FALLBACK');
+      if(fallback){if(!fallback.hidden)fallback.hidden=true;}else state.errors.push('MISSING_FALLBACK');
       let note=el('r22r8-independent-editorial');
       if(!note){const cap=el('p199-full-caption');if(cap){note=document.createElement('p');note.id='r22r8-independent-editorial';note.className='p199-caption';cap.insertAdjacentElement('afterend',note)}}
-      if(note){put(note,d.editorial.notice,'independentNotice');note.hidden=false;}else state.errors.push('MISSING_NOTE');
+      if(note){put(note,d.editorial.notice,'independentNotice');if(note.hidden)note.hidden=false;}else state.errors.push('MISSING_NOTE');
      }else state.errors.push('FULL_NOT_APPLIED');
     }
    }else{const note=el('r22r8-independent-editorial');if(note)note.hidden=true;}

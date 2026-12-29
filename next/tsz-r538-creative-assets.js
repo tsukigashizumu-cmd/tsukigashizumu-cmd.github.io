@@ -88,6 +88,17 @@
     img.src = media.url;
     return img;
   };
+  // R568: this renderer and the ranking section (individual-ranking-r4r67b.js) both live
+  // directly below the hero. Each must skip the other's nodes when it checks its position;
+  // demanding strict adjacency made the two swap places on every frame (visible flicker).
+  const ADDED = '.tsz-ac-showcase, [data-tsz-ac-variant-gallery], .r67-ranking';
+  const isAdded = el => !!el && el.matches(ADDED);
+  const nextAuthored = el => { let n = el.nextElementSibling; while (isAdded(n)) n = n.nextElementSibling; return n; };
+  const prevAuthored = el => { let n = el.previousElementSibling; while (isAdded(n)) n = n.previousElementSibling; return n; };
+  // section:nth-of-type() must count only the page's own sections, not inserted ones.
+  const nthSection = (root, nth) => Array.from(root.querySelectorAll('section')).filter(el => !isAdded(el) &&
+    !el.parentElement.closest(ADDED) &&
+    Array.from(el.parentElement.children).filter(x => x.tagName === 'SECTION' && !isAdded(x)).indexOf(el) === nth - 1);
   const activeRoot = () => {
     const candidates = Array.from(document.querySelectorAll('main, [role="main"], #app, #content'));
     return candidates.find(usableAnchor) || (usableAnchor(document.body) ? document.body : null);
@@ -95,10 +106,11 @@
   const anchorFor = (kind, root) => {
     if (!root) return null;
     const selectors = kind === 'header'
-      ? ['.up45-hero', '.p19-hero', '.app-hero', '.hero', 'header', 'section:first-of-type']
-      : ['.up45-features', '#tsz-promptdock-feature', '#screens', '#features', '.features', 'section:nth-of-type(2)'];
+      ? ['.up45-hero', '.p19-hero', '.app-hero', '.hero', 'header', 1]
+      : ['.up45-features', '#tsz-promptdock-feature', '#screens', '#features', '.features', 2];
     for (const selector of selectors) {
-      const candidates = Array.from(root.querySelectorAll(selector));
+      const candidates = typeof selector === 'number' ? nthSection(root, selector)
+        : Array.from(root.querySelectorAll(selector)).filter(el => !el.closest(ADDED));
       const match = candidates.find(el => usableAnchor(el) && el.parentElement &&
         visibleTree(el.parentElement));
       if (match) return match;
@@ -134,7 +146,7 @@
     const targetParent = anchor ? anchor.parentElement : root;
     if (!visibleTree(targetParent)) return;
     const shouldReposition = !visibleTree(fig) || fig.parentElement !== targetParent ||
-      (anchor && (kind === 'header' ? anchor.nextElementSibling !== fig : fig.nextElementSibling !== anchor));
+      (anchor && (kind === 'header' ? prevAuthored(fig) !== anchor : nextAuthored(fig) !== anchor));
     if (shouldReposition) {
       if (anchor && kind === 'header') anchor.after(fig);
       else if (anchor) anchor.before(fig);
@@ -555,7 +567,8 @@
 
   const render = manifest => {
     // This metadata is diagnostic, not a claim that all 50 locales are supported.
-    document.documentElement.dataset.tszAcLocale = currentLocale();
+    const localeNow = currentLocale();
+    if (document.documentElement.dataset.tszAcLocale !== localeNow) document.documentElement.dataset.tszAcLocale = localeNow;
     const header = safeMedia(selectedMedia(manifest, 'header'));
     const search = safeMedia(selectedMedia(manifest, 'search'));
     const visual = document.querySelector('.up45-hero .up45-visual');
@@ -636,7 +649,7 @@
       // gallery, native image dialog, injected CSS and legacy hero figures.
       // Locale controls and external LP hydration must still trigger rerender.
       const ownedArtworkNode = node => node instanceof Element && !!node.closest(
-        '.tsz-ac-showcase, .tsz-ac-hero-img, [data-tsz-ac-variant-gallery], ' +
+        '.tsz-ac-showcase, .tsz-ac-hero-img, [data-tsz-ac-variant-gallery], .r67-ranking, ' +
         '#tsz-ac-variant-dialog, #tsz-ac-variant-style');
       const observer = new MutationObserver(records => {
         const external = records.some(record => {

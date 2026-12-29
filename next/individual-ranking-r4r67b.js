@@ -40,11 +40,23 @@
   function invalidate(){
     serial++;pending=false;proof=null;attemptedAt=0;currentCountry='';api.hide(host);
   }
+  // The artwork figure (tsz-r538-creative-assets.js) also sits directly below this block.
+  // Keep the order block → artwork → rankings, and move only when it is really wrong;
+  // strict adjacency made the two swap places on every frame (visible flicker).
+  const art='.tsz-ac-showcase, [data-tsz-ac-variant-gallery]';
+  function place(block){
+    let before=host.previousElementSibling;
+    while(before&&before!==block&&before.matches(art))before=before.previousElementSibling;
+    if(host.parentElement===block.parentElement&&before===block)return;
+    let after=block;
+    while(after.nextElementSibling&&after.nextElementSibling!==host&&after.nextElementSibling.matches('.tsz-ac-showcase-header'))after=after.nextElementSibling;
+    after.after(host);
+  }
   function refresh(){
     frame=0;
     const ctx=context();
     if(!ctx){if(currentCountry||pending||!host.hidden)invalidate();return;}
-    if(host.previousElementSibling!==ctx.block)ctx.block.after(host);
+    place(ctx.block);
     if(currentCountry!==ctx.country){invalidate();currentCountry=ctx.country;}
     if(proof && api.paid(proof,id,ctx.country)){api.mount(host,id,ctx.locale,ctx.country,proof);return;}
     api.hide(host);
