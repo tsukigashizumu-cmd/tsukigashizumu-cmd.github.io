@@ -120,12 +120,12 @@ const why={
 let i=0,miss=[],mode='five',view='q',pick=null,timers=[];
 const lostNow=()=>FIVE.map((q,n)=>miss[n]?q.s.loss:0),taken=()=>lostNow().reduce((a,b)=>a+b,0);
 const stage=c=>{demo=0;document.body.className=c;timers.forEach(clearTimeout);timers=[];pick=null;drag=null};
-const cur=()=>mode==='daily'?daily(dayNo()):FIVE[i];
+const cur=()=>mode==='post'?POST:mode==='daily'?daily(dayNo()):FIVE[i];
 function streakNow(){const n=dayNo(),l=+store.get('day')||-9,s=+store.get('streak')||0;return l>=n-1?s:0}
 /* 長い言語でも、値札が問いに重ならず、答えのボタンが画面に収まるまで、見出しを少しずつ小さくする */
 function fit(draw){draw();const h=$('#talk h1')||$('.meter b'),hangs=()=>{const T=hang&&hang.querySelector('.tag'),Q=$('#act .q'),C=$('.choices')||$('#act .go');return innerWidth<=760&&T&&Q&&(T.offsetTop+T.offsetHeight+hang.offsetTop>$('#rig').clientHeight+4||C.getBoundingClientRect().bottom+scrollY>innerHeight-4)};
  if(!h)return;let s=parseFloat(getComputedStyle(h).fontSize);for(let n=0;n<9&&s>25&&hangs();n++){s-=3;h.style.fontSize=s+'px';draw()}}
-function question(){view='q';stage('play');const q=cur(),dare=url.searchParams.get('beat');
+function question(){if(mode==='post')return postAsk();view='q';stage('play');const q=cur(),dare=url.searchParams.get('beat');
  let head;
  if(mode==='daily'){const s=streakNow();head=`<h1>${t('dailyH')}</h1>${s?`<p class="why">${s>1?t('dailyStreak',{n:s}):t('dailyStreak1')}</p>`:''}`}
  else if(i===0){/* 挑戦状は「何問目をまちがえたか」で送る。受け取った人の通貨で金額を出せる */const d=/^w[01]{5}$/.test(dare||'')?FIVE.reduce((n,q,x)=>n+(dare[x+1]==='1'?q.s.loss:0),0):!LOCAL&&/^\d{1,2}(\.\d{2})?$/.test(dare||'')&&c2(+dare)<=MAX_()?c2(+dare):null;head=(d!==null?`<p class="dare">${t('dare',{x:$$(d)})}</p>`:'')+`<h1>${t('h1')}</h1>`}
@@ -143,18 +143,38 @@ function question(){view='q';stage('play');const q=cur(),dare=url.searchParams.g
  fit(()=>mount(face[q.k](q),q.k));if((mode==='five'&&i===0&&!store.get('how'))||mode==='daily'&&!store.get('how')){timers.push(setTimeout(showHow,1100));store.set('how','1')}}
 let last=null;
 function answer(n){const q=cur(),ok=n===q.s.ok,l=ok?0:q.s.loss;pick=null;
- if(mode==='five')miss[i]=ok?0:1;else{const d=dayNo();if((+store.get('day')||-9)<d){store.set('streak',streakNow()+1);store.set('day',d)}}
- last={q,ok,l,n};ev('lp_puzzle_answer',{lp_puzzle:mode==='daily'?'daily_'+q.k:(i+1)+'_'+q.k,lp_result:ok?'win':'lose'});
+ if(mode==='five')miss[i]=ok?0:1;else if(mode==='daily'){const d=dayNo();if((+store.get('day')||-9)<d){store.set('streak',streakNow()+1);store.set('day',d)}}
+ last={q,ok,l,n};ev('lp_puzzle_answer',{lp_puzzle:mode==='post'?'post_'+POST.id:mode==='daily'?'daily_'+q.k:(i+1)+'_'+q.k,lp_result:ok?'win':'lose'});
  const tag=hang.querySelector('.tag');tag.classList.add('drop');
  document.body.className=ok?'win':'lose';$('#act').querySelectorAll('button').forEach(b=>b.disabled=true);
  timers.push(setTimeout(reveal,still?50:430))}
-function reveal(){view='a';const{q,ok,l}=last,id=APP[q.k],nm=nameOf(id);stage((ok?'win':'lose')+' answer');hang=null;
+function reveal(){if(mode==='post')return postReveal();view='a';const{q,ok,l}=last,id=APP[q.k],nm=nameOf(id);stage((ok?'win':'lose')+' answer');hang=null;
  $('#talk').innerHTML=`<h1 class="mid" tabindex="-1">${ok?t('win'):t('lose',{x:$$(l)})}</h1><p class="why">${why[q.k](q)}</p>`;
  if(q.img){$('#rig').innerHTML=shot(q,nm);const n=shotNote(q);if(n)$('#talk').insertAdjacentHTML('beforeend',`<p class="cap">${n}</p>`);$('#rig').querySelectorAll('[data-local]').forEach(m=>m.onerror=()=>{if(view==='a'&&last.q===q&&$('#rig .phone')){$('.cap')?.remove();document.body.classList.add('sum');mount(sums(q),'sum')}})}
  else mount(sums(q),'sum');
  const end=mode==='daily',lastQ=i===4;
  $('#act').innerHTML=`<div class="app"><img src="tag/icons/${id}.webp" alt=""><p>${t(q.img?'shows':'showsDaily',{app:nm})||nm}<br>${link(id,'answer',' class="bd"')}${badge(nm)}</a></p></div><button class="go">${end?t('done'):lastQ?t('print'):t('next')}</button><p class="rank" hidden></p>`;
  $('#act .go').onclick=()=>{scrollTo(0,0);if(end)bill();else if(lastQ){store.set('five',JSON.stringify(miss));bill()}else{i++;question()}};
+ $('#talk h1').focus({preventScroll:true});rank(id)}
+/* --- Xの投稿と同じ問題（?p=名前）。数字と文は posts.js。投稿と1つもずらさない --- */
+const POST=(()=>{const id=url.searchParams.get('p')||'',P=Object.hasOwn(window.TAG_POSTS||{},id)?window.TAG_POSTS[id]:null;return P&&{...P,id,k:'post',s:{ok:P.ok,loss:0},flip:0}})();
+const pt=k=>{const w=POST[lang==='ja'?'ja':'en'][k];return jb(w)};
+const postFace=n=>{const v=POST.steps[n];return`<div class="pair">${POST.items.map((x,j)=>`<div><span class="g">${x.size}</span><span class="num">${x.price}</span></div>`).join('')}</div><div class="band">${jb(v[lang==='ja'?'ja':'en'])}</div>`};
+const postSum=n=>`<div class="pair">${POST.items.map((x,j)=>`<div><span class="g">${x.size}</span><span class="num">${POST.steps[n].per[j]}</span></div>`).join('')}</div><small>${pt('unit')}</small><div class="band">${jb(POST.steps[n][lang==='ja'?'ja':'en'])}</div>`;
+function postAsk(){if(POST.flip)return postFlip();view='q';stage('play');
+ $('#talk').innerHTML=`<h1>${pt('h')}</h1>`;
+ $('#act').innerHTML=`<p class="q">${pt('q')}</p><div class="choices">${POST.items.map((x,n)=>`<button class="${n?'r':'l'}" data-n="${n}" data-a="${x.size}"><i aria-hidden="true"></i><span>${x.size}</span></button>`).join('')}</div><p class="hint">${t('hint')}</p>`;
+ pick=n=>answer(n);$('#act').querySelectorAll('button').forEach(b=>b.onclick=()=>pick&&pick(+b.dataset.n));
+ fit(()=>mount(postFace(0),'unit post'))}
+function postReveal(){view='a';POST.flip=0;stage((last.ok?'win':'lose')+' play');
+ $('#talk').innerHTML=`<h1 class="mid" tabindex="-1">${pt(last.ok?'win':'lose')}</h1><p class="why">${pt('why')}</p>`;
+ $('#act').innerHTML=`<button class="go">${pt('turn')}</button>`;$('#act .go').onclick=()=>{ev('lp_post_flip',{lp_puzzle:'post_'+POST.id});postFlip()};
+ fit(()=>mount(postSum(0),'unit post'));$('#talk h1').focus({preventScroll:true})}
+function postFlip(){view='f';POST.flip=1;stage('win answer');hang=null;const id=POST.app,nm=nameOf(id);
+ $('#talk').innerHTML=`<h1 class="mid" tabindex="-1">${pt('h2')}</h1><p class="why">${pt('why2')}</p>`;
+ mount(postSum(1),'unit post');
+ $('#act').innerHTML=`<div class="app"><img src="tag/icons/${id}.webp" alt=""><p>${pt('own')}<br>${link(id,'post',' class="bd"')}${badge(nm)}</a></p></div><button class="go">${pt('more')}</button><p class="rank" hidden></p>`;
+ $('#act .go').onclick=()=>{scrollTo(0,0);mode='five';i=0;miss=[];question()};
  $('#talk h1').focus({preventScroll:true});rank(id)}
 function sums(q){const s=q.s;
  if(q.k==='stack')return`<span class="num s">${$$(q.p)}</span><span class="num s">${$$(s.m)}</span><span class="num">${$$(s.r)}</span>`;
@@ -293,7 +313,7 @@ document.addEventListener('click',e=>{const a=e.target.closest?.('a[href^="#"]')
 addEventListener('keydown',e=>{if(!pick||dlg.open||scrollY>innerHeight*.6||e.target.closest('#shelf'))return;if(e.key==='ArrowLeft')pick(0);if(e.key==='ArrowRight')pick(1)});
 let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;if(view==='q')question()}});
 /* 一度終えた人には、今日の値札。挑戦状から来た人には、必ず5枚 */
-try{const f=JSON.parse(store.get('five')||'null');if(Array.isArray(f)&&f.length===5&&f.every(v=>typeof v==='number')&&!url.searchParams.has('beat')){miss=f.map(v=>v?1:0);if((+store.get('day')||-9)>=dayNo())view='b';else mode='daily'}}catch(_){}
+if(POST)mode='post';else try{const f=JSON.parse(store.get('five')||'null');if(Array.isArray(f)&&f.length===5&&f.every(v=>typeof v==='number')&&!url.searchParams.has('beat')){miss=f.map(v=>v?1:0);if((+store.get('day')||-9)>=dayNo())view='b';else mode='daily'}}catch(_){}
 load(loc).then(ok=>{if(!ok)loc='en-US';ready=true;paint();raf=requestAnimationFrame(loop);setTimeout(ask_,1500);
  /* 旧LPの一覧（#catalog など）へのリンクは、棚へ */
  if(/^#(catalog|shelf|free-apps|paid-apps|zero)/.test(location.hash))requestAnimationFrame(()=>$('#shelf').scrollIntoView());
