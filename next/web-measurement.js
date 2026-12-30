@@ -123,6 +123,8 @@
     return config;
   }
   // TSZ_CLEAN_JOB_BOARD_P12_END
+  // One label per X entry page: next/x/<name>/ becomes post_<name>. Fixed shape, no free text.
+  const validXContent=c=>c==='profile' || c==='post' || (typeof c==='string' && /^post_[a-z0-9]{2,20}$/.test(c));
   function cleanXPageConfig(){
     const config={page_location:sanitizedPageUrl(),allow_google_signals:false,allow_ad_personalization_signals:false};
     const path=location.pathname;
@@ -136,7 +138,7 @@
       if (raw){
         const row=JSON.parse(raw);
         const valid=row && row.v===1 && row.source==='x' && row.medium==='social' &&
-          row.campaign==='studio_x_v1' && ['profile','post'].includes(row.content) &&
+          row.campaign==='studio_x_v1' && validXContent(row.content) &&
           Number.isFinite(row.at) && row.at<=Date.now()+60000 && (Date.now()-row.at)<=1800000;
         if (valid) content=row.content;
         sessionStorage.removeItem('tsz-x-entry-v1');
@@ -149,6 +151,8 @@
         if (ref.origin===location.origin){
           if (ref.pathname==='/next/x/' || ref.pathname==='/next/x/index.html') content='profile';
           if (ref.pathname==='/next/x/p/' || ref.pathname==='/next/x/p/index.html') content='post';
+          const named=ref.pathname.match(/^\/next\/x\/([a-z0-9]{2,20})\/(?:index\.html)?$/);
+          if (!content && named) content='post_'+named[1];
         }
       } catch (_) { /* No referrer: no inferred attribution. */ }
     }

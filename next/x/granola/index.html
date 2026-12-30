@@ -20,7 +20,7 @@
     try {
       sessionStorage.setItem('tsz-x-entry-v1', JSON.stringify({
         v:1,source:'x',medium:'social',campaign:'studio_x_v1',
-        content:"post",at:Date.now()
+        content:"post_granola",at:Date.now()
       }));
     } catch (_) { /* Allow navigation even when browser storage is blocked. */ }
     location.replace(new URL("../../?p=granola", location.href).href);
