@@ -237,6 +237,8 @@ async function share(){ev('lp_receipt_share',{lp_misses:miss.filter(Boolean).len
 
 /* --- 棚：全アプリの値札 --- */
 const live={};            // App Store の公開情報。実画面と、新しく公開されたアプリに使う
+/* 遊べるLPがあるアプリ。LPは日本語と英語だけなので、ほかの言語は元の詳細ページへ */
+const LP={'6762347699':'unit-choice','6802308517':'discount-stack','6804756267':'buy-price'},lpOf=id=>LP[id]&&/^(ja|en)/.test(loc)?LP[id]:'';
 const have=id=>!NOPAGE.includes(id)&&!live[id]?.fresh,NOPAGE=['6835366470','6835389743'];
 const isZero=a=>window.TAG_SHOW_FREE&&live[a[0]]?.free===true,zeros=()=>A.filter(isZero);
 function labels(){document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t,{n:A.length}));const z=$('.zero'),n=zeros().length;z.hidden=!n;z.textContent=t('zeroTop',{n})}
@@ -281,7 +283,7 @@ document.addEventListener('dragstart',e=>e.preventDefault());
 /* いまの値段。App Storeから読めたときだけ出す。0円は赤い丸で示すので出さない */
 const nowPrice=id=>live[id]?.price>0&&live[id].label?t('nowPrice',{p:esc(live[id].label)}):'';
 function openTag(id,from='next'){if(dlg.dataset.id!==id||!dlg.open)ev('lp_tag_open',{target_app_id:id,lp_place:from});const a=A.find(x=>x[0]===id),n=A.indexOf(a),nm=nm_(a),sh=live[id]?.shots||[];
- dlg.innerHTML=`<div class="bigwrap"><div class="bigsw"><i class="bs"></i><div class="bigface"><img class="art" src="${esc(art(a))}" alt="" width="780" height="520">${isZero(a)?`<b class="sticker" style="--n:${raw('sticker').length}">${t('sticker')}</b>`:''}<div class="bt"><h2 tabindex="-1">${esc(jb(q_(a)))}</h2><div class="app"><img src="${esc(pic(a))}" alt=""><p><strong>${esc(nm)}</strong><span class="np">${nowPrice(id)}</span></p></div><div class="won">${wonHTML(id)}</div>${b_(a)?`<p class="body">${esc(jb(b_(a)))}</p>`:''}${link(id,'shelf_tag',' class="bd big"')}${badge(esc(nm))}</a>${sh.length?`<figure class="shots">${sh.map(u=>`<img src="${esc(u)}" alt="${esc(raw('real')+': '+nm)}" loading="lazy">`).join('')}</figure>`:''}<div class="row">${have(id)?`<a href="apps/${id}/?language=${loc}">${t('more',{app:esc(nm)})}</a>`:''}<button data-n>${t('nextTag')}</button><button data-x>${t('back')}</button></div></div></div></div></div>`;
+ dlg.innerHTML=`<div class="bigwrap"><div class="bigsw"><i class="bs"></i><div class="bigface"><img class="art" src="${esc(art(a))}" alt="" width="780" height="520">${isZero(a)?`<b class="sticker" style="--n:${raw('sticker').length}">${t('sticker')}</b>`:''}<div class="bt"><h2 tabindex="-1">${esc(jb(q_(a)))}</h2><div class="app"><img src="${esc(pic(a))}" alt=""><p><strong>${esc(nm)}</strong><span class="np">${nowPrice(id)}</span></p></div><div class="won">${wonHTML(id)}</div>${b_(a)?`<p class="body">${esc(jb(b_(a)))}</p>`:''}${link(id,'shelf_tag',' class="bd big"')}${badge(esc(nm))}</a>${sh.length?`<figure class="shots">${sh.map(u=>`<img src="${esc(u)}" alt="${esc(raw('real')+': '+nm)}" loading="lazy">`).join('')}</figure>`:''}<div class="row">${lpOf(id)?`<a href="${lpOf(id)}.html?language=${loc}">${t('play')}</a>`:have(id)?`<a href="apps/${id}/?language=${loc}">${t('more',{app:esc(nm)})}</a>`:''}<button data-n>${t('nextTag')}</button><button data-x>${t('back')}</button></div></div></div></div></div>`;
  if(!dlg.open)dlg.showModal();document.documentElement.style.overflow='hidden';dlg.scrollTop=0;dlg.querySelector('h2').focus({preventScroll:true});dlg.dataset.id=id;
  dlg.querySelector('[data-x]').onclick=()=>dlg.close();dlg.querySelector('[data-n]').onclick=()=>openTag(A[(n+1)%A.length][0]);
  won(id);
