@@ -238,7 +238,7 @@ async function share(){ev('lp_receipt_share',{lp_misses:miss.filter(Boolean).len
 /* --- 棚：全アプリの値札 --- */
 const live={};            // App Store の公開情報。実画面と、新しく公開されたアプリに使う
 /* 遊べるLPがあるアプリ。LPは日本語と英語だけなので、ほかの言語は元の詳細ページへ */
-const LP={'6762347699':'unit-choice','6802308517':'discount-stack','6804756267':'buy-price','6821840147':'vekunel','6802814389':'cart-budget','6804756968':'return-deadline','6804760060':'unit-price','6804757195':'warranty-deadline','6804757287':'buy-or-wait','6822927747':'bundlevero','6804756535':'grocery-repeat','6760823598':'shopsuggest','6758993822':'kaidoki','6826459096':'nokunera','6804756043':'pack-quantity','6803001339':'pack-compare','6820674560':'nokarvo','6808427228':'ikmahlog','6835389743':'dealpivo'},lpOf=id=>LP[id]&&/^(ja|en)/.test(loc)?LP[id]:'';
+const LP={'6762347699':'unit-choice','6802308517':'discount-stack','6804756267':'buy-price','6821840147':'vekunel','6802814389':'cart-budget','6804756968':'return-deadline','6804760060':'unit-price','6804757195':'warranty-deadline','6804757287':'buy-or-wait','6822927747':'bundlevero','6804756535':'grocery-repeat','6760823598':'shopsuggest','6758993822':'kaidoki','6826459096':'nokunera','6804756043':'pack-quantity','6803001339':'pack-compare','6820674560':'nokarvo','6808427228':'ikmahlog','6835389743':'dealpivo','6835366470':'againuary'},lpOf=id=>LP[id]&&/^(ja|en)/.test(loc)?LP[id]:'';
 const have=id=>!NOPAGE.includes(id)&&!live[id]?.fresh,NOPAGE=['6835366470','6835389743'];
 const isZero=a=>window.TAG_SHOW_FREE&&live[a[0]]?.free===true,zeros=()=>A.filter(isZero);
 function labels(){document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t,{n:A.length}));const z=$('.zero'),n=zeros().length;z.hidden=!n;z.textContent=t('zeroTop',{n})}
