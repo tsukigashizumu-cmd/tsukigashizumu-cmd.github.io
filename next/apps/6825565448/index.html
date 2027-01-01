@@ -2,6 +2,8 @@
 <html lang="en-US">
 <head>
   <meta charset="utf-8">
+  <!-- TSZ_PLAY_LP：日本語と英語は遊べるLPへ。ほかの言語はこのページのまま -->
+  <script>(()=>{let l=new URLSearchParams(location.search).get('language');try{l=l||localStorage.getItem('tsz-next-language')}catch(_){}l=l||navigator.language||'';if(/^(ja|en)\b/i.test(l))location.replace('../../labelauditlab.html?language='+encodeURIComponent(l))})()</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1018">
   <meta name="description" content="LabelAuditLab compares decoded barcode data, printed-text OCR candidates, and your own reference values to flag possible label mismatches for human review.">
