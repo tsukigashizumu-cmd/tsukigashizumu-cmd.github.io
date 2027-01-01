@@ -14,6 +14,8 @@ const num=(v,L,max=3)=>new Intl.NumberFormat(full(L)+'-u-nu-latn',{maximumFracti
 /* c はセント。割り切れない単価だけ、小数3桁まで出す */
 function money(c,L){const[,,,cur,k]=info(full(L)),v=Math.round(c*k*10)/1000,d=Number.isInteger(v)?0:Math.abs(v*100-Math.round(v*100))<1e-6||v>=100?2:3;
  try{return iso(L,new Intl.NumberFormat(full(L)+'-u-nu-latn',{style:'currency',currency:cur,currencyDisplay:'narrowSymbol',minimumFractionDigits:d&&2,maximumFractionDigits:d}).format(v).replace(/ر\.س\./,'ر.س'))}catch{return v.toFixed(d)+' '+cur}}
+/* 符号つきの金額。右から読む言葉では、符号を数字に付ける（通貨の側に離れないように） */
+const signed=(g,c,L)=>{const m=money(c,L);return RTL.test(L)?m.replace(/\d[\d.,]*/,n=>'\u2066'+g+n+'\u2069'):g+m};
 const scaled=(c,L)=>c/100*info(full(L))[4];
 /* その国のApp Store。1) 値札で選んだ国 2) その言語でブラウザに設定してある国 3) その言語の国。バングラデシュにはApp Storeがないのでインド */
 function region(L,ok,saved){if(ok(saved))return saved;const l=full(L);for(const x of navigator.languages||[navigator.language||'']){const m=/-([A-Z]{2})$/i.exec(x),y=match(x);if(m&&y&&ok(m[1].toLowerCase())&&(y===l||y.split('-')[0]===l.split('-')[0]&&(!/^(en|es|fr|pt)-/.test(l)||l==='en-US'||l==='es-MX')))return m[1].toLowerCase()}
@@ -21,7 +23,7 @@ function region(L,ok,saved){if(ok(saved))return saved;const l=full(L);for(const 
 const get=async u=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),7000);try{const r=await fetch(u,{signal:c.signal});return r.ok?await r.json():null}catch{return null}finally{clearTimeout(t)}};
 /* 読めなければ null。そのときは英語のまま使える */
 async function load(app,L,en){const[a,b]=await Promise.all([/^en-/.test(L)?{}:get(`lp/common/${L}.json`),get(`lp/${app}/${L}.json`)]);if(!a||!b)return null;
- const d={...en,...a,...b};for(const k in d)if(typeof d[k]==='string'){d[k]=d[k].replace(/\{c(\d+)(?:_(\d+))?\}/g,(_,i,f)=>money(+(i+'.'+(f||0)),L));d[k]=d[k].replace(/(\d) (?=(?:g|kg|г|кг|mL)(?![a-zа-яіїє]))/g,'$1\u00a0');if(RTL.test(L))d[k]=d[k].replace(/(?<![\u2066\d.,])\d[\d.,]*\s?(?:g|kg|mL)(?![a-z])/g,m=>'\u2066'+m+'\u2069')}return d}
+ const d={...en,...a,...b};for(const k in d)if(typeof d[k]==='string'){d[k]=d[k].replace(/([+−])?\{c(\d+)(?:_(\d+))?\}/g,(_,g,i,f)=>{const c=+(i+'.'+(f||0));return g?signed(g,c,L):money(c,L)});d[k]=d[k].replace(/(\d) (?=(?:g|kg|г|кг|mL)(?![a-zа-яіїє]))/g,'$1\u00a0');if(RTL.test(L))d[k]=d[k].replace(/(?<![\u2066\d.,])\d[\d.,]*\s?(?:g|kg|mL)(?![a-z])/g,m=>'\u2066'+m+'\u2069')}return d}
 /* 見出しが長い言語では、決めた行数に収まるまで字を小さくする */
 const fitOne=h=>{h.style.fontSize='';if(!/^(ja|en)$/.test(document.documentElement.dataset.l50||'en')){const n=h.querySelectorAll('br').length+1,z=parseFloat(getComputedStyle(h).fontSize),lh=parseFloat(getComputedStyle(h).lineHeight)/z;if(!h.clientWidth)return;const r=document.createRange();r.selectNodeContents(h);
   for(let s=z;s>=z*.6;s-=Math.max(1,z*.03)){h.style.fontSize=s+'px';if(r.getBoundingClientRect().height<=lh*s*(n+.45)&&h.scrollWidth<=h.clientWidth+1)break}}};
@@ -41,4 +43,4 @@ html.lat :is(h1,h2){line-height:1.14}
 .tag .z,.three .z,.o,.p,.u b,.three b,.off{unicode-bidi:isolate}[dir=rtl] :is(.tag .z,.three .z,.tag .o,.p,.u b,.three b){direction:ltr}[dir=rtl] :is(.sl,.ends){direction:ltr}[dir=rtl] .s:before,[dir=rtl] .s:after{left:-50vw;right:-24px}svg text{direction:ltr}[dir=rtl] .off{right:auto;left:-8px}[dir=rtl] .rc dd{text-align:left}
 @media(min-width:821px){html.sys .c h1{font-size:clamp(36px,4.3vw,64px)}}@media(max-width:820px){html.sys .c h1{font-size:36px}[dir=rtl] .s:before,[dir=rtl] .s:after{left:-24px}}`;document.head.append(st);
 addEventListener('resize',fit);document.fonts?.ready.then(fit);
-return{width,LOC,first,full,key,money,num,scaled,region,load,dress,fit,picker,info,rank:L=>get('tag/rank-words.json').then(d=>d?.[L]||null)}})();
+return{width,LOC,first,full,key,money,signed,num,scaled,region,load,dress,fit,picker,info,rank:L=>get('tag/rank-words.json').then(d=>d?.[L]||null)}})();
