@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <!-- TSZ_PLAY_LP：日本語と英語は遊べるLPへ。ほかの言語はこのページのまま -->
-  <script>(()=>{let l=new URLSearchParams(location.search).get('language');try{l=l||localStorage.getItem('tsz-next-language')}catch(_){}l=l||navigator.language||'';if(/^(ja|en)\b/i.test(l))location.replace('../../nokunera.html?language='+encodeURIComponent(l))})()</script>
+  <script>(()=>{let l=new URLSearchParams(location.search).get('language');try{l=l||localStorage.getItem('tsz-next-language')}catch(_){}l=l||navigator.language||'';location.replace('../../nokunera.html?language='+encodeURIComponent(l))})()</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0d171d">
   <meta name="description" content="Nokunera is a simple, user-maintained inventory notebook for household items: quantities, locations, minimum stock and usage history. Start with one item.">
