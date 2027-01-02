@@ -1,8 +1,10 @@
 /* TSZ LP P1B. Basic Consent Mode. No GA4 or Worker network unless explicit consent and verified config. */
 (() => {
   'use strict';
-  const CONFIG='./web-measurement-config.json';
-  const LOCALES='./web-measurement-locales.json';
+  // このファイルと同じ場所から読む（/next/s/<言語>/ のページからも使うため）
+  const BASE=new URL('.',document.currentScript&&document.currentScript.src||location.origin+'/next/').href;
+  const CONFIG=BASE+'web-measurement-config.json';
+  const LOCALES=BASE+'web-measurement-locales.json';
   const STORAGE='tsz-web-analytics-consent-v1';
   const allowedHost = location.hostname === 'tsukigashizumu-cmd.github.io';
   const preview = ['127.0.0.1','localhost'].includes(location.hostname) && new URLSearchParams(location.search).get('analytics_preview') === '1';
@@ -192,7 +194,7 @@
     const validSource = (value) => typeof value === 'string' && /^[a-z0-9][a-z0-9_]{0,127}$/.test(value);
     async function readLegacy() {
       try {
-        const response = await fetch('./published_candidates.json', {cache:'no-store'});
+        const response = await fetch(BASE+'published_candidates.json', {cache:'no-store'});
         if (!response.ok) return false;
         const entries = await response.json();
         if (!Array.isArray(entries) || entries.length === 0 || entries.length > 1000) return false;
@@ -220,7 +222,7 @@
       } catch (_) { return false; }
     }
     try {
-      const response = await fetch('./appdock_source_allowlist.json', {cache:'no-store'});
+      const response = await fetch(BASE+'appdock_source_allowlist.json', {cache:'no-store'});
       // P6 deployments had no all-source file. Keep legacy support until first P7 sync.
       if (!response.ok) return response.status === 404 ? readLegacy() : false;
       const document = await response.json();
@@ -259,7 +261,7 @@
     const actions=document.createElement('div');actions.className='tsz-consent-actions';
     const decline=document.createElement('button');decline.type='button';decline.id='tsz-consent-decline';
     const allow=document.createElement('button');allow.type='button';allow.className='tsz-accept';allow.id='tsz-consent-allow';
-    const privacy=document.createElement('a');privacy.href='./web-privacy.html';privacy.id='tsz-consent-privacy';
+    const privacy=document.createElement('a');privacy.href=BASE+'web-privacy.html';privacy.id='tsz-consent-privacy';
     actions.append(decline,allow);panel.append(head,desc,actions,privacy);document.body.append(panel);
     ui={panel,head,desc,decline,allow,privacy};
     function choose(value){

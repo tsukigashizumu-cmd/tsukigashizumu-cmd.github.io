@@ -1,0 +1,108 @@
+{
+const ID='6825565448',NEED='',T={"ja": {"direct": "App Store", "show": "答えを見る", "next": "次の問題へ", "next0": "アプリを見る", "hand": "もう一度遊ぶ", "store": "App Storeで見る", "price0": "いまの値段は、App Storeで確認できます。", "price": "いまの値段：{p}", "rank": "{c}のApp Store 有料・{g}で{r}位（{d}、AppWinners調べ）", "copy": "問題のリンクを送る", "copied": "リンクをコピーしました", "all": "ほかのアプリの値札", "priv": "プライバシー", "name": "LabelAuditLab", "title": "LabelAuditLab｜刷ったラベル、元の値と合ってる？", "q": "このラベル。<br>1,000枚、刷る？", "qs": "上が注文書、下が届いた見本です。", "ord": "注文書", "prod": "ゆず石けん", "fg": "商品番号", "fl": "ロット", "fx2": "期限", "print": "刷る", "stop": "止める", "smp": "答えを見る", "pk": "どこが、<br>違った？", "pkm": "ラベルの行を押してください。", "re": "1,000枚、<br>刷り直し。", "hit": "見つけた。<br>刷る前でよかった。", "mis": "惜しい。<br>違うのは、{g}。", "see": "違うのは、<br>{g}。", "okp": "そのとおり。<br>全部、合っている。", "oks": "止めたけれど、<br>全部合っていた。", "seeo": "全部、<br>合っている。", "badm": "{f}が、注文書では{a}、ラベルでは{b}でした。", "goodm": "同じだと言い切るには、1文字ずつ見るしかありません。", "ex": "商品も番号も作り物です。答えは、保存も送信もしません。", "h2": "次のロットも刷る。<br>全部、入れ直す？", "q2": "確認ずみの商品を、また刷る場合です。", "cover": "どちらか選ぶと、<br>答えが出ます", "r2": "正解。この2つだけ。", "w2": "入れ直すのは、2つだけ。", "i2": "入れ直すのは、2つだけ。", "e2": "前に確認した商品を選ぶと、商品番号は前に入れた値が入っています。新しく入れるのは、ロットと期限だけです。同じロットをもう1枚見るなら、それも要りません。", "real": "次のロットで入れるもの", "l1": "商品番号", "l1b": "前のまま", "l2": "ロット", "l2b": "入れ直す", "l3": "期限", "l3b": "入れ直す", "shotsh": "アプリの画面", "shot": "App Storeに掲載している画面 {n}枚目", "s1": "は、目で見ても間違える。", "s1s": "人の目による検査を調べた研究のまとめです。複雑な検査では、20〜30%の間違いがよくあるとされています。ラベルだけを調べた数字ではありません。", "src": "出典：サンディア国立研究所ほか（OSTI公開資料）", "mk": "違いが見つかったら、<br>そのまま直しを頼む。", "mk1": "違う所の写真、今の印字、正しい値を、1枚のPDFにまとめて印刷所へ送れます。海外の印刷所には、英語で書くこともできます。", "end": "千枚刷る前に、<br>1枚だけ撮る。", "ends": "ラベルを撮って、正しい値と比べるだけ。", "qshare": "このラベル、1,000枚刷っても大丈夫？", "fx": "0123456789.,"}, "en": {"direct": "App Store", "show": "Show me the answer", "next": "Next question", "next0": "See the app", "hand": "Play again", "store": "See it on the App Store", "price0": "See the current price on the App Store.", "price": "Price right now: {p}", "rank": "No. {r} in paid {g} apps, {c} App Store ({d}, AppWinners)", "copy": "Send this question", "copied": "Link copied", "all": "More apps, more price tags", "priv": "Privacy", "name": "LabelAuditLab", "title": "LabelAuditLab | Does the label say what the file says?", "q": "Here’s your label.<br>Print 1,000?", "qs": "Your order is on top. The proof is below.", "ord": "Your order", "prod": "Yuzu Soap", "fg": "Product no.", "fl": "Lot", "fx2": "Expiry", "print": "Print", "stop": "Stop", "smp": "Show the answer", "pk": "So what’s<br>wrong with it?", "pkm": "Tap that line on the label.", "re": "All 1,000.<br>Reprint.", "hit": "Got it. Good<br>thing you stopped.", "mis": "Not that one.<br>It’s the {g}.", "see": "It’s<br>the {g}.", "okp": "Good call.<br>It all matches.", "oks": "You stopped it,<br>but it all matched.", "seeo": "It all<br>matches.", "badm": "{f}: your order says {a}. The label says {b}.", "goodm": "The only way to be sure was to read every character.", "ex": "The product and numbers are made up. Your answer isn’t saved or sent.", "h2": "Next lot. Do you<br>retype everything?", "q2": "Say you’re printing a product you’ve checked before.", "cover": "Pick one to<br>see the answer", "r2": "Right. Just those two.", "w2": "Only two things change.", "i2": "Only two things change.", "e2": "Pick the product and its number is already there, as you entered it last time. You only add the new lot and expiry date. Checking one more label from the same lot? Nothing to type at all.", "real": "What you enter for the next lot", "l1": "Product no.", "l1b": "Already there", "l2": "Lot", "l2b": "Enter the new one", "l3": "Expiry", "l3b": "Enter the new one", "shotsh": "Inside the app", "shot": "App Store screenshot {n}", "s1": "errors, even when people look.", "s1s": "That’s what reviews of visual inspection call typical for complex tasks: error rates of 20 to 30%. The figure covers inspection in general, not labels alone.", "src": "Source: Sandia National Laboratories and others, via OSTI", "mk": "Found a mistake?<br>Ask for the fix.", "mk1": "Put a close-up, what’s printed now and the correct value on a one-page PDF for your print shop. You can write it in English for a shop abroad.", "end": "Before you print a<br>thousand, check one.", "ends": "Photograph it, compare it, then print.", "qshare": "Would you print 1,000 of this label?", "fx": ""}},IMG={"ja": {}, "en": {}},TWO={"ja": {"o": ["全部", "ロットと期限だけ"], "ok": 1}, "en": {"o": ["Everything", "Lot and expiry"], "ok": 1}};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const LIVE=location.hostname==='tsukigashizumu-cmd.github.io',Q=new URLSearchParams(location.search);
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const sto={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
+/* 言葉は50言語（lp50.js）。L は 'ja'・'en'（米国）・ほかの言語コード */
+let L='en',CAT=null;const WANT=LP50.key(LP50.first(Q.get('language'),sto.get('tsz-tag-lang'),sto.get('tsz-next-language')));
+window.TSZ_I18N={get locale(){return LP50.full(L)}};
+async function speak(l){if(!T[l]){const d=await LP50.load('labelauditlab',l,T.en);if(!d)return false;T[l]=d;IMG[l]=/^en-/.test(l)?IMG.en:Object.fromEntries(Object.keys(IMG.en).map(k=>[k,`/next/lp/labelauditlab/${l}-${k}.webp`]));if(d.two)TWO[l]={...TWO.en,o:d.two.split('/')};else TWO[l]=TWO.en}L=l;CAT=T[l]._cat||null;return true}
+/* 計測は、訪問者が許可したときだけ。選んだ金額は送らない */
+const ev=(n,p={})=>{try{if(window.TSZ_WEB_MEASUREMENT?.allowed&&window.gtag)window.gtag('event',n,{...p,target_app_id:ID,lp_language:TSZ_I18N.locale})}catch{}};
+const fill=(k,v={})=>T[L][k].replace(/\{(\w+)\}/g,(_,n)=>v[n]);
+/* 金額は円またはセントの整数 */
+const money=c=>L==='ja'?'¥'+c.toLocaleString('ja-JP'):'$'+(c/100).toFixed(c%100?2:0);
+const say=(h,m,v={})=>{const H=fill(h,v),e=$('#h');if(e.innerHTML!==H)e.innerHTML=H;const M=fill(m,v);if($('#m').textContent!==M)$('#m').textContent=M};
+
+/* 2問目。答えは本物の画面にある */
+let P2=null;
+function second(){const c=TWO[L];
+ $('#opts').innerHTML=c.o.map((x,i)=>`<button data-i="${i}"${P2!==null?' aria-disabled="true"':''} class="${P2===null?'':i===c.ok?'on':P2===i?'no':''}">${x}</button>`).join('');
+ $('.cv').classList.toggle('up',P2!==null);
+ $('#a2').innerHTML=P2===null?`<button class="lnk" id="show2">${T[L].show}</button>`:`<h3>${T[L][P2===c.ok?'r2':P2===9?'i2':'w2']}</h3><p>${T[L].e2}</p>`}
+$('#two').addEventListener('click',e=>{const b=e.target.closest('#opts button,#show2');if(!b||P2!==null)return;P2=b.id?9:+b.dataset.i;second();ev('lp_screen',{lp_choice:P2});if(innerWidth<=820)$('.ph').scrollIntoView({behavior:still?'auto':'smooth',block:'center'})});
+
+/* 見る人の国のApp Store */
+const STORES=' ae af ag ai al am ao ar at au az ba bb be bf bg bh bj bm bn bo br bs bt bw by bz ca cd cg ch ci cl cm cn co cr cv cy cz de dk dm do dz ec ee eg es fi fj fm fr ga gb gd ge gh gm gr gt gw gy hk hn hr hu id ie il in iq is it jm jo jp ke kg kh kn kr kw ky kz la lb lc lk lr lt lu lv ly ma md me mg mk ml mm mn mo mr ms mt mu mv mw mx my mz na ne ng ni nl no np nr nz om pa pe pg ph pk pl pt pw py qa ro rs ru rw sa sb sc se sg si sk sl sn sr st sv sz tc td th tj tm tn to tr tt tw tz ua ug us uy uz vc ve vg vn vu xk ye za zm zw ';
+const region=()=>LP50.region(L,c=>!!c&&STORES.includes(` ${c} `),sto.get('tsz-tag-store'));
+let now=null,recs=null;
+/* 実画面の区画は、見る人の国のストアに NEED 以上の版が出ているときだけ見せる。NEED が空なら常に見せる。版が読めないときは隠す。サイト以外では見せる */
+const atLeast=(v,n)=>{const a=String(v||'').split('.').map(Number),b=n.split('.').map(Number);if(!v||a.some(Number.isNaN))return false;for(let i=0;i<3;i++){const d=(a[i]||0)-(b[i]||0);if(d)return d>0}return true};
+function gate(){const ok=!LIVE||!NEED||now?.c===region()&&atLeast(now.v,NEED);$$('.gate').forEach(e=>e.hidden=!ok);const n=$('#next');n.textContent=T[L][ok?'next':'next0'];n.setAttribute('href',ok?'#two':'#get')}
+function links(){gate();const c=region();$$('[data-store]').forEach(a=>{a.href=`https://apps.apple.com/${c}/app/id${ID}`;a.dataset.tszAppId=ID;a.dataset.tszAppSlug='app_'+ID;
+  if(now?.c===c){a.dataset.tszShownPrice=now.price;a.dataset.tszShownCurrency=now.cur;a.dataset.tszShownStorefront=c.toUpperCase();a.dataset.tszShownPriceCheckedUtc=now.at}});
+ $('#price').textContent=now?fill('price',{p:now.label}):T[L].price0;
+ /* 順位は有料Appの記録。いま0円のとき、値段が読めないときは出さない */
+ const C=c.toUpperCase(),b=now?.price>0&&recs?.length?[...recs].sort((x,y)=>x.rank-y.rank||(y.country===C)-(x.country===C)||y.periodEnd.localeCompare(x.periodEnd))[0]:null;
+ $('#rank').hidden=!b;const G=PCAT;if(b){const D=s=>s.replace(/-/g,'/');$('#rank').textContent=fill('rank',{g:G[L]||CAT?.[G.k]||G.en,c:new Intl.DisplayNames([LP50.full(L)],{type:'region'}).of(b.country),r:b.rank,d:b.periodStart===b.periodEnd?D(b.periodEnd):D(b.periodStart)+'–'+D(b.periodEnd)})}}
+async function market(){if(!LIVE)return;const c=region();
+ fetch(`https://itunes.apple.com/lookup?id=${ID}&country=${c}`,{credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>r.json()).then(d=>{const x=d.results?.[0];if(region()!==c)return;if(x&&Number.isFinite(x.price)&&x.formattedPrice){now={c,v:x.version,price:x.price,cur:x.currency,label:x.formattedPrice,at:new Date().toISOString()};links();if(typeof shots==='function')shots(x)}}).catch(()=>{});
+ fetch(`/next/finder/ranking-r4r66b/${ID}/all.json`).then(r=>r.json()).then(d=>{recs=(d.records||[]).filter(x=>x.chart==='paid'&&x.category===PCAT.k&&x.publicationApproved===true&&x.rank>0&&x.rank<=10);links()}).catch(()=>{})}
+function lang(){LP50.dress(L,T[L]);
+ $$('[data-t]').forEach(e=>e.textContent=T[L][e.dataset.t]);$$('[data-h]').forEach(e=>e.innerHTML=T[L][e.dataset.h]);
+ $$('[data-l]').forEach(e=>e.setAttribute('aria-label',T[L][e.dataset.l]));$$('[data-img]').forEach(e=>{e.src=IMG[L][e.dataset.img];e.alt=T[L]['alt_'+e.dataset.img]});
+ $('#lang').value=LP50.full(L);
+ document.title=T[L].title;reset(false);P2=null;second();links();document.dispatchEvent(new Event('tsz-locale-changed'))}
+/* 注文書とラベルを見比べて、刷るか止めるかを決める。商品も番号も作り物で、答えは保存も送信もしない */
+const PCAT={k:'Business',ja:'ビジネス',en:'Business'},GT='4901234567894',
+/* 正しいロットと日付、ラベルのロットと日付、違う項目 */
+RUN=[['B24Q0618','2027.08.31','B24Q0681','2027.08.31','l'],['C11K3077','2027.11.30','C11K3077','2027.11.30',''],['D08M5520','2028.03.16','D08M5520','2028.03.19','x']];
+/* 商品番号は、本物のバーコードの決まりで描く（EAN-13） */
+(()=>{const A=['0001101','0011001','0010011','0111101','0100011','0110001','0101111','0111011','0110111','0001011'],P=['000000','001011','001101','001110','010011','011001','011100','010101','010110','011010'][+GT[0]],R=s=>[...s].map(x=>x==='0'?'1':'0').join(''),rev=s=>[...s].reverse().join('');let b='101';for(let i=1;i<7;i++)b+=P[i-1]==='0'?A[+GT[i]]:rev(R(A[+GT[i]]));b+='01010';for(let i=7;i<13;i++)b+=R(A[+GT[i]]);b+='101';const s=$('#bar');s.setAttribute('viewBox','0 0 95 23');s.setAttribute('preserveAspectRatio','none');s.innerHTML=[...b].map((x,i)=>x==='1'?`<rect x="${i}" width="1.02" height="23" fill="#0B1230"/>`:'').join('')})();
+let S,run=0;
+const mk=(a,b,on)=>on?[...a].map((c,i)=>c===b[i]?c:`<mark>${c}</mark>`).join(''):a;
+function rows(l,x,ol,ox,hot,btn){return[['g',T[L].fg,GT,GT],['l',T[L].fl,l,ol],['x',T[L].fx2,x,ox]].map(([k,n,v,o])=>btn?`<button class="r" data-k="${k}"><span>${n}</span><b>${v}</b></button>`:`<div class="r"><span>${n}</span><b>${mk(v,o,hot)}</b></div>`).join('')}
+function draw(){const[l,x,pl,px,bad]=S.r,e=S.st==='end',p=S.st==='pick',f=bad==='l'?T[L].fl:T[L].fx2,a=bad==='l'?l:x,b=bad==='l'?pl:px;$('#stage').classList.toggle('win',e);$('.lb').classList.toggle('pick',p);
+ if(e)say(S.res,bad?'badm':'goodm',{f,g:/^de/.test(L)?f:f.toLowerCase(),a,b});else say(p?'pk':'q',p?'pkm':'qs');
+ $('#od').innerHTML=rows(l,x,pl,px,e&&bad);$('#ld').innerHTML=rows(pl,px,l,x,e&&bad,p);
+ $('#yn').hidden=S.st!=='q';$('#show').hidden=e;$('#next').hidden=$('#hd').hidden=!e}
+function reset(focus){S={r:RUN[run%RUN.length],st:'q',res:''};draw();if(focus)$('#go').focus({preventScroll:true})}
+function end(r){S.st='end';S.res=r;run++;ev('lp_flip');draw();$('#next').focus({preventScroll:true})}
+$('#go').onclick=()=>{ev('lp_pick');end(S.r[4]?'re':'okp')};
+$('#st').onclick=()=>{ev('lp_pick');if(!S.r[4])return end('oks');S.st='pick';draw();$('#ld button').focus({preventScroll:true})};
+$('#ld').onclick=e=>{const b=e.target.closest('button');if(b)end(b.dataset.k===S.r[4]?'hit':'mis')};
+$('#show').onclick=()=>end(S.r[4]?'see':'seeo');
+/* App Storeに出ている画像を、そのまま並べる。読めなければ区画ごと出さない */
+function shots(x){const c=now.c,u=(x.screenshotUrls||[]).filter(s=>/^https:\/\/[a-z0-9-]+\.mzstatic\.com\//.test(s)).slice(0,5),box=$('#shots');box.hidden=true;$('#sh').textContent='';if(!u.length)return;
+ u.forEach((s,i)=>{const m=new Image();m.referrerPolicy='no-referrer';m.alt=fill('shot',{n:i+1});m.onload=()=>{if(now?.c!==c||m.naturalWidth<200)return m.remove();box.hidden=false};m.onerror=()=>m.remove();$('#sh').append(m);m.src=s.replace(/\/\d+x\d+bb\.(\w+)$/,'/600x1300bb.$1')})}
+
+LP50.picker($('#lang'),L,async l=>{if(!await speak(l))return false;const v=LP50.full(l);sto.set('tsz-next-language',v);sto.set('tsz-tag-lang',v);sto.set('tsz-tag-store','');now=null;lang();market();return true});
+$$('.hand').forEach(b=>b.onclick=()=>{reset(true);$('#stage').scrollIntoView();ev('lp_hand')});
+$('#copy').hidden=!LIVE;$('#copy').onclick=async()=>{const url=LP50.link('labelauditlab',L);ev('lp_share_open');
+ try{if(navigator.share)await navigator.share({title:T[L].name,text:T[L].qshare,url});else{await navigator.clipboard.writeText(url);$('#copy').textContent=T[L].copied}}catch{}};
+/* FULL：共感・提案・絞り込み。値段は、上の仕組みが読めたときだけ数字で出す */
+Object.assign(T.ja,{"u2": "一度買えば、<br>毎月は払わない。", "u_v1": "1つ。困ったときに、思い出してください。", "u_v2": "2つ。わりと早く、出番が来ます。", "u_v3": "3つとも。あなた向けのアプリです。", "u_on": "アプリがあると？", "u_off": "もとに戻す", "u_once": "買い切り", "u_in": "込み", "u_sub": "毎月の支払い", "u_add": "アプリ内の追加課金", "u_no": "なし", "u_now": "いまの値段", "u_chk": "App Storeで確認", "u_chg": "値段は、変わることがあります。", "u3": "いくつ、<br>当てはまる？", "u_v0": "押して、数えてみてください。", "u_nf": "こんな人には、いりません", "u_p0": "App Storeで、<br>*{r}位*になった。", "u_pm": "*1位*を、<br>{n}つの国と地域で。", "u_pr": "{c}・有料{g} {r}位", "u_pn": "AppWinnersの記録です。書いてある日の順位で、いまの順位ではありません。画像を押すと大きく見られます。", "u_po": "ほかの国の最高順位を見る（{n}）", "u_pc": "閉じる", "u1": "数字の違う<br>ラベルが届いた。", "u1b": "刷る前に、<br>止められる。", "u_p1": "石けんのラベルの見本が届いた。ざっと見て、OKを出した。", "u_p2": "1,000枚、届いた。", "u_p3": "ロットの数字が、2つ入れ替わっていた。", "u_p4": "見本を撮って、注文書の値を入れる。違う文字に印がつくので、刷る前に止められます。", "u_2s": "会員登録もログインもいりません。写真と記録は端末の中に保存され、作者のサーバーには送りません。", "u_r1": "バーコードの中身と印字を、正しい値と並べる", "u_r2": "直しの依頼を、1枚のPDFにする", "u_r3": "前に確認した商品は、ロットと期限だけ入れる", "u_f1": "自分で作った商品に、自分でラベルを貼っている", "u_f2": "ロットや期限を、目だけで確かめている", "u_f3": "刷り直したことがある", "u_nfs": "ラベルの合格や、法律に合うかを判定してほしい人。LabelAuditLabは比べるのを手伝うだけで、認証はしません。成分や色、バーコードの印刷の質も見ません。写真を読み違えることもあるので、最後は自分の目で確かめてください。"});Object.assign(T.en,{"u2": "Buy it once.<br>No monthly bill.", "u_v1": "One. Keep it in mind for that moment.", "u_v2": "Two. You could use it before long.", "u_v3": "All three. This was made for you.", "u_on": "What if you had the app?", "u_off": "Go back", "u_once": "Buy it once", "u_in": "Included", "u_sub": "Monthly fee", "u_add": "In-app purchases", "u_no": "None", "u_now": "Price right now", "u_chk": "See the App Store", "u_chg": "The price can change.", "u3": "How many of these<br>sound like you?", "u_v0": "Tap the ones that fit.", "u_nf": "You don’t need it if", "u_p0": "It reached *No. {r}*<br>on the App Store.", "u_pm": "*No. 1* in {n}<br>countries and regions.", "u_pr": "No. {r} in paid {g}, {c}", "u_pn": "Recorded by AppWinners on the dates shown. These aren’t today’s rankings. Tap a card to see it full size.", "u_po": "Best rank in other countries ({n})", "u_pc": "Close", "u1": "The labels came.<br>They’re wrong.", "u1b": "Stop it before<br>you print.", "u_p1": "The proof for your soap label arrives. You glance at it and say yes.", "u_p2": "A thousand labels are delivered.", "u_p3": "Two digits in the lot number are swapped.", "u_p4": "Photograph the proof and enter the order’s values. Differences are marked before you print.", "u_2s": "No account, no sign-in. Photos and records stay on your device and are never sent to the developer’s server.", "u_r1": "See barcode, print and correct value side by side", "u_r2": "Ask for a fix with a one-page PDF", "u_r3": "For a known product, enter just the lot and expiry", "u_f1": "I make a product and put my own label on it", "u_f2": "I check lot numbers and dates by eye", "u_f3": "I’ve had to reprint labels before", "u_nfs": "you want labels approved or checked against the law. LabelAuditLab helps you compare and certifies nothing. It doesn’t check ingredients, colors or barcode print quality. It can misread a photo, so look at the label yourself before you decide."});
+let fuOn=false;const ckb=$$('.ck button');
+function fuSync(){const n=ckb.filter(b=>b.getAttribute('aria-pressed')==='true').length;
+ $('#life').classList.toggle('on',fuOn);$('#lh').innerHTML=T[L][fuOn?'u1b':'u1'];LP50.fit();$('#lsw').textContent=T[L][fuOn?'u_off':'u_on'];
+ const p=$('#pr2');p.textContent=now?now.label:T[L].u_chk;p.classList.toggle('t',!now);p.classList.toggle('g2',!!now&&now.label.length>7);$('#prn').textContent=now?T[L].u_chg:'';
+ $('#vd').textContent=T[L]['u_v'+n];$$('.need').forEach(e=>e.hidden=$('#two').hidden);proof()}
+$('#lsw').onclick=()=>{fuOn=!fuOn;fuSync();if(fuOn)ev('lp_life')};
+ckb.forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');fuSync();ev('lp_fit',{lp_choice:ckb.filter(x=>x.getAttribute('aria-pressed')==='true').length})});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-store]');if(a)ev('lp_store',{lp_place:a.dataset.store})});
+new MutationObserver(fuSync).observe($('#price'),{childList:true,characterData:true,subtree:true});
+if('IntersectionObserver' in window){const rc=$('#rc'),mo=matchMedia('(prefers-reduced-motion:reduce)').matches;if(!mo)rc.classList.add('pre');new IntersectionObserver((x,o)=>{if(x.some(v=>v.isIntersecting)){rc.classList.remove('pre');ev('lp_offer_seen');o.disconnect()}},{threshold:.35}).observe($('.rcw'))}
+document.addEventListener('tsz-locale-changed',fuSync);
+
+/* 社会的証明：RankDockが next/finder/ranking-r4r66b/ に出す記録と画像を、開くたびに読む。新しい記録は、LPを直さなくても出る。
+   1位は全部。1位のほかに、見ている人の国の最高順位（50位まで）。どちらもなければ、ほかの国の最高順位。残りは「国ごと」の一覧へ。
+   有料Appの順位なので、その国でいま有料だと確かめられたときだけ出す */
+const PF='/next/finder/ranking-r4r66b/',PC={Shopping:'ショッピング',Utilities:'ユーティリティ',Lifestyle:'ライフスタイル',Productivity:'仕事効率化','Health & Fitness':'ヘルスケア／フィットネス','Graphics & Design':'グラフィック／デザイン',Entertainment:'エンターテインメント',Games:'ゲーム',Business:'ビジネス','Developer Tools':'開発ツール','Photo & Video':'写真／ビデオ'};
+let pfr=null,pfo=false;
+function proof(){const box=$('#proof');if(!pfr?.length||!window.FU_DEMO&&(!(now?.price>0)||now.c!==region())){box.hidden=true;return}
+ const H=region().toUpperCase(),by=(a,b)=>a.rank-b.rank||(b.country===H)-(a.country===H)||b.periodEnd.localeCompare(a.periodEnd);
+ const ones=pfr.filter(x=>x.rank===1&&!pfr.some(y=>y!==x&&y.rank===1&&y.country===x.country&&y.category===x.category&&y.periodStart<=x.periodStart&&y.periodEnd>=x.periodEnd&&(y.periodStart!==x.periodStart||y.periodEnd!==x.periodEnd))).sort(by);
+ const best=[...pfr.reduce((m,x)=>{const o=m.get(x.country);if(!o||by(x,o)<0)m.set(x.country,x);return m},new Map).values()].sort(by),home=best.find(x=>x.country===H&&x.rank<=50);
+ const top=ones.length?[...ones,...(home&&home.rank>1?[home]:[])]:[home||best[0]],rest=best.filter(x=>!top.some(t=>t.country===x.country));
+ const nm=c=>{try{return new Intl.DisplayNames([LP50.full(L)],{type:'region',style:'short'}).of(c)}catch{return c}},D=s=>new Date(s+'T00:00:00Z'),day=x=>new Intl.DateTimeFormat(L==='ja'?'ja-JP':LP50.full(L)+'-u-ca-gregory-nu-latn',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'}).formatRange(D(x.periodStart),D(x.periodEnd));
+ const card=x=>{const a=document.createElement('a'),i=new Image,b=document.createElement('b'),s=document.createElement('span'),t=fill('u_pr',{c:nm(x.country),r:x.rank,g:L==='ja'?PC[x.category]||x.category:CAT?.[x.category]||x.category});i.loading='lazy';i.width=1200;i.height=630;i.alt='';i.onerror=()=>i.remove();i.src=a.href=PF+'images/'+x.sha256+'.png';a.target='_blank';a.rel='noopener';b.textContent=t;s.textContent=day(x);a.append(i,b,s);return a};
+ const n=new Set(ones.map(x=>x.country)).size;$('#pfh').innerHTML=fill(n>1?'u_pm':'u_p0',{n,r:top[0].rank}).replace(/\*(.+?)\*/g,'<em>$1</em>');
+ $('#pfw').classList.toggle('pf1',top.length===1);$('#pft').replaceChildren(...top.map(card));$('#pfl').replaceChildren(...rest.map(card));
+ const m=$('#pfm');m.hidden=!rest.length;m.textContent=pfo?T[L].u_pc:fill('u_po',{n:rest.length});m.setAttribute('aria-expanded',pfo);$('#pfl').hidden=!pfo||!rest.length;box.hidden=false}
+$('#pfm').onclick=()=>{pfo=!pfo;proof();if(pfo)ev('lp_proof_more')};
+if(LIVE||window.FU_DEMO)fetch(PF+ID+'/all.json').then(r=>r.ok?r.json():null).then(d=>{pfr=(d?.records||[]).filter(x=>x.appID===ID&&x.chart==='paid'&&x.publicationApproved===true&&Number.isInteger(x.rank)&&x.rank>0&&/^[A-Z]{2}$/.test(x.country)&&/^[0-9a-f]{64}$/.test(x.sha256)&&/^\d{4}-\d\d-\d\d$/.test(x.periodStart)&&/^\d{4}-\d\d-\d\d$/.test(x.periodEnd));proof()}).catch(()=>{});
+$('.cv').hidden=false;if(WANT==='en'){lang();market()}else{document.body.style.visibility='hidden';speak(WANT).then(()=>{lang();market()}).finally(()=>{document.body.style.visibility=''})}
+if(LIVE){const c=document.createElement('link');c.rel='stylesheet';c.href='/next/web-measurement.css';document.head.append(c);const s=document.createElement('script');s.src='/next/web-measurement.js';document.body.append(s)}
+
+}
