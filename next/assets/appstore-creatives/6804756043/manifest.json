@@ -5,18 +5,18 @@
       "default": {
         "assetId": "26c00019-5985-864b-8016-dd92a4636043",
         "file": "header-26c00019-5985-864b-8016-dd92a4636043.png",
-        "height": 1646,
-        "sha256": "93740804ac18a102f57e45d4d0600869ee3c5d6b1ea1307a86560bed0cdb2a52",
-        "width": 3840
+        "height": 823,
+        "sha256": "e208b5626f0e5b2841afaedabd0839b4b5615dc6729fb7068ef35e714f14e0eb",
+        "width": 1920
       }
     },
     "search": {
       "default": {
         "assetId": "73400019-5985-864b-8023-95922b21ea55",
         "file": "search-73400019-5985-864b-8023-95922b21ea55.png",
-        "height": 1280,
-        "sha256": "ae46fb5640f02a2513ef671978a01e1473e191e914260757f73d3f81e8f470c7",
-        "width": 1920
+        "height": 800,
+        "sha256": "a4b0bd0fcf19ce6930b14e3105ae2f0e505c3de036f96fb7d587957db3fae926",
+        "width": 1200
       }
     }
   },

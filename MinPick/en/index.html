@@ -259,15 +259,15 @@
       </div>
 
       <div class="featuredPhone">
-        <img id="heroScreenshot" src="assets/StoreDockScreenshots/en-US/APP_IPHONE_67/01.png" alt="">
+        <img id="heroScreenshot" src="assets/StoreDockScreenshots/en-US/APP_IPHONE_67/01.webp" alt="">
       </div>
     </section>
 
     <section class="screens" aria-label="Screenshots">
       <div class="screensGrid">
-        <figure class="phone"><img data-shot="01" src="assets/StoreDockScreenshots/en-US/APP_IPHONE_67/01.png" alt=""></figure>
-        <figure class="phone"><img data-shot="02" src="assets/StoreDockScreenshots/en-US/APP_IPHONE_67/02.png" alt=""></figure>
-        <figure class="phone"><img data-shot="03" src="assets/StoreDockScreenshots/en-US/APP_IPHONE_67/03.png" alt=""></figure>
+        <figure class="phone"><img data-shot="01" src="assets/StoreDockScreenshots/en-US/APP_IPHONE_67/01.webp" alt=""></figure>
+        <figure class="phone"><img data-shot="02" src="assets/StoreDockScreenshots/en-US/APP_IPHONE_67/02.webp" alt=""></figure>
+        <figure class="phone"><img data-shot="03" src="assets/StoreDockScreenshots/en-US/APP_IPHONE_67/03.webp" alt=""></figure>
       </div>
     </section>
 
@@ -335,8 +335,8 @@
       }
 
       function setImageWithFallback(img, locale, filename) {
-        const preferred = `${SHOT_ROOT}/${screenshotLocale(locale)}/APP_IPHONE_67/${filename}.png`;
-        const fallback = `${SHOT_ROOT}/${DEFAULT_LOCALE}/APP_IPHONE_67/${filename}.png`;
+        const preferred = `${SHOT_ROOT}/${screenshotLocale(locale)}/APP_IPHONE_67/${filename}.webp`;
+        const fallback = `${SHOT_ROOT}/${DEFAULT_LOCALE}/APP_IPHONE_67/${filename}.webp`;
         img.onerror = () => {
           img.onerror = null;
           img.src = fallback;
